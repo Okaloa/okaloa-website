@@ -29,3 +29,6 @@ pnpm-debug.log*
 .vercel
 .env*
 !.env.example
+
+# local design reference files (repo is public)
+reference/
