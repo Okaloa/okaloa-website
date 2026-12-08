@@ -5,9 +5,6 @@ import Layout from '../layouts/Layout.astro';
 import PageSection from '../components/PageSection.astro';
 import { fetchSingleton, fetchFooterTagline } from '../utils/sanity';
 
-// Fixed section order of the "Learn with us" document in Sanity.
-const SECTION_FIELDS = ['section1', 'section2', 'section3', 'section4', 'section5', 'section6'];
-
 const page = (await fetchSingleton('learnWithUs')) || {};
 const footerTagline = await fetchFooterTagline();
 ---
@@ -19,5 +16,6 @@ const footerTagline = await fetchFooterTagline();
 >
   {/* No hero on this page: a dark strip sits behind the menu, like on the About page */}
   <div class="hero-strip" aria-hidden="true"></div>
-  {SECTION_FIELDS.map((field) => <PageSection section={page[field]} />)}
+  {/* Sections in the order chosen in Sanity */}
+  {(page.sections || []).map((section: any) => <PageSection section={section} />)}
 </Layout>

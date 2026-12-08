@@ -101,6 +101,7 @@ const section = (
   opts: {anchorId?: string; background?: string; centred?: boolean} = {},
 ) => ({
   _type: 'pageSection',
+  _key: key(),
   label,
   anchorId: opts.anchorId,
   background: opts.background || 'white',
@@ -132,7 +133,9 @@ async function main() {
       ],
     },
 
-    shift: section('01 — The shift', [
+    // Sections, in page order (editors can reorder them in Sanity)
+    sections: [
+    section('01 — The shift', [
       columns(
         'middle',
         [
@@ -144,29 +147,29 @@ async function main() {
       ),
     ], {anchorId: 'shift'}),
 
-    yourTurn: section('02 — Your turn', [
+    section('02 — Your turn', [
       h2('Think of the initiative on your desk right now. What keeps you up at night?'),
       // Medium width keeps the image at about the reference size
       image(img.topology, 'Risk topology: WHEN, execution risk; HOW, integration risk; WHAT, adoption risk; WHY, validity risk', undefined, 'medium'),
       h3('Does building faster answer any of these questions?'),
       p('Behind each question lies a different kind of risk.'),
-      h4({text: 'Execution risk', color: 'navy'}, ' gets most of the attention. ', red('The other three often do more damage, and surface late.')),
+      h4({text: 'Execution risk', color: 'risk-blue'}, ' gets most of the attention. ', red('The other three often do more damage, and surface late.')),
     ], {background: 'lightGrey'}),
 
-    riskOrigin: section('03 — Where risk comes from', [
+    section('03 — Where risk comes from', [
       h2('Risk isn’t bad luck. ', red('It’s built into the way you work.')),
       image(img.stepsDesktop, 'Assumption, then Decision, then Issue, then Failure', img.stepsMobile),
       lead('Every failure starts as an assumption. Which ones is your team building on today?'),
       h3('Whether a wrong assumption leads to failure ', red('depends on how you structure your work.')),
     ]),
 
-    aiChanges: section('04 — What AI changes', [
+    section('04 — What AI changes', [
       h2('AI amplifies whatever system it lands in.'),
       h4('Organise work poorly, and AI doesn’t fix it. It accelerates the problems you already have.'),
       h4(red('Make your work AI-ready, and the same speed gives you more room to experiment, learn and seize opportunities.')),
     ], {background: 'dark', centred: true}),
 
-    differentQuestion: section('05 — A different question', [
+    section('05 — A different question', [
       h2('What if the way you organise work could change the risks you face — ', red('and the rewards you can achieve?')),
       lead('You can’t know in advance what will go wrong, or what opportunities will emerge. But you can design work so that problems stay within bounds and promising ideas have room to grow.'),
       box([
@@ -190,7 +193,7 @@ async function main() {
       ], {background: 'dark'}),
     ]),
 
-    whereToStart: section('06 — Where to start', [
+    section('06 — Where to start', [
       columns(
         'middle',
         [
@@ -243,6 +246,7 @@ async function main() {
         ),
       ], {background: 'dark'}),
     ], {anchorId: 'start', background: 'lightGrey'}),
+    ],
   }
 
   const learnWithUs = {_id: 'learnWithUs', _type: 'learnWithUs'}

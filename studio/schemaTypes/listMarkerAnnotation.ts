@@ -1,17 +1,8 @@
 import {defineType, defineField} from 'sanity'
 import {textIcon} from './toolbarIcons'
+import {colorOptions, customColorField} from './palette'
 
-// Same palette as Text Color. Without this option bullets, numbers and checkmarks are Okaloa Red.
-export const MARKER_COLORS = [
-  {title: 'Okaloa Red (default)', value: 'brand-red'},
-  {title: 'Muted Gray', value: 'muted'},
-  {title: 'Dark Charcoal', value: 'dark'},
-  {title: 'White', value: 'white'},
-  {title: 'Navy / Slate', value: 'navy'},
-  {title: 'Green', value: 'green'},
-  {title: 'Amber', value: 'amber'},
-]
-
+// Without this option bullets, numbers and checkmarks are Okaloa Red.
 export default defineType({
   name: 'listMarker',
   title: 'Bullet / number colour',
@@ -23,8 +14,9 @@ export default defineType({
       name: 'color',
       type: 'string',
       title: 'Colour',
-      options: {list: MARKER_COLORS, layout: 'radio'},
+      options: {list: colorOptions()},
       initialValue: 'brand-red',
     }),
+    customColorField('customColor', 'color'),
   ],
 })

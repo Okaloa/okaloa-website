@@ -1,11 +1,15 @@
 import {defineType, defineField} from 'sanity'
 import {BlockElementIcon} from '@sanity/icons/BlockElement'
 import {describeContent, firstHeading, firstImage} from './previewText'
+import {CUSTOM, customColorField, surfacePaletteOptions} from './palette'
 
+// Background choices for boxes and page sections: the three original ones, the palette and a custom colour.
 export const BOX_BACKGROUNDS = [
   {title: 'White', value: 'white'},
   {title: 'Light grey', value: 'lightGrey'},
   {title: 'Dark (hero & footer colour)', value: 'dark'},
+  ...surfacePaletteOptions(['white']),
+  CUSTOM,
 ]
 
 export default defineType({
@@ -25,9 +29,10 @@ export default defineType({
       name: 'background',
       title: 'Background colour',
       type: 'string',
-      options: {list: BOX_BACKGROUNDS, layout: 'radio', direction: 'horizontal'},
+      options: {list: BOX_BACKGROUNDS},
       initialValue: 'white',
     }),
+    customColorField('backgroundCustom', 'background'),
     defineField({
       name: 'topBorder',
       title: 'Top border',
@@ -36,14 +41,14 @@ export default defineType({
       options: {
         list: [
           {title: 'None', value: 'none'},
-          {title: 'Okaloa Red', value: 'red'},
-          {title: 'Dark', value: 'dark'},
+          {title: 'Dark (hero & footer colour)', value: 'dark'},
+          ...surfacePaletteOptions(),
+          CUSTOM,
         ],
-        layout: 'radio',
-        direction: 'horizontal',
       },
       initialValue: 'none',
     }),
+    customColorField('topBorderCustom', 'topBorder'),
     defineField({
       name: 'rounded',
       title: 'Rounded corners',
@@ -55,7 +60,8 @@ export default defineType({
     select: {content: 'content', background: 'background', topBorder: 'topBorder'},
     prepare({content, background, topBorder}) {
       const bg = BOX_BACKGROUNDS.find((b) => b.value === background)?.title.replace(/ \(.*\)/, '') || 'White'
-      const border = topBorder === 'red' ? ' · red top border' : topBorder === 'dark' ? ' · dark top border' : ''
+      const borderTitle = [{title: 'Dark', value: 'dark'}, ...surfacePaletteOptions(), CUSTOM].find((o) => o.value === topBorder)?.title
+      const border = borderTitle ? ` · ${borderTitle.replace(' (hex code)', '').toLowerCase()} top border` : ''
       const image = firstImage(content)
       return {
         title: firstHeading(content) || (image ? 'Image' : 'Empty box'),

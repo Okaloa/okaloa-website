@@ -71,10 +71,33 @@
 .rt-box--lightGrey { background-color: var(--color-bg-light-soft); }
 .rt-box--dark { background-color: var(--color-bg-dark-hero); }
 
+/* Palette and custom backgrounds, for boxes and page sections.
+   Light or dark text is chosen in the code (surface-dark / surface-light). */
+.rt-box--red, .page-section--red { background-color: var(--color-brand-red); }
+.rt-box--muted, .page-section--muted { background-color: var(--color-text-dark-muted); }
+.rt-box--charcoal, .page-section--charcoal { background-color: var(--color-text-dark); }
+.rt-box--risk-pink, .page-section--risk-pink { background-color: var(--color-risk-pink); }
+.rt-box--risk-blue, .page-section--risk-blue { background-color: var(--color-risk-blue); }
+.rt-box--risk-green, .page-section--risk-green { background-color: var(--color-risk-green); }
+.rt-box--risk-yellow, .page-section--risk-yellow { background-color: var(--color-risk-yellow); }
+.rt-box--okaloa-green, .page-section--okaloa-green { background-color: var(--color-okaloa-green); }
+.rt-box--okaloa-blue, .page-section--okaloa-blue { background-color: var(--color-okaloa-blue); }
+.rt-box--custom, .page-section--custom { background-color: var(--surface-bg); }
+
 .rt-box--rounded { border-radius: 24px; }
 
 .rt-box--border-red { border-top: 8px solid var(--color-brand-red); }
 .rt-box--border-dark { border-top: 6px solid var(--color-bg-dark-hero); }
+.rt-box--border-muted { border-top: 8px solid var(--color-text-dark-muted); }
+.rt-box--border-charcoal { border-top: 8px solid var(--color-text-dark); }
+.rt-box--border-white { border-top: 8px solid var(--color-neutral-white); }
+.rt-box--border-risk-pink { border-top: 8px solid var(--color-risk-pink); }
+.rt-box--border-risk-blue { border-top: 8px solid var(--color-risk-blue); }
+.rt-box--border-risk-green { border-top: 8px solid var(--color-risk-green); }
+.rt-box--border-risk-yellow { border-top: 8px solid var(--color-risk-yellow); }
+.rt-box--border-okaloa-green { border-top: 8px solid var(--color-okaloa-green); }
+.rt-box--border-okaloa-blue { border-top: 8px solid var(--color-okaloa-blue); }
+.rt-box--border-custom { border-top: 8px solid var(--box-border-color); }
 
 /* Boxes inside boxes or columns are cards: tighter and smaller corners */
 :is(.rt-box, .rt-column) .rt-box {
@@ -239,7 +262,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(227, 89, 61, 0.12) 0%, rgba(37, 52, 55, 0) 70%);
+  background: radial-gradient(circle at center, rgba(221, 99, 67, 0.12) 0%, rgba(37, 52, 55, 0) 70%);
   pointer-events: none;
 }
 
@@ -306,4 +329,18 @@
 /* Hero headings wrap into lines of similar length on small screens (no single word left on its own line) */
 .hero-block :is(h1, h2, h3, h4) {
   text-wrap: balance;
+}
+
+/* On an Okaloa Red background, the red details (default list markers, links, buttons) switch to white */
+:is(.rt-box--red, .page-section--red) .content-list li:not([class*="marker-"])::marker {
+  color: var(--surface-heading);
+}
+
+:is(.rt-box--red, .page-section--red) .content-link {
+  color: var(--surface-heading);
+}
+
+:is(.rt-box--red, .page-section--red) .content-button {
+  background-color: var(--color-neutral-white);
+  color: var(--color-brand-red) !important;
 }

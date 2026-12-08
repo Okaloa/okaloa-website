@@ -3,8 +3,8 @@
 /* --- Okaloa Custom Design Tokens --- */
 :root {
   /* Primary Brand Colors */
-  --color-brand-red: #e3593d;
-  --color-brand-red-hover: #cc4d33;
+  --color-brand-red: #dd6343;          /* Okaloa Red (brand code) */
+  --color-brand-red-hover: #c4533a;    /* Okaloa Red, slightly darker for hover */
   --color-brand-red-light: #fff5f5;
   
   /* Background Color System (Pivot from Navy to Okaloa colors) */
@@ -16,12 +16,20 @@
   --color-neutral-white: #ffffff;      /* Bright white for text and buttons */
   
   /* Text Color System */
-  --color-text-dark: #1a202c;          /* Off-black text for light sections */
+  --color-text-dark: #3e3f59;          /* Dark Charcoal (brand code): headings and dark text */
   --color-text-dark-muted: #4a5568;    /* Muted grey for descriptions */
   
   --color-text-light: rgba(255, 255, 255, 0.95);  /* White text for dark hero */
   --color-text-light-muted: rgba(255, 255, 255, 0.7);
   
+  /* Palette additions (Text Colour, bullet colour, box and section colours) */
+  --color-risk-pink: #a4365f;
+  --color-risk-blue: #5c81be;
+  --color-risk-green: #72a295;
+  --color-risk-yellow: #f7a231;
+  --color-okaloa-green: #82a272;
+  --color-okaloa-blue: #627f96;
+
   --color-neutral-border: #e2e8f0;     /* Border color for cards */
   --color-neutral-border-dark: rgba(255, 255, 255, 0.08);
   
@@ -304,9 +312,36 @@ a:hover {
 .content-list li.marker-muted::marker { color: var(--color-text-dark-muted); }
 .content-list li.marker-dark::marker { color: var(--color-text-dark); }
 .content-list li.marker-white::marker { color: var(--color-neutral-white); }
-.content-list li.marker-navy::marker { color: #2b6cb0; }
-.content-list li.marker-green::marker { color: #2f855a; }
-.content-list li.marker-amber::marker { color: #d97706; }
+.content-list li.marker-risk-pink::marker { color: var(--color-risk-pink); }
+.content-list li.marker-risk-blue::marker { color: var(--color-risk-blue); }
+.content-list li.marker-risk-green::marker { color: var(--color-risk-green); }
+.content-list li.marker-risk-yellow::marker { color: var(--color-risk-yellow); }
+.content-list li.marker-okaloa-green::marker { color: var(--color-okaloa-green); }
+.content-list li.marker-okaloa-blue::marker { color: var(--color-okaloa-blue); }
+.content-list li.marker-custom::marker { color: var(--custom-color); }
+
+/* Centred or right-aligned lists (Text Alignment, or a section with "Centre content"):
+   the marker moves with the text instead of staying at the left edge.
+   Left-aligned lists are not affected. */
+.content-list li:is(.text-align-center, .text-align-right),
+.page-section--centred .content-list li:not(.text-align-left, .text-align-justify) {
+  list-style-position: inside;
+}
+
+.page-section--centred .content-list {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+}
+
+.content-list li:is(.text-align-center, .text-align-right) {
+  padding-left: 0;
+}
+
+/* Aligned list items stay list items (the general .text-align-* rules make elements plain blocks) */
+.content-list li:is(.text-align-center, .text-align-right, .text-align-left, .text-align-justify) {
+  display: list-item;
+}
 
 /* Clickable Links & Underlines */
 .content-link {
@@ -351,7 +386,7 @@ a:hover {
 
 .content-separator.separator-accent {
   height: 2px;
-  background: linear-gradient(90deg, var(--color-brand-red) 0%, rgba(227, 89, 61, 0.2) 100%);
+  background: linear-gradient(90deg, var(--color-brand-red) 0%, rgba(221, 99, 67, 0.2) 100%);
   border-radius: 2px;
 }
 
@@ -459,9 +494,28 @@ a:hover {
 .text-color-muted, p .text-color-muted, div .text-color-muted, a .text-color-muted { color: var(--color-text-dark-muted) !important; }
 .text-color-dark, p .text-color-dark, div .text-color-dark, a .text-color-dark { color: var(--color-text-dark) !important; }
 .text-color-white, p .text-color-white, div .text-color-white, a .text-color-white { color: var(--color-neutral-white) !important; }
-.text-color-navy, p .text-color-navy, div .text-color-navy, a .text-color-navy { color: #2b6cb0 !important; }
-.text-color-green, p .text-color-green, div .text-color-green, a .text-color-green { color: #2f855a !important; }
-.text-color-amber, p .text-color-amber, div .text-color-amber, a .text-color-amber { color: #d97706 !important; }
+.text-color-risk-pink, p .text-color-risk-pink, div .text-color-risk-pink, a .text-color-risk-pink { color: var(--color-risk-pink) !important; }
+.text-color-risk-blue, p .text-color-risk-blue, div .text-color-risk-blue, a .text-color-risk-blue { color: var(--color-risk-blue) !important; }
+.text-color-risk-green, p .text-color-risk-green, div .text-color-risk-green, a .text-color-risk-green { color: var(--color-risk-green) !important; }
+.text-color-risk-yellow, p .text-color-risk-yellow, div .text-color-risk-yellow, a .text-color-risk-yellow { color: var(--color-risk-yellow) !important; }
+.text-color-okaloa-green, p .text-color-okaloa-green, div .text-color-okaloa-green, a .text-color-okaloa-green { color: var(--color-okaloa-green) !important; }
+.text-color-okaloa-blue, p .text-color-okaloa-blue, div .text-color-okaloa-blue, a .text-color-okaloa-blue { color: var(--color-okaloa-blue) !important; }
+.text-color-custom, p .text-color-custom, div .text-color-custom, a .text-color-custom { color: var(--custom-color) !important; }
+
+/* Readability: on dark backgrounds (dark sections and boxes, see sections.css), text colours with
+   too little contrast there (below 3:1) are shown in the normal light text colour instead. */
+.surface-dark :is(.text-color-muted, .text-color-dark, .text-color-risk-pink, .color-low-on-dark) {
+  color: var(--surface-text) !important;
+}
+
+.surface-dark :is(h1, h2, h3, h4) :is(.text-color-muted, .text-color-dark, .text-color-risk-pink, .color-low-on-dark) {
+  color: var(--surface-heading) !important;
+}
+
+.surface-dark .content-list li.color-low-on-dark::marker,
+.surface-dark .content-list li:is(.marker-muted, .marker-dark, .marker-risk-pink)::marker {
+  color: var(--surface-text);
+}
 
 .lead-text {
   font-size: 1.3rem !important;

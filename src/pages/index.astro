@@ -6,9 +6,6 @@ import HeroSection from '../components/HeroSection.astro';
 import PageSection from '../components/PageSection.astro';
 import { fetchSingleton, fetchFooterTagline } from '../utils/sanity';
 
-// Fixed section order of the "Homepage" document in Sanity.
-const SECTION_FIELDS = ['shift', 'yourTurn', 'riskOrigin', 'aiChanges', 'differentQuestion', 'whereToStart'];
-
 const page = (await fetchSingleton('home')) || {};
 const footerTagline = await fetchFooterTagline();
 ---
@@ -19,5 +16,6 @@ const footerTagline = await fetchFooterTagline();
   footerTagline={footerTagline}
 >
   <HeroSection section={page.hero} />
-  {SECTION_FIELDS.map((field) => <PageSection section={page[field]} />)}
+  {/* Sections in the order chosen in Sanity */}
+  {(page.sections || []).map((section: any) => <PageSection section={section} />)}
 </Layout>

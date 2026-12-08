@@ -1,13 +1,15 @@
 ---
 // A full-width page band: optional label, optional anchor id, background colour
 // and rich text content. Not rendered at all while its content is empty.
-import { portableTextToHtml, hasContent, surfaceClass, SURFACE_BACKGROUNDS } from '../utils/sanity';
+import { portableTextToHtml, hasContent, surfaceAttributes } from '../utils/sanity';
+import { resolveSurface } from '../utils/palette';
 
 interface Props {
   section?: {
     label?: string;
     anchorId?: string;
     background?: string;
+    backgroundCustom?: string;
     centred?: boolean;
     content?: any[];
   };
@@ -15,18 +17,15 @@ interface Props {
 
 const { section } = Astro.props;
 const show = hasContent(section?.content);
-const background = SURFACE_BACKGROUNDS.includes(section?.background || '') ? section!.background! : 'white';
+// Background class, light/dark text, and the colour itself for a custom background
+const surface = surfaceAttributes('page-section', resolveSurface(section?.background, section?.backgroundCustom));
 ---
 
 {show && (
   <section
     id={section?.anchorId || undefined}
-    class:list={[
-      'page-section',
-      `page-section--${background}`,
-      surfaceClass(background),
-      { 'page-section--centred': section?.centred },
-    ]}
+    class:list={['page-section', surface.classes, { 'page-section--centred': section?.centred }]}
+    style={surface.style || undefined}
   >
     <div class="page-section__inner">
       {section?.label && <p class="section-label">{section.label}</p>}

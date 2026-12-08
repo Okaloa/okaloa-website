@@ -1,5 +1,6 @@
 import {createClient} from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
+import { paletteKey, isHex, lowOnDark, resolveSurface, resolveBorder, type Surface } from './palette'
 
 const SANITY_PROJECT_ID = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'b7wqv3yo';
 const SANITY_DATASET = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
@@ -48,10 +49,6 @@ export function urlForImage(source: any): string | null {
   return null;
 }
 
-// Option values allowed in the Box / Columns / section schemas (anything else falls back to the default).
-export const SURFACE_BACKGROUNDS = ['white', 'lightGrey', 'dark'];
-const BOX_BORDERS = ['none', 'red', 'dark'];
-
 function pick(value: any, allowed: string[], fallback: string): string {
   return allowed.includes(value) ? value : fallback;
 }
@@ -66,9 +63,22 @@ export function hasContent(blocks: any): boolean {
   });
 }
 
-/** The CSS class that sets light or dark text for a background. */
-export function surfaceClass(background: string): string {
-  return background === 'dark' ? 'surface-dark' : 'surface-light';
+/** CSS classes and (for custom colours only) the style setting for a box or section background. */
+export function surfaceAttributes(prefix: string, surface: Surface): { classes: string; style: string } {
+  return {
+    classes: `${prefix}--${surface.key} ${surface.dark ? 'surface-dark' : 'surface-light'}`,
+    style: surface.key === 'custom' ? `--surface-bg: ${surface.hex}` : '',
+  };
+}
+
+/** Text colour / marker colour: palette class, or a custom hex passed as CSS variable. */
+function colorAttributes(prefix: string, color: any, custom: any): { classes: string; style: string } | null {
+  if (color === 'custom' && isHex(custom)) {
+    // Custom colours too dark for dark backgrounds get the light text colour there (see global.css)
+    return { classes: `${prefix}-custom${lowOnDark(custom) ? ' color-low-on-dark' : ''}`, style: ` style="--custom-color: ${custom}"` };
+  }
+  const key = paletteKey(color);
+  return key ? { classes: `${prefix}-${key}`, style: '' } : null;
 }
 
 interface RenderOptions {
@@ -149,8 +159,9 @@ function renderChildren(block: any): string {
             text = `<span class="font-family-${def.family}">${text}</span>`;
           }
         } else if (def._type === 'textColor') {
-          if (def.color && def.color !== 'default' && def.color !== 'none') {
-            text = `<span class="text-color-${def.color}">${text}</span>`;
+          const color = colorAttributes('text-color', def.color, def.customColor);
+          if (color) {
+            text = `<span class="${color.classes}"${color.style}>${text}</span>`;
           }
         } else if (def._type === 'fontSize') {
           const px = Math.round(Number(def.pixels));
@@ -221,16 +232,17 @@ function renderImage(block: any): string {
 }
 
 function renderBox(block: any, options: RenderOptions): string {
-  const background = pick(block.background, SURFACE_BACKGROUNDS, 'white');
-  const border = pick(block.topBorder, BOX_BORDERS, 'none');
+  const surface = surfaceAttributes('rt-box', resolveSurface(block.background, block.backgroundCustom));
+  const border = resolveBorder(block.topBorder, block.topBorderCustom);
   const classes = [
     'rt-box',
-    `rt-box--${background}`,
-    surfaceClass(background),
-    border !== 'none' ? `rt-box--border-${border}` : '',
+    surface.classes,
+    border ? `rt-box--border-${border.key}` : '',
     block.rounded === false ? '' : 'rt-box--rounded',
   ].filter(Boolean).join(' ');
-  return `<div class="${classes}"><div class="rt-flow">${portableTextToHtml(block.content, options)}</div></div>`;
+  const styles = [surface.style, border?.key === 'custom' ? `--box-border-color: ${border.hex}` : ''].filter(Boolean).join('; ');
+  const style = styles ? ` style="${styles}"` : '';
+  return `<div class="${classes}"${style}><div class="rt-flow">${portableTextToHtml(block.content, options)}</div></div>`;
 }
 
 function renderColumns(block: any, options: RenderOptions): string {
@@ -249,8 +261,15 @@ const LIST_OPEN_TAGS: Record<string, string> = {
   check: '<ul class="content-list check-list">',
 };
 
-// Palette for "Bullet / number colour" (same values as Text Color in Sanity).
-const MARKER_COLORS = ['brand-red', 'muted', 'dark', 'white', 'navy', 'green', 'amber'];
+/** Text alignment class from the block style or a Text Alignment annotation ('' when none). */
+function blockAlignClass(block: any): string {
+  const style = block.style || 'normal';
+  if (['center', 'right', 'left', 'justify'].includes(style)) return `text-align-${style}`;
+  const alignDef = (block.markDefs || []).find(
+    (def: any) => def?._type === 'textAlignment' && def.alignment && def.alignment !== 'default'
+  );
+  return alignDef ? `text-align-${alignDef.alignment}` : '';
+}
 
 export function portableTextToHtml(blocks: any, options: RenderOptions = {}): string {
   if (!blocks) return '';
@@ -337,8 +356,11 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
         const marker = (block.markDefs || []).find(
           (def: any) => def?._type === 'listMarker' && usedMarks.includes(def._key)
         );
-        const markerClass = marker && MARKER_COLORS.includes(marker.color) ? ` class="marker-${marker.color}"` : '';
-        html += `<li${markerClass}>${innerText}</li>`;
+        const markerColor = marker ? colorAttributes('marker', marker.color, marker.customColor) : null;
+        // Text Alignment on a list item (centre/right also moves the marker, see global.css)
+        const alignClass = blockAlignClass(block);
+        const liClasses = [markerColor?.classes, alignClass].filter(Boolean).join(' ');
+        html += `<li${liClasses ? ` class="${liClasses}"` : ''}${markerColor?.style || ''}>${innerText}</li>`;
       } else {
         closeList();
         let innerText = renderChildren(block);
@@ -346,19 +368,8 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
           innerText = '<br />';
         }
         const style = block.style || 'normal';
-        let alignClass = '';
-        if (style === 'center') alignClass = ' text-align-center';
-        else if (style === 'right') alignClass = ' text-align-right';
-        else if (style === 'left') alignClass = ' text-align-left';
-        else if (style === 'justify') alignClass = ' text-align-justify';
-
-        // Also pick up textAlignment annotation if applied to any child span
-        if (!alignClass && block.markDefs && Array.isArray(block.markDefs)) {
-          const alignDef = block.markDefs.find(
-            (def: any) => def._type === 'textAlignment' && def.alignment && def.alignment !== 'default'
-          );
-          if (alignDef) alignClass = ` text-align-${alignDef.alignment}`;
-        }
+        const alignName = blockAlignClass(block);
+        const alignClass = alignName ? ` ${alignName}` : '';
 
         let tag = 'p';
         if (style === 'h2') tag = options.h2As || 'h2';

@@ -1,5 +1,7 @@
 import {defineType, defineField} from 'sanity'
 import {BOX_BACKGROUNDS} from './box'
+import {customColorField, surfaceHex, swatch} from './palette'
+import {firstHeading} from './previewText'
 
 export default defineType({
   name: 'pageSection',
@@ -26,9 +28,10 @@ export default defineType({
       title: 'Background colour',
       type: 'string',
       description: 'Fills the full width of the page.',
-      options: {list: BOX_BACKGROUNDS, layout: 'radio', direction: 'horizontal'},
+      options: {list: BOX_BACKGROUNDS},
       initialValue: 'white',
     }),
+    customColorField('backgroundCustom', 'background'),
     defineField({
       name: 'centred',
       title: 'Centre content',
@@ -42,4 +45,17 @@ export default defineType({
       type: 'richText',
     }),
   ],
+  // How the section appears in the Sections list
+  preview: {
+    select: {label: 'label', content: 'content', background: 'background', backgroundCustom: 'backgroundCustom', centred: 'centred', anchorId: 'anchorId'},
+    prepare({label, content, background, backgroundCustom, centred, anchorId}) {
+      const bg = BOX_BACKGROUNDS.find((b) => b.value === (background || 'white'))?.title.replace(/ \(.*\)/, '')
+      const bgText = background === 'custom' ? `Custom ${backgroundCustom || ''}`.trim() : bg
+      return {
+        title: label || firstHeading(content) || 'New section (empty)',
+        subtitle: [bgText, centred ? 'centred' : '', anchorId ? `#${anchorId}` : ''].filter(Boolean).join(' · '),
+        media: swatch(surfaceHex(background || 'white', backgroundCustom) || '#ffffff'),
+      }
+    },
+  },
 })
