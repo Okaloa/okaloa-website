@@ -1,5 +1,6 @@
 import React from 'react'
 import {defineType, defineField} from 'sanity'
+import {ColorWheelIcon} from '@sanity/icons/ColorWheel'
 
 const colorMap: Record<string, string> = {
   'brand-red': '#e3593d',
@@ -25,6 +26,7 @@ export default defineType({
   name: 'textColor',
   title: 'Text Color',
   type: 'object',
+  icon: ColorWheelIcon,
   components: {
     annotation: TextColorRender
   },

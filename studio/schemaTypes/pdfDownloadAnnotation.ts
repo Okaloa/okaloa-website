@@ -1,9 +1,11 @@
 import {defineType, defineField} from 'sanity'
+import {DocumentPdfIcon} from '@sanity/icons/DocumentPdf'
 
 export default defineType({
   name: 'pdfDownload',
   title: 'PDF Download',
   type: 'object',
+  icon: DocumentPdfIcon,
   fields: [
     defineField({
       name: 'file',

@@ -2,7 +2,6 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
-import HeroSection from '../components/HeroSection.astro';
 import PageSection from '../components/PageSection.astro';
 import { fetchSingleton, fetchFooterTagline } from '../utils/sanity';
 
@@ -18,6 +17,7 @@ const footerTagline = await fetchFooterTagline();
   description="Build your de-risking capability."
   footerTagline={footerTagline}
 >
-  <HeroSection section={page.hero} />
+  {/* No hero on this page: a dark strip sits behind the menu, like on the About page */}
+  <div class="hero-strip" aria-hidden="true"></div>
   {SECTION_FIELDS.map((field) => <PageSection section={page[field]} />)}
 </Layout>

@@ -1,5 +1,6 @@
 import React from 'react'
 import {defineType, defineField} from 'sanity'
+import {textIcon} from './toolbarIcons'
 
 const LineSpacingRender = (props: any) => {
   return React.createElement(
@@ -13,6 +14,7 @@ export default defineType({
   name: 'lineSpacing',
   title: 'Line Spacing',
   type: 'object',
+  icon: textIcon('↕', 'Line Spacing'),
   components: {
     annotation: LineSpacingRender
   },

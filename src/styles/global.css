@@ -294,6 +294,20 @@ a:hover {
   font-weight: bold;
 }
 
+/* Checkmark list: same red marker as the other lists, a tick instead of a dot */
+.check-list {
+  list-style-type: "✓  ";
+}
+
+/* "Bullet / number colour" chosen in the editor (the text colour stays as it is) */
+.content-list li.marker-brand-red::marker { color: var(--color-brand-red); }
+.content-list li.marker-muted::marker { color: var(--color-text-dark-muted); }
+.content-list li.marker-dark::marker { color: var(--color-text-dark); }
+.content-list li.marker-white::marker { color: var(--color-neutral-white); }
+.content-list li.marker-navy::marker { color: #2b6cb0; }
+.content-list li.marker-green::marker { color: #2f855a; }
+.content-list li.marker-amber::marker { color: #d97706; }
+
 /* Clickable Links & Underlines */
 .content-link {
   color: var(--color-brand-red);
@@ -419,6 +433,18 @@ a:hover {
 .text-size-md { font-size: 1.15rem !important; }
 .text-size-lg { font-size: 1.35rem !important; }
 .text-size-xl { font-size: 1.6rem !important; }
+/* Font Size typed in pixels in the editor (--font-size-px is set on the text).
+   Up to 18px the size is used as is. Larger sizes shrink with the screen width
+   (full size from about 1200px wide) down to a phone minimum of
+   18px + a third of the rest: 84px becomes about 40px, 44px about 27px. */
+.text-size-px {
+  font-size: clamp(
+    min(var(--font-size-px) * 1px, 18px + (var(--font-size-px) - 18) * 0.33px),
+    var(--font-size-px) * 100vw / 1200,
+    var(--font-size-px) * 1px
+  ) !important;
+}
+
 .text-size-xxl { font-size: clamp(2.5rem, 7vw, 6.25rem) !important; line-height: 1 !important; }
 
 /* Line Spacing Classes */

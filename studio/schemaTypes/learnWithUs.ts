@@ -6,7 +6,6 @@ export default defineType({
   title: 'Learn with us',
   type: 'document',
   fields: [
-    section('hero', 'Hero', 'heroSection'),
     section('section1', 'Section 1'),
     section('section2', 'Section 2'),
     section('section3', 'Section 3'),

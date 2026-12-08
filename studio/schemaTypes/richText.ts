@@ -1,5 +1,8 @@
 import {defineType, defineArrayMember} from 'sanity'
 import {ImageIcon} from '@sanity/icons/Image'
+import {UlistIcon} from '@sanity/icons/Ulist'
+import {OlistIcon} from '@sanity/icons/Olist'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {imageFields, imagePreview} from './imageBlock'
 
 export default defineType({
@@ -22,8 +25,9 @@ export default defineType({
         {title: 'Quote', value: 'blockquote'},
       ],
       lists: [
-        {title: 'Bullet Points', value: 'bullet'},
-        {title: 'Numbered List', value: 'number'},
+        {title: 'Bullet Points', value: 'bullet', icon: UlistIcon},
+        {title: 'Numbered List', value: 'number', icon: OlistIcon},
+        {title: 'Checkmarks', value: 'check', icon: CheckmarkIcon},
       ],
       marks: {
         decorators: [
@@ -33,11 +37,13 @@ export default defineType({
           {title: 'Strikethrough', value: 'strike-through'},
           {title: 'Code', value: 'code'},
         ],
+        // Order = order in the toolbar; the ones that don't fit go into the "…" menu
         annotations: [
           {name: 'link', type: 'link'},
-          {name: 'pdfDownload', type: 'pdfDownload'},
           {name: 'textColor', type: 'textColor'},
           {name: 'fontSize', type: 'fontSize'},
+          {name: 'listMarker', type: 'listMarker'},
+          {name: 'pdfDownload', type: 'pdfDownload'},
           {name: 'fontFamily', type: 'fontFamily'},
           {name: 'textAlignment', type: 'textAlignment'},
           {name: 'lineSpacing', type: 'lineSpacing'},

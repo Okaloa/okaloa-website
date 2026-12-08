@@ -153,9 +153,15 @@ function renderChildren(block: any): string {
             text = `<span class="text-color-${def.color}">${text}</span>`;
           }
         } else if (def._type === 'fontSize') {
-          if (def.size && def.size !== 'default') {
+          const px = Math.round(Number(def.pixels));
+          if (px >= 8 && px <= 200) {
+            // Any size in pixels: the number goes in a CSS variable, the scaling rules are in global.css
+            text = `<span class="text-size-px" style="--font-size-px: ${px}">${text}</span>`;
+          } else if (def.size && def.size !== 'default') {
             text = `<span class="text-size-${def.size}">${text}</span>`;
           }
+        } else if (def._type === 'listMarker') {
+          // Colours the list bullet/number (see the list item), not the text itself.
         } else if (def._type === 'textAlignment') {
           // Alignment is applied at the paragraph level (see portableTextToHtml),
           // never as an inline span — so we skip wrapping here intentionally.
@@ -237,6 +243,15 @@ function renderColumns(block: any, options: RenderOptions): string {
   return `<div class="rt-columns rt-columns--${count} rt-columns--${align}">${inner}</div>`;
 }
 
+const LIST_OPEN_TAGS: Record<string, string> = {
+  bullet: '<ul class="content-list bullet-list">',
+  number: '<ol class="content-list number-list">',
+  check: '<ul class="content-list check-list">',
+};
+
+// Palette for "Bullet / number colour" (same values as Text Color in Sanity).
+const MARKER_COLORS = ['brand-red', 'muted', 'dark', 'white', 'navy', 'green', 'amber'];
+
 export function portableTextToHtml(blocks: any, options: RenderOptions = {}): string {
   if (!blocks) return '';
   if (typeof blocks === 'string') {
@@ -248,7 +263,7 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
   let currentListType: string | null = null;
 
   const closeList = () => {
-    if (currentListType === 'bullet') {
+    if (currentListType === 'bullet' || currentListType === 'check') {
       html += '</ul>';
     } else if (currentListType === 'number') {
       html += '</ol>';
@@ -311,13 +326,19 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
         if (currentListType !== listType) {
           closeList();
           currentListType = listType;
-          html += listType === 'bullet' ? '<ul class="content-list bullet-list">' : '<ol class="content-list number-list">';
+          html += LIST_OPEN_TAGS[listType] || LIST_OPEN_TAGS.bullet;
         }
         let innerText = renderChildren(block);
         if (!innerText || !innerText.trim()) {
           innerText = '<br />';
         }
-        html += `<li>${innerText}</li>`;
+        // "Bullet / number colour" chosen on (part of) this item's text
+        const usedMarks = (block.children || []).flatMap((child: any) => child?.marks || []);
+        const marker = (block.markDefs || []).find(
+          (def: any) => def?._type === 'listMarker' && usedMarks.includes(def._key)
+        );
+        const markerClass = marker && MARKER_COLORS.includes(marker.color) ? ` class="marker-${marker.color}"` : '';
+        html += `<li${markerClass}>${innerText}</li>`;
       } else {
         closeList();
         let innerText = renderChildren(block);

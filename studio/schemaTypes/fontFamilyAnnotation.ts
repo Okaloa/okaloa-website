@@ -1,5 +1,6 @@
 import React from 'react'
 import {defineType, defineField} from 'sanity'
+import {textIcon} from './toolbarIcons'
 
 const FontFamilyRender = (props: any) => {
   return React.createElement(
@@ -13,6 +14,7 @@ export default defineType({
   name: 'fontFamily',
   title: 'Font Type / Family',
   type: 'object',
+  icon: textIcon('Ff', 'Font Type'),
   components: {
     annotation: FontFamilyRender
   },

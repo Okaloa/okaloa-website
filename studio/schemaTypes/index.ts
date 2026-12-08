@@ -5,6 +5,7 @@ import fontSizeAnnotation from './fontSizeAnnotation'
 import fontFamilyAnnotation from './fontFamilyAnnotation'
 import textAlignmentAnnotation from './textAlignmentAnnotation'
 import lineSpacingAnnotation from './lineSpacingAnnotation'
+import listMarkerAnnotation from './listMarkerAnnotation'
 import imageBlock from './imageBlock'
 import separator from './separator'
 import quote from './quote'
@@ -31,6 +32,7 @@ export const schemaTypes = [
   fontFamilyAnnotation,
   textAlignmentAnnotation,
   lineSpacingAnnotation,
+  listMarkerAnnotation,
   imageBlock,
   separator,
   quote,
