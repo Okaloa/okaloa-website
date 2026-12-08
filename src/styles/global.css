@@ -460,6 +460,14 @@ a:hover {
   display: block;
 }
 
+/* Image "Width" option from the editor (Full is the default above). Phones always use the full width. */
+.content-embedded-image.rt-image--medium { max-width: 50%; }
+.content-embedded-image.rt-image--small { max-width: 33.333%; }
+
+@media (max-width: 767px) {
+  .content-embedded-image:is(.rt-image--medium, .rt-image--small) { max-width: 100%; }
+}
+
 /* Sleek, Modern & Non-Disruptive Image Caption Styling */
 figcaption {
   margin-top: 0.65rem;

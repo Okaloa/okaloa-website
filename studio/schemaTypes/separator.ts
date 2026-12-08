@@ -1,9 +1,11 @@
+import {RemoveIcon} from '@sanity/icons/Remove'
 import {defineType, defineField} from 'sanity'
 
 export default defineType({
   name: 'separator',
   title: 'Line Separator',
   type: 'object',
+  icon: RemoveIcon,
   fields: [
     defineField({
       name: 'style',

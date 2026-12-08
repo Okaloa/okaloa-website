@@ -1,5 +1,6 @@
 import {defineType, defineArrayMember} from 'sanity'
-import {imageFields} from './imageBlock'
+import {ImageIcon} from '@sanity/icons/Image'
+import {imageFields, imagePreview} from './imageBlock'
 
 export default defineType({
   name: 'richText',
@@ -43,14 +44,19 @@ export default defineType({
         ]
       }
     }),
+    // Order = order in the editor's insert toolbar: the most used blocks first
+    defineArrayMember({ type: 'box' }),
+    defineArrayMember({ type: 'columns' }),
+    defineArrayMember({ type: 'imageBlock' }),
     defineArrayMember({ type: 'separator' }),
     defineArrayMember({ type: 'quote' }),
-    defineArrayMember({ type: 'imageBlock' }),
     defineArrayMember({
       type: 'image',
-      fields: imageFields
-    }),
-    defineArrayMember({ type: 'box' }),
-    defineArrayMember({ type: 'columns' })
+      // Images dropped or pasted straight into the text end up here
+      title: 'Image (pasted)',
+      icon: ImageIcon,
+      fields: imageFields,
+      preview: imagePreview
+    })
   ]
 })

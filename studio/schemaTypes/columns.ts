@@ -1,10 +1,12 @@
 import {defineType, defineField} from 'sanity'
-import {blocksToPreviewText} from './previewText'
+import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
+import {describeContent, firstHeading, firstImage} from './previewText'
 
 export default defineType({
   name: 'columns',
   title: 'Columns',
   type: 'object',
+  icon: SplitVerticalIcon,
   description: 'Two or three columns side by side. On phones they stack, from left to right.',
   fields: [
     defineField({
@@ -46,11 +48,18 @@ export default defineType({
     }),
   ],
   preview: {
-    select: {columnCount: 'columnCount', column1: 'column1', column2: 'column2'},
-    prepare({columnCount, column1, column2}) {
+    select: {columnCount: 'columnCount', column1: 'column1', column2: 'column2', column3: 'column3'},
+    prepare({columnCount, column1, column2, column3}) {
+      const count = columnCount === 3 ? 3 : 2
+      const cols = [column1, column2, column3].slice(0, count)
+      const image = cols.map(firstImage).find(Boolean)
+      // Per column: its first heading, or "image" when it only holds an image
+      const headings = cols.map((col) => firstHeading(col, 30) || (firstImage(col) ? '[image]' : '–'))
+      const allEmpty = cols.every((col) => describeContent(col) === 'empty')
       return {
-        title: blocksToPreviewText(column1) || blocksToPreviewText(column2) || 'Empty columns',
-        subtitle: `Columns · ${columnCount || 2}`,
+        title: allEmpty ? 'Empty columns' : `${count} columns: ${cols.map(describeContent).join(' | ')}`,
+        subtitle: allEmpty ? undefined : headings.join(' | '),
+        media: image ? {_type: 'image', asset: image.asset} : SplitVerticalIcon,
       }
     },
   },

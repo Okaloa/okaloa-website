@@ -1,9 +1,11 @@
+import {BlockquoteIcon} from '@sanity/icons/Blockquote'
 import {defineType, defineField} from 'sanity'
 
 export default defineType({
   name: 'quote',
   title: 'Quote Block',
   type: 'object',
+  icon: BlockquoteIcon,
   fields: [
     defineField({
       name: 'text',

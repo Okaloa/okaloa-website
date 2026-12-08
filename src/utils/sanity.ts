@@ -131,14 +131,14 @@ function renderChildren(block: any): string {
       } else if (markDefsMap[markKey]) {
         const def = markDefsMap[markKey];
         if (def._type === 'link') {
-          let href = def.href || '#';
+          let href = def.linkType === 'page' ? internalHref(def) : (def.href || '#');
           if (href && !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('/') && !href.startsWith('#')) {
             if (href.includes('@')) {
               href = `mailto:${href}`;
             }
           }
           // Append ?subject= for mailto: links when a subject is provided
-          if (href.startsWith('mailto:') && def.subject) {
+          if (def.linkType !== 'page' && href.startsWith('mailto:') && def.subject) {
             href += `?subject=${encodeURIComponent(def.subject)}`;
           }
           const target = def.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -185,6 +185,18 @@ function renderChildren(block: any): string {
   }).join('');
 }
 
+// Pages a "Page on this website" link may point to (same list as in the Sanity link options).
+const INTERNAL_PAGES = ['/', '/learn-with-us', '/flowlab', '/about', '/workshop', '/training', '/de-risking-poster'];
+
+/** href for a link to a page of this site, with an optional anchor, e.g. "/#shift". */
+function internalHref(def: any): string {
+  const page = INTERNAL_PAGES.includes(def.page) ? def.page : '/';
+  const anchor = (def.anchor || '').replace(/^#/, '').trim();
+  return anchor ? `${page}#${anchor}` : page;
+}
+
+const IMAGE_WIDTHS = ['full', 'medium', 'small'];
+
 function renderImage(block: any): string {
   const imgUrl = urlForImage(block);
   if (!imgUrl) return '';
@@ -195,7 +207,7 @@ function renderImage(block: any): string {
     ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}" />${img}</picture>`
     : img;
   return `
-          <figure class="content-embedded-image">
+          <figure class="content-embedded-image rt-image--${pick(block.width, IMAGE_WIDTHS, 'full')}">
             ${media}
             ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
           </figure>

@@ -14,5 +14,5 @@ export default defineType({
     section('section5', 'Section 5'),
     section('section6', 'Section 6'),
   ],
-  preview: {prepare: () => ({title: 'Learn with us'})},
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'Learn with us'})},
 })

@@ -258,13 +258,13 @@
   margin-top: 2.5rem;
 }
 
+/* Shown exactly as typed in Sanity (no forced capitals), sized like the previous homepage hero
+   so a short sentence fits on one line on desktop. */
 .hero-block h1 {
-  max-width: 60rem;
-  font-size: clamp(2.5rem, 6vw, 5.25rem);
-  font-weight: 900;
+  font-size: clamp(2.25rem, 3.9vw, 3.5rem);
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
   color: var(--color-text-light);
 }
 
@@ -296,4 +296,14 @@
   :is(.page-section, .hero-block) :is(p, li) {
     font-size: 1.125rem;
   }
+}
+
+/* Font Size from the editor always wins, also when it is set around a link or button */
+[class^="text-size-"] :is(.content-button, .content-link) {
+  font-size: inherit !important;
+}
+
+/* Hero headings wrap into lines of similar length on small screens (no single word left on its own line) */
+.hero-block :is(h1, h2, h3, h4) {
+  text-wrap: balance;
 }

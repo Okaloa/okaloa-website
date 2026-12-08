@@ -16,7 +16,7 @@ export default defineType({
     section('differentQuestion', '05 — A different question'),
     section('whereToStart', '06 — Where to start'),
   ],
-  preview: {prepare: () => ({title: 'Homepage'})},
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'Homepage'})},
 })
 
 export {section}

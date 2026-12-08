@@ -1,5 +1,6 @@
 import {defineType, defineField} from 'sanity'
-import {blocksToPreviewText} from './previewText'
+import {BlockElementIcon} from '@sanity/icons/BlockElement'
+import {describeContent, firstHeading, firstImage} from './previewText'
 
 export const BOX_BACKGROUNDS = [
   {title: 'White', value: 'white'},
@@ -11,6 +12,7 @@ export default defineType({
   name: 'box',
   title: 'Box',
   type: 'object',
+  icon: BlockElementIcon,
   description: 'A coloured container with its own content. Text turns light automatically on a dark background.',
   fields: [
     defineField({
@@ -50,12 +52,15 @@ export default defineType({
     }),
   ],
   preview: {
-    select: {content: 'content', background: 'background'},
-    prepare({content, background}) {
-      const bg = BOX_BACKGROUNDS.find((b) => b.value === background)?.title || 'White'
+    select: {content: 'content', background: 'background', topBorder: 'topBorder'},
+    prepare({content, background, topBorder}) {
+      const bg = BOX_BACKGROUNDS.find((b) => b.value === background)?.title.replace(/ \(.*\)/, '') || 'White'
+      const border = topBorder === 'red' ? ' · red top border' : topBorder === 'dark' ? ' · dark top border' : ''
+      const image = firstImage(content)
       return {
-        title: blocksToPreviewText(content) || 'Empty box',
-        subtitle: `Box · ${bg}`,
+        title: firstHeading(content) || (image ? 'Image' : 'Empty box'),
+        subtitle: `Box · ${bg}${border} · ${describeContent(content)}`,
+        media: image ? {_type: 'image', asset: image.asset} : BlockElementIcon,
       }
     },
   },

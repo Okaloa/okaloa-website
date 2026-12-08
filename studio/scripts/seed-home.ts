@@ -86,11 +86,12 @@ async function upload(file: string): Promise<string> {
 }
 
 const imageRef = (id: string) => ({_type: 'reference', _ref: id})
-const image = (id: string, alt: string, mobileId?: string) => ({
+const image = (id: string, alt: string, mobileId?: string, width: 'full' | 'medium' | 'small' = 'full') => ({
   _type: 'imageBlock',
   _key: key(),
   asset: imageRef(id),
   alt,
+  width,
   ...(mobileId ? {mobileImage: {_type: 'image', asset: imageRef(mobileId)}} : {}),
 })
 
@@ -124,7 +125,7 @@ async function main() {
     hero: {
       _type: 'heroSection',
       content: [
-        h2('Speed helps\nyou win.'),
+        h2('Speed helps you win.'),
         h2(red('But to win, you first need to survive.')),
         p({text: 'Moving fast is one thing. Doing so without breaking things is quite another.', italic: true}),
         button('Discover how', '#shift'),
@@ -145,8 +146,8 @@ async function main() {
 
     yourTurn: section('02 — Your turn', [
       h2('Think of the initiative on your desk right now. What keeps you up at night?'),
-      // In 2 columns (second one empty) so the image stays at about the reference width
-      columns('top', [image(img.topology, 'Risk topology: WHEN, execution risk; HOW, integration risk; WHAT, adoption risk; WHY, validity risk')], []),
+      // Medium width keeps the image at about the reference size
+      image(img.topology, 'Risk topology: WHEN, execution risk; HOW, integration risk; WHAT, adoption risk; WHY, validity risk', undefined, 'medium'),
       h3('Does building faster answer any of these questions?'),
       p('Behind each question lies a different kind of risk.'),
       h4({text: 'Execution risk', color: 'navy'}, ' gets most of the attention. ', red('The other three often do more damage, and surface late.')),
