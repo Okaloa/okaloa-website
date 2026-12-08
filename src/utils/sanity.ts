@@ -13,17 +13,67 @@ export const sanityClient = createClient({
 
 const builder = imageUrlBuilder(sanityClient)
 
+/** Fetch a single-document page (e.g. "home") by its id; null when it can't be loaded. */
+export async function fetchSingleton(id: string): Promise<any> {
+  try {
+    return await sanityClient.fetch(
+      `*[_id in [$id, "drafts." + $id]] | order(_updatedAt desc)[0]`,
+      { id }
+    );
+  } catch (e) {
+    console.error(`Failed to fetch "${id}" from Sanity CMS:`, e);
+    return null;
+  }
+}
+
+/** The footer tagline, which is still stored in the old homepage document ("Homepage (old)"). */
+export async function fetchFooterTagline(): Promise<any> {
+  const tagline = await sanityClient.fetch(
+    `*[_type == "homepage" && (_id == "homepage" || _id == "drafts.homepage")] | order(_updatedAt desc)[0].footerTagline`
+  ).catch(() => null);
+  return tagline ?? undefined; // undefined lets the Layout fall back to its default text
+}
+
 export function urlForImage(source: any): string | null {
   if (!source) return null;
   if (typeof source === 'string') return source;
   if (source.asset) {
     try {
-      return builder.image(source).auto('format').url();
+      // Only the asset is passed on, so images are always shown in full (never cropped).
+      return builder.image(source.asset).auto('format').url();
     } catch {
       return null;
     }
   }
   return null;
+}
+
+// Option values allowed in the Box / Columns / section schemas (anything else falls back to the default).
+export const SURFACE_BACKGROUNDS = ['white', 'lightGrey', 'dark'];
+const BOX_BORDERS = ['none', 'red', 'dark'];
+
+function pick(value: any, allowed: string[], fallback: string): string {
+  return allowed.includes(value) ? value : fallback;
+}
+
+/** True when a rich text value contains anything visible (text, an image, a box, …). */
+export function hasContent(blocks: any): boolean {
+  if (!Array.isArray(blocks)) return false;
+  return blocks.some((block: any) => {
+    if (!block) return false;
+    if (block._type !== 'block') return true;
+    return Array.isArray(block.children) && block.children.some((child: any) => (child?.text || '').trim());
+  });
+}
+
+/** The CSS class that sets light or dark text for a background. */
+export function surfaceClass(background: string): string {
+  return background === 'dark' ? 'surface-dark' : 'surface-light';
+}
+
+interface RenderOptions {
+  /** Render "Heading 2" with another tag, e.g. 'h1' in a page hero. */
+  h2As?: 'h1' | 'h2';
 }
 
 function escapeHtml(str: string): string {
@@ -92,7 +142,8 @@ function renderChildren(block: any): string {
             href += `?subject=${encodeURIComponent(def.subject)}`;
           }
           const target = def.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
-          text = `<a href="${escapeHtml(href)}"${target} class="content-link">${text}</a>`;
+          const linkClass = def.asButton ? 'content-button' : 'content-link';
+          text = `<a href="${escapeHtml(href)}"${target} class="${linkClass}">${text}</a>`;
         } else if (def._type === 'fontFamily') {
           if (def.family && def.family !== 'default') {
             text = `<span class="font-family-${def.family}">${text}</span>`;
@@ -134,7 +185,47 @@ function renderChildren(block: any): string {
   }).join('');
 }
 
-export function portableTextToHtml(blocks: any): string {
+function renderImage(block: any): string {
+  const imgUrl = urlForImage(block);
+  if (!imgUrl) return '';
+  const mobileUrl = urlForImage(block.mobileImage);
+  const img = `<img src="${imgUrl}" alt="${escapeHtml(block.alt || '')}" loading="lazy" />`;
+  // With a mobile image, phones (narrower than 768px) get that image instead.
+  const media = mobileUrl
+    ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}" />${img}</picture>`
+    : img;
+  return `
+          <figure class="content-embedded-image">
+            ${media}
+            ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
+          </figure>
+        `;
+}
+
+function renderBox(block: any, options: RenderOptions): string {
+  const background = pick(block.background, SURFACE_BACKGROUNDS, 'white');
+  const border = pick(block.topBorder, BOX_BORDERS, 'none');
+  const classes = [
+    'rt-box',
+    `rt-box--${background}`,
+    surfaceClass(background),
+    border !== 'none' ? `rt-box--border-${border}` : '',
+    block.rounded === false ? '' : 'rt-box--rounded',
+  ].filter(Boolean).join(' ');
+  return `<div class="${classes}"><div class="rt-flow">${portableTextToHtml(block.content, options)}</div></div>`;
+}
+
+function renderColumns(block: any, options: RenderOptions): string {
+  const count = block.columnCount === 3 ? 3 : 2;
+  const align = pick(block.verticalAlign, ['top', 'middle'], 'top');
+  const columns = [block.column1, block.column2, block.column3].slice(0, count);
+  const inner = columns
+    .map((column) => `<div class="rt-column rt-flow">${portableTextToHtml(column, options)}</div>`)
+    .join('');
+  return `<div class="rt-columns rt-columns--${count} rt-columns--${align}">${inner}</div>`;
+}
+
+export function portableTextToHtml(blocks: any, options: RenderOptions = {}): string {
   if (!blocks) return '';
   if (typeof blocks === 'string') {
     return `<p class="block-paragraph">${escapeHtml(blocks).replace(/\n/g, '<br />')}</p>`;
@@ -183,15 +274,19 @@ export function portableTextToHtml(blocks: any): string {
     // 3. Embedded Image element
     if (block._type === 'image' || block._type === 'imageBlock') {
       closeList();
-      const imgUrl = urlForImage(block);
-      if (imgUrl) {
-        html += `
-          <figure class="content-embedded-image">
-            <img src="${imgUrl}" alt="${escapeHtml(block.alt || '')}" loading="lazy" />
-            ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
-          </figure>
-        `;
-      }
+      html += renderImage(block);
+      continue;
+    }
+
+    // 3b. Box and Columns (each contains its own rich text)
+    if (block._type === 'box') {
+      closeList();
+      html += renderBox(block, options);
+      continue;
+    }
+    if (block._type === 'columns') {
+      closeList();
+      html += renderColumns(block, options);
       continue;
     }
 
@@ -233,7 +328,7 @@ export function portableTextToHtml(blocks: any): string {
         }
 
         let tag = 'p';
-        if (style === 'h2') tag = 'h2';
+        if (style === 'h2') tag = options.h2As || 'h2';
         else if (style === 'h3') tag = 'h3';
         else if (style === 'h4') tag = 'h4';
         else if (style === 'blockquote') tag = 'blockquote';

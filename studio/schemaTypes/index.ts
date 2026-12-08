@@ -8,6 +8,12 @@ import lineSpacingAnnotation from './lineSpacingAnnotation'
 import imageBlock from './imageBlock'
 import separator from './separator'
 import quote from './quote'
+import box from './box'
+import columns from './columns'
+import pageSection from './pageSection'
+import heroSection from './heroSection'
+import home from './home'
+import learnWithUs from './learnWithUs'
 import sectionContent from './sectionContent'
 import richText from './richText'
 import homepage from './homepage'
@@ -28,8 +34,14 @@ export const schemaTypes = [
   imageBlock,
   separator,
   quote,
+  box,
+  columns,
+  pageSection,
+  heroSection,
   sectionContent,
   richText,
+  home,
+  learnWithUs,
   homepage,
   about,
   flowlab,

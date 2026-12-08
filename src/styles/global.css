@@ -25,11 +25,11 @@
   --color-neutral-border: #e2e8f0;     /* Border color for cards */
   --color-neutral-border-dark: rgba(255, 255, 255, 0.08);
   
-  /* Fonts (Standard: Museo Sans) */
-  --font-sans: "Museo Sans", Arial, sans-serif;
-  --font-display: "Museo Sans", Arial, sans-serif;
-  --font-quote: "Museo Sans", Arial, sans-serif;
-  --font-serif: "Museo Sans", Arial, sans-serif;
+  /* Fonts (Standard: Nunito Sans, self-hosted via @fontsource-variable/nunito-sans, OFL licence) */
+  --font-sans: "Nunito Sans Variable", Arial, sans-serif;
+  --font-display: "Nunito Sans Variable", Arial, sans-serif;
+  --font-quote: "Nunito Sans Variable", Arial, sans-serif;
+  --font-serif: "Nunito Sans Variable", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   
   /* Spacing */
@@ -419,6 +419,7 @@ a:hover {
 .text-size-md { font-size: 1.15rem !important; }
 .text-size-lg { font-size: 1.35rem !important; }
 .text-size-xl { font-size: 1.6rem !important; }
+.text-size-xxl { font-size: clamp(2.5rem, 7vw, 6.25rem) !important; line-height: 1 !important; }
 
 /* Line Spacing Classes */
 .line-spacing-tight      { line-height: 1.2 !important; display: inline-block; }

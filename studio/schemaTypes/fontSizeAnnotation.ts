@@ -30,6 +30,7 @@ export default defineType({
           {title: 'Normal', value: 'md'},
           {title: 'Large', value: 'lg'},
           {title: 'Extra Large', value: 'xl'},
+          {title: 'XXL — display (very large, for one or two words)', value: 'xxl'},
         ]
       }
     })

@@ -1,0 +1,38 @@
+---
+// A full-width page band: optional label, optional anchor id, background colour
+// and rich text content. Not rendered at all while its content is empty.
+import { portableTextToHtml, hasContent, surfaceClass, SURFACE_BACKGROUNDS } from '../utils/sanity';
+
+interface Props {
+  section?: {
+    label?: string;
+    anchorId?: string;
+    background?: string;
+    centred?: boolean;
+    content?: any[];
+  };
+}
+
+const { section } = Astro.props;
+const show = hasContent(section?.content);
+const background = SURFACE_BACKGROUNDS.includes(section?.background || '') ? section!.background! : 'white';
+---
+
+{show && (
+  <section
+    id={section?.anchorId || undefined}
+    class:list={[
+      'page-section',
+      `page-section--${background}`,
+      surfaceClass(background),
+      { 'page-section--centred': section?.centred },
+    ]}
+  >
+    <div class="page-section__inner">
+      {section?.label && <p class="section-label">{section.label}</p>}
+      <div class="page-section__content rt-flow">
+        <Fragment set:html={portableTextToHtml(section?.content)} />
+      </div>
+    </div>
+  </section>
+)}

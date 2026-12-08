@@ -1,0 +1,24 @@
+---
+// Dark full-screen introduction at the top of a page.
+// Its "Heading 2" lines become the page's main <h1> title.
+// When empty, only a dark strip behind the menu is shown (like the About page).
+import { portableTextToHtml, hasContent } from '../utils/sanity';
+
+interface Props {
+  section?: { content?: any[] };
+}
+
+const { section } = Astro.props;
+const content = section?.content;
+const show = hasContent(content);
+---
+
+{show ? (
+  <header class="hero-block surface-dark">
+    <div class="hero-block__inner rt-flow">
+      <Fragment set:html={portableTextToHtml(content, { h2As: 'h1' })} />
+    </div>
+  </header>
+) : (
+  <div class="hero-strip" aria-hidden="true"></div>
+)}

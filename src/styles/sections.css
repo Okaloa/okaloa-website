@@ -1,0 +1,298 @@
+/* =====================================================================
+   Page sections, Hero and the generic rich text blocks
+   (Box, Columns, Button). Colours come only from global.css tokens.
+   The typography scale applies inside .hero-block and .page-section
+   only, so existing pages keep their look.
+   ===================================================================== */
+
+:root {
+  --section-max-width: 1200px;
+  --section-reading-width: 52rem;      /* ~830px: comfortable line length */
+  --section-padding-y: clamp(5.5rem, 10vw, 8.75rem);
+  --section-padding-x: 6vw;
+  --flow-gap: 1.25rem;                 /* between paragraphs and headings */
+  --flow-gap-large: 3rem;              /* around boxes, columns and images */
+}
+
+/* ---------- Light / dark surfaces (sections and boxes) ---------- */
+.surface-light {
+  --surface-heading: var(--color-text-dark);
+  --surface-text: var(--color-text-dark-muted);
+  --surface-label: var(--color-text-dark-muted);
+  --surface-rule: var(--color-neutral-border);
+}
+
+.surface-dark {
+  --surface-heading: var(--color-text-light);
+  --surface-text: var(--color-text-light-muted);
+  --surface-label: var(--color-text-light-muted);
+  --surface-rule: rgba(255, 255, 255, 0.18);
+}
+
+.surface-light,
+.surface-dark {
+  color: var(--surface-text);
+}
+
+:is(.surface-light, .surface-dark) :is(h1, h2, h3, h4) {
+  color: var(--surface-heading);
+}
+
+:is(.surface-light, .surface-dark) :is(p, li, .content-list) {
+  color: var(--surface-text);
+}
+
+:is(.surface-light, .surface-dark) .content-separator {
+  background: var(--surface-rule);
+}
+
+/* ---------- Vertical rhythm for rich text ---------- */
+.rt-flow > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.rt-flow > * + * {
+  margin-top: var(--flow-gap);
+}
+
+.rt-flow > * + :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator),
+.rt-flow > :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator) + * {
+  margin-top: var(--flow-gap-large);
+}
+
+/* ---------- Box ---------- */
+.rt-box {
+  padding: clamp(1.75rem, 4.5vw, 3.75rem);
+}
+
+.rt-box--white { background-color: var(--color-bg-light); }
+.rt-box--lightGrey { background-color: var(--color-bg-light-soft); }
+.rt-box--dark { background-color: var(--color-bg-dark-hero); }
+
+.rt-box--rounded { border-radius: 24px; }
+
+.rt-box--border-red { border-top: 8px solid var(--color-brand-red); }
+.rt-box--border-dark { border-top: 6px solid var(--color-bg-dark-hero); }
+
+/* Boxes inside boxes or columns are cards: tighter and smaller corners */
+:is(.rt-box, .rt-column) .rt-box {
+  padding: clamp(1.5rem, 2.5vw, 1.75rem);
+}
+
+:is(.rt-box, .rt-column) .rt-box--rounded {
+  border-radius: 16px;
+}
+
+/* Smaller body text inside boxes, as in the reference */
+.rt-box :is(p, li) {
+  font-size: 1.125rem;
+}
+
+/* ---------- Columns ---------- */
+.rt-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.rt-columns--top { align-items: stretch; }
+.rt-columns--middle { align-items: center; }
+
+/* A box that is the only content of a column fills the column height */
+.rt-column > .rt-box:only-child {
+  height: 100%;
+}
+
+@media (min-width: 860px) {
+  .rt-columns--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .rt-columns--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- Button (link with "Display as button") ---------- */
+.content-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand-red);
+  color: var(--color-neutral-white) !important;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.content-button:hover {
+  background-color: var(--color-brand-red-hover);
+  color: var(--color-neutral-white) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- Section label ("01 — The shift") ---------- */
+.section-label {
+  margin: 0 0 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--surface-label);
+}
+
+/* ---------- Page section ---------- */
+.page-section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+.page-section--white { background-color: var(--color-bg-light); }
+.page-section--lightGrey { background-color: var(--color-bg-light-soft); }
+.page-section--dark { background-color: var(--color-bg-dark-hero); }
+
+.page-section__inner {
+  max-width: var(--section-max-width);
+  margin: 0 auto;
+}
+
+/* Text and images keep a reading width; boxes and columns use the full width */
+.page-section__content > :not(.rt-box, .rt-columns) {
+  max-width: var(--section-reading-width);
+}
+
+.page-section--centred .page-section__inner {
+  text-align: center;
+}
+
+.page-section--centred .page-section__content > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Typography scale (new sections and hero only) ---------- */
+:is(.page-section, .hero-block) h2 {
+  font-size: clamp(2.25rem, 4.6vw, 3.875rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+:is(.page-section, .hero-block) h3 {
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+:is(.page-section, .hero-block) h4 {
+  font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+:is(.page-section, .hero-block) :is(p, li) {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+:is(.page-section, .hero-block) .lead-text {
+  font-size: clamp(1.25rem, 1.9vw, 1.4rem) !important;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--surface-text);
+}
+
+/* Headings in boxes and columns-in-boxes step down a little */
+.rt-box h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.rt-box .rt-box h3 { font-size: clamp(1.25rem, 1.8vw, 1.4rem); font-weight: 800; }
+
+/* ---------- Hero ---------- */
+.hero-block {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9rem var(--section-padding-x) 5rem;
+  background-color: var(--color-bg-dark-hero);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Same soft red glow as the previous homepage hero */
+.hero-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(227, 89, 61, 0.12) 0%, rgba(37, 52, 55, 0) 70%);
+  pointer-events: none;
+}
+
+.hero-block__inner {
+  position: relative;
+  max-width: var(--section-max-width);
+  width: 100%;
+}
+
+.hero-block__inner > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-block__inner > * + * {
+  margin-top: 2.5rem;
+}
+
+.hero-block__inner > h1 + h1 {
+  margin-top: 0;
+}
+
+.hero-block h1 {
+  max-width: 60rem;
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.hero-block :is(p, .lead-text) {
+  max-width: 40rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem) !important;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.hero-block .content-button {
+  font-size: 1.25rem;
+  padding: 1.125rem 2.5rem;
+}
+
+/* Dark band behind the fixed menu when a page has no hero */
+.hero-strip {
+  height: 6.5rem;
+  background-color: var(--color-bg-dark-hero);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  :root {
+    --section-padding-y: 5.5rem;
+    --flow-gap-large: 2.25rem;
+  }
+
+  :is(.page-section, .hero-block) :is(p, li) {
+    font-size: 1.125rem;
+  }
+}

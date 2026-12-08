@@ -2,22 +2,33 @@ import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 
-const SINGLETON_TYPES = new Set(['homepage', 'about', 'flowlab', 'workshop', 'training', 'deRiskingPoster'])
+const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'homepage', 'about', 'flowlab', 'workshop', 'training', 'deRiskingPoster'])
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore'])
 
 const myStructure = (S: any) =>
   S.list()
     .title('Content')
     .items([
-      // Single document for Homepage Sections
+      // Single document for the new Homepage
       S.listItem()
-        .title('Homepage Sections')
-        .id('homepage-singleton')
+        .title('Homepage')
+        .id('home-singleton')
         .child(
           S.document()
-            .schemaType('homepage')
-            .documentId('homepage')
-            .title('Homepage Sections')
+            .schemaType('home')
+            .documentId('home')
+            .title('Homepage')
+        ),
+
+      // Single document for the Learn with us Page
+      S.listItem()
+        .title('Learn with us')
+        .id('learn-with-us-singleton')
+        .child(
+          S.document()
+            .schemaType('learnWithUs')
+            .documentId('learnWithUs')
+            .title('Learn with us')
         ),
 
       // Single document for the Okaloa Flowlab Page
@@ -73,6 +84,20 @@ const myStructure = (S: any) =>
             .schemaType('deRiskingPoster')
             .documentId('deRiskingPoster')
             .title('De-risking Poster Page')
+        ),
+
+      S.divider(),
+
+      // Old homepage: no longer shown on the website, kept for reference
+      // (the footer tagline on every page is still read from it).
+      S.listItem()
+        .title('Homepage (old)')
+        .id('homepage-singleton')
+        .child(
+          S.document()
+            .schemaType('homepage')
+            .documentId('homepage')
+            .title('Homepage (old)')
         ),
     ])
 

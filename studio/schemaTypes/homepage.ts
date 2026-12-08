@@ -2,8 +2,9 @@ import {defineType, defineField} from 'sanity'
 
 export default defineType({
   name: 'homepage',
-  title: 'Homepage Content',
+  title: 'Homepage (old)',
   type: 'document',
+  description: 'No longer shown on the website, kept for reference. The footer tagline is still read from here.',
   fields: [
     // Attention Grabber (Hero)
     defineField({

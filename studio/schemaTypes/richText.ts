@@ -1,4 +1,5 @@
 import {defineType, defineArrayMember} from 'sanity'
+import {imageFields} from './imageBlock'
 
 export default defineType({
   name: 'richText',
@@ -47,19 +48,9 @@ export default defineType({
     defineArrayMember({ type: 'imageBlock' }),
     defineArrayMember({
       type: 'image',
-      options: { hotspot: true },
-      fields: [
-        {
-          name: 'alt',
-          title: 'Alternative Text',
-          type: 'string'
-        },
-        {
-          name: 'caption',
-          title: 'Caption',
-          type: 'string'
-        }
-      ]
-    })
+      fields: imageFields
+    }),
+    defineArrayMember({ type: 'box' }),
+    defineArrayMember({ type: 'columns' })
   ]
 })

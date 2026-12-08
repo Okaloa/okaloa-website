@@ -20,6 +20,12 @@ export default defineType({
       name: 'blank',
       type: 'boolean',
       title: 'Open in new tab'
+    }),
+    defineField({
+      name: 'asButton',
+      type: 'boolean',
+      title: 'Display as button',
+      description: 'Shows this link as a button in Okaloa Red instead of underlined text.'
     })
   ]
 })

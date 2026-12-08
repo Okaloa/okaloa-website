@@ -1,0 +1,23 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import PageSection from '../components/PageSection.astro';
+import { fetchSingleton, fetchFooterTagline } from '../utils/sanity';
+
+// Fixed section order of the "Learn with us" document in Sanity.
+const SECTION_FIELDS = ['section1', 'section2', 'section3', 'section4', 'section5', 'section6'];
+
+const page = (await fetchSingleton('learnWithUs')) || {};
+const footerTagline = await fetchFooterTagline();
+---
+
+<Layout
+  title="Learn with us — Okaloa"
+  description="Build your de-risking capability."
+  footerTagline={footerTagline}
+>
+  <HeroSection section={page.hero} />
+  {SECTION_FIELDS.map((field) => <PageSection section={page[field]} />)}
+</Layout>

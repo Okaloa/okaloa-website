@@ -24,7 +24,7 @@ export default defineType({
       options: {
         list: [
           {title: 'Default (Standard)', value: 'default'},
-          {title: 'Museo Sans (Standard)', value: 'sans'},
+          {title: 'Nunito Sans (Standard)', value: 'sans'},
           {title: 'Serif (Fallback)', value: 'serif'},
           {title: 'Monospace (Code / Tech)', value: 'mono'},
         ]
