@@ -1,9 +1,11 @@
+import {createElement} from 'react'
 import {defineType, defineArrayMember} from 'sanity'
 import {ImageIcon} from '@sanity/icons/Image'
 import {UlistIcon} from '@sanity/icons/Ulist'
 import {OlistIcon} from '@sanity/icons/Olist'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {imageFields, imagePreview} from './imageBlock'
+import {textIcon} from './toolbarIcons'
 
 export default defineType({
   name: 'richText',
@@ -32,6 +34,13 @@ export default defineType({
       marks: {
         decorators: [
           {title: 'Strong', value: 'strong'},
+          // Same weight as the headings (800); shown extra bold in the editor too
+          {
+            title: 'Extra bold',
+            value: 'extraBold',
+            icon: textIcon('XB', 'Extra bold', 900),
+            component: (props: any) => createElement('span', {style: {fontWeight: 800}}, props.children),
+          },
           {title: 'Emphasis', value: 'em'},
           {title: 'Underline', value: 'underline'},
           {title: 'Strikethrough', value: 'strike-through'},

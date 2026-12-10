@@ -2,7 +2,7 @@ import React from 'react'
 
 // Small text-based icons for editor toolbar buttons that have no standard Sanity icon.
 // They use the current text colour, like the built-in icons.
-export function textIcon(label: string, title: string) {
+export function textIcon(label: string, title: string, fontWeight = 600) {
   const Icon = () =>
     React.createElement(
       'span',
@@ -15,7 +15,7 @@ export function textIcon(label: string, title: string) {
           justifyContent: 'center',
           minWidth: '1.4em',
           fontSize: '0.7em',
-          fontWeight: 600,
+          fontWeight,
           lineHeight: 1,
           fontFamily: 'inherit',
         },

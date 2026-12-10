@@ -127,6 +127,8 @@ function renderChildren(block: any): string {
     for (const markKey of child.marks) {
       if (markKey === 'strong') {
         text = `<strong>${text}</strong>`;
+      } else if (markKey === 'extraBold') {
+        text = `<span class="text-extra-bold">${text}</span>`;
       } else if (markKey === 'em') {
         text = `<em>${text}</em>`;
       } else if (markKey === 'underline') {

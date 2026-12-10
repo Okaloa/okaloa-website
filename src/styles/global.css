@@ -38,6 +38,9 @@
   --font-display: "Nunito Sans Variable", Arial, sans-serif;
   --font-quote: "Nunito Sans Variable", Arial, sans-serif;
   --font-serif: "Nunito Sans Variable", Arial, sans-serif;
+  /* Extra bold: the weight of Heading 4 and the "Extra bold" button in the editor. Nunito Sans is
+     loaded as a variable font (weights 200–1000, regular and italic), so this is a real weight. */
+  --font-weight-extra-bold: 800;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   
   /* Spacing */
@@ -486,6 +489,14 @@ a:hover {
 .text-size-md { font-size: 1.15rem !important; }
 .text-size-lg { font-size: 1.35rem !important; }
 .text-size-xl { font-size: 1.6rem !important; }
+/* "Extra bold" button in the editor: the heading weight for normal text. Also wins when the
+   same text is Bold (which would otherwise make it heavier or lighter). */
+.text-extra-bold,
+.text-extra-bold strong,
+strong .text-extra-bold {
+  font-weight: var(--font-weight-extra-bold);
+}
+
 /* Font Size typed in pixels in the editor (--font-size-px is set on the text).
    Up to 18px the size is used as is. Larger sizes shrink with the screen width
    (full size from about 1200px wide) down to a phone minimum of
