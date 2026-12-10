@@ -7,6 +7,12 @@ export const IMAGE_WIDTHS = [
   {title: 'Small', value: 'small'},
 ]
 
+export const IMAGE_ALIGNMENTS = [
+  {title: 'Left', value: 'left'},
+  {title: 'Center', value: 'center'},
+  {title: 'Right', value: 'right'},
+]
+
 // Fields shared by every image in the editor (this Image block and images dragged into the text).
 export const imageFields = [
   defineField({
@@ -28,6 +34,14 @@ export const imageFields = [
     initialValue: 'full',
   }),
   defineField({
+    name: 'alignment',
+    title: 'Alignment',
+    type: 'string',
+    description: 'Where the image sits when it is narrower than the text or column (Medium or Small). No effect on Full width images, or on phones, where every image uses the full width. No choice means Center.',
+    options: {list: IMAGE_ALIGNMENTS},
+    initialValue: 'center',
+  }),
+  defineField({
     name: 'mobileImage',
     title: 'Mobile image',
     type: 'image',
@@ -35,14 +49,16 @@ export const imageFields = [
   })
 ]
 
-// Preview with the image itself as thumbnail, plus its width and whether it has a mobile version.
+// Preview with the image itself as thumbnail, plus its width, alignment (when narrower than Full)
+// and whether it has a mobile version.
 export const imagePreview = {
-  select: {asset: 'asset', alt: 'alt', caption: 'caption', width: 'width', mobileAsset: 'mobileImage.asset'},
-  prepare({asset, alt, caption, width, mobileAsset}: any) {
+  select: {asset: 'asset', alt: 'alt', caption: 'caption', width: 'width', alignment: 'alignment', mobileAsset: 'mobileImage.asset'},
+  prepare({asset, alt, caption, width, alignment, mobileAsset}: any) {
     const widthTitle = IMAGE_WIDTHS.find((w) => w.value === width)?.title || 'Full'
+    const alignTitle = IMAGE_ALIGNMENTS.find((a) => a.value === alignment)?.title || 'Center'
     return {
       title: alt || caption || 'Image',
-      subtitle: `Image · ${widthTitle} width${mobileAsset ? ' · with mobile image' : ''}`,
+      subtitle: `Image · ${widthTitle} width${widthTitle !== 'Full' ? ` · ${alignTitle}` : ''}${mobileAsset ? ' · with mobile image' : ''}`,
       media: asset ? {_type: 'image', asset} : ImageIcon,
     }
   },

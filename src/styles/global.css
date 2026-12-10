@@ -556,6 +556,14 @@ a:hover {
   .content-embedded-image:is(.rt-image--medium, .rt-image--small) { max-width: 100%; }
 }
 
+/* Image "Alignment" option from the editor (no choice means Center). Places an image that is
+   narrower than its text or column (Medium, Small). Full width images are left alone: they fill the
+   width, and the De-risking poster page positions them itself. The figure. prefix makes this win
+   over the centring of centred page sections. */
+figure.content-embedded-image:not(.rt-image--full).rt-image-align--left   { margin-left: 0;    margin-right: auto; }
+figure.content-embedded-image:not(.rt-image--full).rt-image-align--center { margin-left: auto; margin-right: auto; }
+figure.content-embedded-image:not(.rt-image--full).rt-image-align--right  { margin-left: auto; margin-right: 0; }
+
 /* Sleek, Modern & Non-Disruptive Image Caption Styling */
 figcaption {
   margin-top: 0.65rem;

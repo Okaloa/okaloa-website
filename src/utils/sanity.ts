@@ -213,6 +213,7 @@ function internalHref(def: any): string {
 }
 
 const IMAGE_WIDTHS = ['full', 'medium', 'small'];
+const IMAGE_ALIGNMENTS = ['left', 'center', 'right'];
 
 function renderImage(block: any): string {
   const imgUrl = urlForImage(block);
@@ -224,7 +225,7 @@ function renderImage(block: any): string {
     ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}" />${img}</picture>`
     : img;
   return `
-          <figure class="content-embedded-image rt-image--${pick(block.width, IMAGE_WIDTHS, 'full')}">
+          <figure class="content-embedded-image rt-image--${pick(block.width, IMAGE_WIDTHS, 'full')} rt-image-align--${pick(block.alignment, IMAGE_ALIGNMENTS, 'center')}">
             ${media}
             ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
           </figure>
