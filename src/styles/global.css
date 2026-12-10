@@ -58,6 +58,16 @@
   --content-width: 1200px;        /* width of the text and blocks, without the side margins */
   --content-gutter: 6vw;          /* side margin between the content and the window edge */
   --content-narrow-width: 880px;  /* SectionBlock column, including its side padding */
+
+  /* Hero (dark introduction at the top of the Homepage), see sections.css.
+     On desktop its height is --hero-height, kept between the minimum and maximum below;
+     it grows anyway if the text needs more room. From 900px wide and down the height
+     simply follows the text. */
+  --hero-height: 65svh;           /* share of the screen height */
+  --hero-min-height: 520px;
+  --hero-max-height: 640px;
+  --hero-padding-y: 4rem;         /* minimum space above (below the menu) and below the text */
+  --header-height: 6rem;          /* the fixed menu over the top of the hero */
   
   /* Borders & Shadows */
   --radius-sm: 4px;

@@ -17,6 +17,15 @@ const CSS = `
 [data-testid="pt-editor__toolbar-card"] div:has(> [data-testid="insert-menu-auto-collapse-menu"]) {
   border-top: 1px solid var(--card-border-color);
 }
+
+/* Content editor of a page section (pageSection.ts): as tall as the section window allows,
+   instead of Sanity's fixed 19em. --section-editor-offset is the room taken by the window's
+   title bar, the Label, the folded Section settings and the margins. The editor can still be
+   resized by dragging its bottom corner, and never gets smaller than Sanity's default. */
+:root { --section-editor-offset: 35rem; }
+[data-section-content] [data-testid="pt-editor"][data-fullscreen="false"] {
+  height: max(19em, calc(100vh - var(--section-editor-offset)));
+}
 `
 
 export function StudioLayout(props: any) {

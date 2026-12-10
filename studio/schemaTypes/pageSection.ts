@@ -1,25 +1,38 @@
+import React from 'react'
 import {defineType, defineField} from 'sanity'
 import {BOX_BACKGROUNDS} from './box'
 import {customColorField, surfaceHex, swatch} from './palette'
 import {firstHeading} from './previewText'
 
+// Wraps the Content editor so studioStyles.ts can make it as tall as the section window allows.
+const TallContentInput = (props: any) =>
+  React.createElement('div', {'data-section-content': ''}, props.renderDefault(props))
+
 export default defineType({
   name: 'pageSection',
   title: 'Page section',
   type: 'object',
-  description: 'A full-width band of the page. Hidden on the website while its content is empty.',
+  // Label and Content stay in view; the other settings fold away so the content gets the room.
+  fieldsets: [
+    {
+      name: 'settings',
+      title: 'Section settings',
+      options: {collapsible: true, collapsed: true},
+    },
+  ],
   fields: [
     defineField({
       name: 'label',
       title: 'Label',
       type: 'string',
-      description: 'Optional small heading above the content, e.g. "01 — The shift".',
+      placeholder: 'Optional, e.g. 01 — The shift',
     }),
     defineField({
       name: 'anchorId',
       title: 'Anchor id',
       type: 'string',
-      description: 'Optional. Lets links jump to this section: anchor "shift" is reached with the link "#shift". Lowercase letters, numbers and hyphens only.',
+      fieldset: 'settings',
+      description: 'Optional. "shift" makes the link "#shift" jump here. Lowercase, numbers and hyphens.',
       validation: (Rule) =>
         Rule.regex(/^[a-z0-9-]+$/, {name: 'lowercase letters, numbers and hyphens'}),
     }),
@@ -27,22 +40,24 @@ export default defineType({
       name: 'background',
       title: 'Background colour',
       type: 'string',
-      description: 'Fills the full width of the page.',
+      fieldset: 'settings',
       options: {list: BOX_BACKGROUNDS},
       initialValue: 'white',
     }),
-    customColorField('backgroundCustom', 'background'),
+    {...customColorField('backgroundCustom', 'background'), fieldset: 'settings'},
     defineField({
       name: 'centred',
       title: 'Centre content',
       type: 'boolean',
-      description: 'Centres the label and the text in the middle of the page.',
+      fieldset: 'settings',
+      description: 'Centres the label and text.',
       initialValue: false,
     }),
     defineField({
       name: 'content',
       title: 'Content',
       type: 'richText',
+      components: {input: TallContentInput},
     }),
   ],
   // How the section appears in the Sections list

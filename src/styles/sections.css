@@ -271,17 +271,25 @@
 :is(.rt-box, .rt-column) .rt-box h3 { font-size: clamp(1.25rem, 1.8vw, 1.4rem); font-weight: 800; }
 
 /* ---------- Hero ---------- */
+/* Height and spacing come from the --hero-* variables in global.css. The text is centred
+   in the dark area below the fixed menu: same space above and below. */
 .hero-block {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: clamp(var(--hero-min-height), var(--hero-height), var(--hero-max-height));
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 9rem var(--section-padding-x) 5rem;
+  padding: calc(var(--header-height) + var(--hero-padding-y)) var(--section-padding-x) var(--hero-padding-y);
   background-color: var(--color-bg-dark-hero);
   text-align: center;
   overflow: hidden;
+}
+
+/* Tablet and phone: the height follows the text, with the padding above and below */
+@media (max-width: 899px) {
+  .hero-block {
+    min-height: 0;
+  }
 }
 
 /* Same soft red glow as the previous homepage hero */
