@@ -51,7 +51,13 @@
   
   /* Layout */
   --container-max-width: 1180px;
-  --container-narrow-width: 880px;
+  /* Content widths.
+     Page sections (Homepage, Learn with us; see sections.css) use --content-width and --content-gutter.
+     The older SectionBlock pages (About, Flowlab, Training, Workshop, De-risking poster) use one
+     narrow centred column (.container-narrow) where text and images share the same width. */
+  --content-width: 1200px;        /* width of the text and blocks, without the side margins */
+  --content-gutter: 6vw;          /* side margin between the content and the window edge */
+  --content-narrow-width: 880px;  /* SectionBlock column, including its side padding */
   
   /* Borders & Shadows */
   --radius-sm: 4px;
@@ -152,8 +158,10 @@ a:hover {
   width: 100%;
 }
 
+/* Narrow centred column for the SectionBlock pages: headings, text, lists and images
+   all span this same width (no reading-width limit on paragraphs here). */
 .container-narrow {
-  max-width: var(--container-narrow-width);
+  max-width: var(--content-narrow-width);
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--space-lg);

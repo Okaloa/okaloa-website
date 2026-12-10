@@ -29,7 +29,7 @@ const surface = surfaceAttributes('page-section', resolveSurface(section?.backgr
   >
     <div class="page-section__inner">
       {section?.label && <p class="section-label">{section.label}</p>}
-      <div class="page-section__content rt-flow">
+      <div class="page-section__content content-flow rt-flow">
         <Fragment set:html={portableTextToHtml(section?.content)} />
       </div>
     </div>

@@ -6,10 +6,9 @@
    ===================================================================== */
 
 :root {
-  --section-max-width: 1200px;
-  --section-reading-width: 52rem;      /* ~830px: comfortable line length */
+  --section-max-width: var(--content-width);     /* set in global.css, shared with SectionBlock */
   --section-padding-y: clamp(5.5rem, 10vw, 8.75rem);
-  --section-padding-x: 6vw;
+  --section-padding-x: var(--content-gutter);
   --flow-gap: 1.25rem;                 /* between paragraphs and headings */
   --flow-gap-large: 3rem;              /* around boxes, columns and images */
 }
@@ -167,10 +166,12 @@
   transform: translateY(-1px);
 }
 
-/* ---------- Section label ("01 — The shift") ---------- */
+/* ---------- Section label ("01 — The shift") ----------
+   16.5px from about 1200px wide, about 16.4px on tablet, 15.5px on phones.
+   The space below is in em, so it grows and shrinks with the label (2x its size). */
 .page-section .section-label {
-  margin: 0 0 1.75rem;
-  font-size: 0.875rem;
+  margin: 0 0 2em;
+  font-size: clamp(0.96875rem, 0.9rem + 0.25vw, 1.03125rem);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.16em;
@@ -192,9 +193,35 @@
   margin: 0 auto;
 }
 
-/* Text keeps a reading width; images, boxes and columns use the full width */
-.page-section__content > :not(.rt-box, .rt-columns, .content-embedded-image) {
-  max-width: var(--section-reading-width);
+/* Everything in a section (label, headings, statements, lead text, boxes, columns, images)
+   uses the full content width. The one exception is plain body text, below. */
+
+/* ---------- Reading width for body text ----------
+   .content-flow marks single-column section text from Sanity (PageSection only; not columns,
+   boxes, the hero or the narrow SectionBlock pages). In it, plain paragraphs and list items stop at about
+   70 characters. Not limited: headings, lead text (.lead-text) and paragraphs given a
+   larger Font Size in the editor, which act as statements. */
+:root {
+  --body-measure: 70ch;
+}
+
+.content-flow > p:not(.lead-text, :has(.text-size-px, .text-size-lg, .text-size-xl, .text-size-xxl)),
+.content-flow > .content-list > li {
+  max-width: var(--body-measure);
+}
+
+/* Text centred or right-aligned in the editor: place the shorter block the same way */
+.content-flow > .text-align-center,
+.content-flow > .content-list > li.text-align-center,
+.page-section--centred .content-flow > .content-list > li:not(.text-align-left, .text-align-justify) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.content-flow > .text-align-right,
+.content-flow > .content-list > li.text-align-right {
+  margin-left: auto;
+  margin-right: 0;
 }
 
 .page-section--centred .page-section__inner {
