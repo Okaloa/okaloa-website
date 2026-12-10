@@ -558,21 +558,35 @@ a:hover {
   display: block;
 }
 
-/* Image "Width" option from the editor (Full is the default above). Phones always use the full width. */
+/* Image "Width" option from the editor (Full is the default above). In a 1200px section: Large
+   ≈ 880px (--content-narrow-width), Medium ≈ 600px, Small ≈ 400px. The percentages keep the same
+   proportions in narrower places such as columns (73.333% = 880 / 1200). */
+.content-embedded-image.rt-image--large  { max-width: min(var(--content-narrow-width), 73.333%); }
 .content-embedded-image.rt-image--medium { max-width: 50%; }
-.content-embedded-image.rt-image--small { max-width: 33.333%; }
-
-@media (max-width: 767px) {
-  .content-embedded-image:is(.rt-image--medium, .rt-image--small) { max-width: 100%; }
-}
+.content-embedded-image.rt-image--small  { max-width: 33.333%; }
 
 /* Image "Alignment" option from the editor (no choice means Center). Places an image that is
-   narrower than its text or column (Medium, Small). Full width images are left alone: they fill the
-   width, and the De-risking poster page positions them itself. The figure. prefix makes this win
-   over the centring of centred page sections. */
-figure.content-embedded-image:not(.rt-image--full).rt-image-align--left   { margin-left: 0;    margin-right: auto; }
-figure.content-embedded-image:not(.rt-image--full).rt-image-align--center { margin-left: auto; margin-right: auto; }
-figure.content-embedded-image:not(.rt-image--full).rt-image-align--right  { margin-left: auto; margin-right: 0; }
+   narrower than its text or column (Large, Medium, Small). Full width images are left alone: they
+   fill the width, and the De-risking poster page positions them itself. The figure. prefix makes
+   this win over the centring of centred page sections. Phones: see below. */
+@media (min-width: 768px) {
+  figure.content-embedded-image:not(.rt-image--full).rt-image-align--left   { margin-left: 0;    margin-right: auto; }
+  figure.content-embedded-image:not(.rt-image--full).rt-image-align--center { margin-left: auto; margin-right: auto; }
+  figure.content-embedded-image:not(.rt-image--full).rt-image-align--right  { margin-left: auto; margin-right: 0; }
+}
+
+/* Phones: the desktop Width and Alignment do not apply. The "Mobile width" option sets the width
+   instead (Full 100% is the default, Large 75%, Medium 55%, Small 40%), always centred. */
+@media (max-width: 767px) {
+  .content-embedded-image:not(.rt-image--full) { max-width: 100%; }
+  figure.content-embedded-image.rt-image-mobile--large  { max-width: 75%; }
+  figure.content-embedded-image.rt-image-mobile--medium { max-width: 55%; }
+  figure.content-embedded-image.rt-image-mobile--small  { max-width: 40%; }
+  figure.content-embedded-image:is(.rt-image-mobile--large, .rt-image-mobile--medium, .rt-image-mobile--small) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 
 /* Sleek, Modern & Non-Disruptive Image Caption Styling */
 figcaption {

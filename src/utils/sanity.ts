@@ -212,8 +212,9 @@ function internalHref(def: any): string {
   return anchor ? `${page}#${anchor}` : page;
 }
 
-const IMAGE_WIDTHS = ['full', 'medium', 'small'];
+const IMAGE_WIDTHS = ['full', 'large', 'medium', 'small'];
 const IMAGE_ALIGNMENTS = ['left', 'center', 'right'];
+const IMAGE_MOBILE_WIDTHS = ['full', 'large', 'medium', 'small'];
 
 function renderImage(block: any): string {
   const imgUrl = urlForImage(block);
@@ -225,7 +226,7 @@ function renderImage(block: any): string {
     ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}" />${img}</picture>`
     : img;
   return `
-          <figure class="content-embedded-image rt-image--${pick(block.width, IMAGE_WIDTHS, 'full')} rt-image-align--${pick(block.alignment, IMAGE_ALIGNMENTS, 'center')}">
+          <figure class="content-embedded-image rt-image--${pick(block.width, IMAGE_WIDTHS, 'full')} rt-image-align--${pick(block.alignment, IMAGE_ALIGNMENTS, 'center')} rt-image-mobile--${pick(block.mobileWidth, IMAGE_MOBILE_WIDTHS, 'full')}">
             ${media}
             ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
           </figure>

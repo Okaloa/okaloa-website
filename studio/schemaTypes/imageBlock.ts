@@ -3,6 +3,14 @@ import {ImageIcon} from '@sanity/icons/Image'
 
 export const IMAGE_WIDTHS = [
   {title: 'Full', value: 'full'},
+  {title: 'Large', value: 'large'},
+  {title: 'Medium', value: 'medium'},
+  {title: 'Small', value: 'small'},
+]
+
+export const IMAGE_MOBILE_WIDTHS = [
+  {title: 'Full', value: 'full'},
+  {title: 'Large', value: 'large'},
   {title: 'Medium', value: 'medium'},
   {title: 'Small', value: 'small'},
 ]
@@ -29,7 +37,7 @@ export const imageFields = [
     name: 'width',
     title: 'Width',
     type: 'string',
-    description: 'Full uses the whole width of the text or column. Medium is about half, Small about one third. No choice means Full. On phones every image uses the full width.',
+    description: 'Full ≈ 1200px, Large ≈ 880px, Medium ≈ 600px, Small ≈ 400px (smaller inside columns). No choice means Full. For phones, see Mobile width.',
     options: {list: IMAGE_WIDTHS, layout: 'radio', direction: 'horizontal'},
     initialValue: 'full',
   }),
@@ -37,7 +45,7 @@ export const imageFields = [
     name: 'alignment',
     title: 'Alignment',
     type: 'string',
-    description: 'Where the image sits when it is narrower than the text or column (Medium or Small). No effect on Full width images, or on phones, where every image uses the full width. No choice means Center.',
+    description: 'Where an image narrower than Full sits. No choice means Center. On phones images are always centred.',
     options: {list: IMAGE_ALIGNMENTS},
     initialValue: 'center',
   }),
@@ -46,19 +54,28 @@ export const imageFields = [
     title: 'Mobile image',
     type: 'image',
     description: 'Optional. Shown on phones instead of the image above. Leave empty to use the same image everywhere.'
-  })
+  }),
+  defineField({
+    name: 'mobileWidth',
+    title: 'Mobile width',
+    type: 'string',
+    description: 'Width on phones: Full 100%, Large 75%, Medium 55%, Small 40%, always centred. No choice means Full.',
+    options: {list: IMAGE_MOBILE_WIDTHS, layout: 'radio', direction: 'horizontal'},
+    initialValue: 'full',
+  }),
 ]
 
 // Preview with the image itself as thumbnail, plus its width, alignment (when narrower than Full)
-// and whether it has a mobile version.
+// whether it has a mobile version and its width on phones (when narrower than Full).
 export const imagePreview = {
-  select: {asset: 'asset', alt: 'alt', caption: 'caption', width: 'width', alignment: 'alignment', mobileAsset: 'mobileImage.asset'},
-  prepare({asset, alt, caption, width, alignment, mobileAsset}: any) {
+  select: {asset: 'asset', alt: 'alt', caption: 'caption', width: 'width', alignment: 'alignment', mobileAsset: 'mobileImage.asset', mobileWidth: 'mobileWidth'},
+  prepare({asset, alt, caption, width, alignment, mobileAsset, mobileWidth}: any) {
     const widthTitle = IMAGE_WIDTHS.find((w) => w.value === width)?.title || 'Full'
     const alignTitle = IMAGE_ALIGNMENTS.find((a) => a.value === alignment)?.title || 'Center'
+    const mobileTitle = IMAGE_MOBILE_WIDTHS.find((w) => w.value === mobileWidth)?.title || 'Full'
     return {
       title: alt || caption || 'Image',
-      subtitle: `Image · ${widthTitle} width${widthTitle !== 'Full' ? ` · ${alignTitle}` : ''}${mobileAsset ? ' · with mobile image' : ''}`,
+      subtitle: `Image · ${widthTitle} width${widthTitle !== 'Full' ? ` · ${alignTitle}` : ''}${mobileAsset ? ' · with mobile image' : ''}${mobileTitle !== 'Full' ? ` · ${mobileTitle} on phones` : ''}`,
       media: asset ? {_type: 'image', asset} : ImageIcon,
     }
   },
