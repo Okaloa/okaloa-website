@@ -16,7 +16,7 @@ const show = hasContent(content);
 {show ? (
   <header class="hero-block surface-dark">
     <div class="hero-block__inner rt-flow">
-      <Fragment set:html={portableTextToHtml(content, { h2As: 'h1' })} />
+      <Fragment set:html={portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true })} />
     </div>
   </header>
 ) : (

@@ -84,6 +84,8 @@ function colorAttributes(prefix: string, color: any, custom: any): { classes: st
 interface RenderOptions {
   /** Render "Heading 2" with another tag, e.g. 'h1' in a page hero. */
   h2As?: 'h1' | 'h2';
+  /** Leave out empty paragraphs, so a blank line in the editor adds no extra space (also inside boxes and columns). */
+  skipEmptyParagraphs?: boolean;
 }
 
 function escapeHtml(str: string): string {
@@ -389,6 +391,8 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
         html += `<li${liClasses ? ` class="${liClasses}"` : ''}${markerColor?.style || ''}>${innerText}</li>`;
       } else {
         closeList();
+        const isEmpty = !(block.children || []).some((child: any) => (child?.text || '').trim());
+        if (isEmpty && options.skipEmptyParagraphs) continue;
         let innerText = renderChildren(block);
         if (!innerText || !innerText.trim()) {
           innerText = '<br />';
