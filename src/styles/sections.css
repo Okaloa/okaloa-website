@@ -98,6 +98,15 @@
 .rt-box--border-okaloa-blue { border-top: 8px solid var(--color-okaloa-blue); }
 .rt-box--border-custom { border-top: 8px solid var(--box-border-color); }
 
+/* Extra room above and below display-size (XXL) text in a box, e.g. "DE-RISKING." on the homepage */
+.rt-box .rt-flow > :has(.text-size-xxl) {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.rt-box .rt-flow > :has(.text-size-xxl) + * {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 /* Boxes inside boxes or columns are cards: tighter and smaller corners */
 :is(.rt-box, .rt-column) .rt-box {
   padding: clamp(1.5rem, 2.5vw, 1.75rem);
