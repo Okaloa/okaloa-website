@@ -268,6 +268,10 @@
 }
 
 .button-glue {
+  /* The button is centred on the last word's own line (its font size, not the paragraph's),
+     which puts the centre of the button at the optical middle of the text */
+  display: inline-flex;
+  align-items: center;
   white-space: nowrap;
 }
 

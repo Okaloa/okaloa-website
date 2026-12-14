@@ -131,7 +131,15 @@ function renderChildren(block: any): string {
       children[children.length - 1] = merged;
       continue;
     }
-    if (child && buttonOf(child) && hasText(child) && prev && hasText(prev) && !buttonOf(prev)) {
+    // Pieces with only spaces between the text and the button are dropped: the gap comes from the button
+    // (a line break typed there is kept, then the button starts on the next line as intended)
+    let textIndex = children.length - 1;
+    while (textIndex >= 0 && children[textIndex] && !hasText(children[textIndex]) && !buttonOf(children[textIndex])
+      && !(children[textIndex].text || '').includes('\n')) textIndex--;
+    const textBefore = children[textIndex];
+    if (child && buttonOf(child) && hasText(child) && textBefore && hasText(textBefore) && !buttonOf(textBefore)) {
+      children.length = textIndex + 1;
+      const prev = textBefore;
       afterText.add(child);
       const match = (prev.text as string).replace(/\s+$/, '').match(/^([\s\S]*?)(\S+)$/);
       if (match) {
