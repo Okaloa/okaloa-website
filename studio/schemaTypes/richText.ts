@@ -34,12 +34,26 @@ export default defineType({
       marks: {
         decorators: [
           {title: 'Strong', value: 'strong'},
+          // Semibold (600), between normal text and Strong
+          {
+            title: 'Semibold',
+            value: 'semibold',
+            icon: textIcon('SB', 'Semibold', 600),
+            component: (props: any) => createElement('span', {style: {fontWeight: 600}}, props.children),
+          },
           // Same weight as the headings (800); shown extra bold in the editor too
           {
             title: 'Extra bold',
             value: 'extraBold',
             icon: textIcon('XB', 'Extra bold', 900),
             component: (props: any) => createElement('span', {style: {fontWeight: 800}}, props.children),
+          },
+          // Wide letter spacing, e.g. for small labels such as "WHAT YOU EXPLORE"
+          {
+            title: 'Wide letter spacing',
+            value: 'wideSpacing',
+            icon: textIcon('A B', 'Wide letter spacing', 600),
+            component: (props: any) => createElement('span', {style: {letterSpacing: '0.08em'}}, props.children),
           },
           {title: 'Emphasis', value: 'em'},
           {title: 'Underline', value: 'underline'},

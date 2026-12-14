@@ -129,6 +129,10 @@ function renderChildren(block: any): string {
         text = `<strong>${text}</strong>`;
       } else if (markKey === 'extraBold') {
         text = `<span class="text-extra-bold">${text}</span>`;
+      } else if (markKey === 'semibold') {
+        text = `<span class="text-semibold">${text}</span>`;
+      } else if (markKey === 'wideSpacing') {
+        text = `<span class="text-wide-spacing">${text}</span>`;
       } else if (markKey === 'em') {
         text = `<em>${text}</em>`;
       } else if (markKey === 'underline') {
@@ -154,7 +158,9 @@ function renderChildren(block: any): string {
             href += `?subject=${encodeURIComponent(def.subject)}`;
           }
           const target = def.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
-          const linkClass = def.asButton ? 'content-button' : 'content-link';
+          const linkClass = !def.asButton
+            ? 'content-link'
+            : def.buttonStyle === 'outline' ? 'content-button content-button--outline' : 'content-button';
           text = `<a href="${escapeHtml(href)}"${target} class="${linkClass}">${text}</a>`;
         } else if (def._type === 'fontFamily') {
           if (def.family && def.family !== 'default') {
@@ -264,6 +270,22 @@ const LIST_OPEN_TAGS: Record<string, string> = {
   number: '<ol class="content-list number-list">',
   check: '<ul class="content-list check-list">',
 };
+
+/** True when a paragraph holds two or more buttons and nothing else: shown as a button row. */
+function isButtonRow(block: any): boolean {
+  const buttonKeys = new Set(
+    (block.markDefs || []).filter((def: any) => def?._type === 'link' && def.asButton).map((def: any) => def._key)
+  );
+  if (buttonKeys.size === 0) return false;
+  const visible = (block.children || []).filter((child: any) => (child?.text || '').trim());
+  const buttons = new Set<string>();
+  for (const child of visible) {
+    const key = (child.marks || []).find((mark: string) => buttonKeys.has(mark));
+    if (!key) return false; // other text in the paragraph: leave it as a normal paragraph
+    buttons.add(key);
+  }
+  return buttons.size >= 2;
+}
 
 /** Text alignment class from the block style or a Text Alignment annotation ('' when none). */
 function blockAlignClass(block: any): string {
@@ -382,6 +404,7 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
         else if (style === 'blockquote') tag = 'blockquote';
 
         let extraClass = style === 'lead' ? ' lead-text' : '';
+        if (tag === 'p' && isButtonRow(block)) extraClass += ' rt-button-row';
         if (tag === 'blockquote') extraClass += ' content-quote quote-accent-left';
 
         html += `<${tag} class="block-paragraph${alignClass}${extraClass}">${innerText}</${tag}>`;

@@ -71,7 +71,22 @@ export default defineType({
       name: 'asButton',
       type: 'boolean',
       title: 'Display as button',
-      description: 'Shows this link as a button in Okaloa Red instead of underlined text.'
+      description: 'Shows this link as a button in Okaloa Red instead of underlined text. Two buttons in the same paragraph (separated by a space) sit side by side.'
+    }),
+    defineField({
+      name: 'buttonStyle',
+      type: 'string',
+      title: 'Button style',
+      options: {
+        list: [
+          {title: 'Filled', value: 'primary'},
+          {title: 'Outline', value: 'outline'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'primary',
+      hidden: ({parent}) => !parent?.asButton,
     })
   ]
 })

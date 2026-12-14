@@ -497,6 +497,15 @@ strong .text-extra-bold {
   font-weight: var(--font-weight-extra-bold);
 }
 
+/* "Semibold" (600) and "Wide letter spacing" from the text editor */
+.text-semibold {
+  font-weight: 600;
+}
+
+.text-wide-spacing {
+  letter-spacing: 0.08em;
+}
+
 /* Font Size typed in pixels in the editor (--font-size-px is set on the text).
    Up to 18px the size is used as is. Larger sizes shrink with the screen width
    (full size from about 1200px wide) down to a phone minimum of
