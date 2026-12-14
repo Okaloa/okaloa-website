@@ -1,6 +1,7 @@
 import {createClient} from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
 import { paletteKey, isHex, lowOnDark, resolveSurface, resolveBorder, type Surface } from './palette'
+import { buttonIcon } from './icons'
 
 const SANITY_PROJECT_ID = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'b7wqv3yo';
 const SANITY_DATASET = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
@@ -110,8 +111,44 @@ function renderChildren(block: any): string {
     }
   }
 
-  return block.children.map((child: any) => {
+  // The button link on a piece of text, if any
+  const buttonOf = (child: any) =>
+    (child?.marks || []).map((key: string) => markDefsMap[key]).find((def: any) => def?._type === 'link' && def.asButton);
+  const hasText = (child: any) => Boolean((child?.text || '').trim());
+
+  // A button that directly follows text gets a gap, and the last word before it is kept on the same
+  // line as the button (both wrap together on narrow screens). The last word is split off its piece
+  // of text (keeping that text's formatting) and later wrapped together with the button.
+  const children: any[] = [];
+  const glued = new Set<any>(); // last words that belong with the button after them
+  const afterText = new Set<any>(); // buttons that follow text
+  for (const child of block.children) {
+    const prev = children[children.length - 1];
+    // Pieces of the same button (e.g. part of its text made bold) become one button
+    if (child && prev && buttonOf(child) && buttonOf(child) === buttonOf(prev)) {
+      const merged = { ...prev, text: (prev.text || '') + (child.text || '') };
+      if (afterText.has(prev)) afterText.add(merged);
+      children[children.length - 1] = merged;
+      continue;
+    }
+    if (child && buttonOf(child) && hasText(child) && prev && hasText(prev) && !buttonOf(prev)) {
+      afterText.add(child);
+      const match = (prev.text as string).replace(/\s+$/, '').match(/^([\s\S]*?)(\S+)$/);
+      if (match) {
+        children.pop();
+        if (match[1]) children.push({ ...prev, text: match[1] });
+        const lastWord = { ...prev, text: match[2] };
+        glued.add(lastWord);
+        children.push(lastWord);
+      }
+    }
+    children.push(child);
+  }
+
+  const parts = children.map((child: any) => {
     if (!child) return '';
+    const button = buttonOf(child);
+    if (button && hasText(child)) return renderButton(button, child.text, afterText.has(child));
     let text = escapeHtml(child.text || '');
     if (text) {
       text = text.replace(/\n/g, '<br />');
@@ -149,21 +186,8 @@ function renderChildren(block: any): string {
       } else if (markDefsMap[markKey]) {
         const def = markDefsMap[markKey];
         if (def._type === 'link') {
-          let href = def.linkType === 'page' ? internalHref(def) : (def.href || '#');
-          if (href && !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('/') && !href.startsWith('#')) {
-            if (href.includes('@')) {
-              href = `mailto:${href}`;
-            }
-          }
-          // Append ?subject= for mailto: links when a subject is provided
-          if (def.linkType !== 'page' && href.startsWith('mailto:') && def.subject) {
-            href += `?subject=${encodeURIComponent(def.subject)}`;
-          }
-          const target = def.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
-          const linkClass = !def.asButton
-            ? 'content-link'
-            : def.buttonStyle === 'outline' ? 'content-button content-button--outline' : 'content-button';
-          text = `<a href="${escapeHtml(href)}"${target} class="${linkClass}">${text}</a>`;
+          // Buttons are rendered by renderButton (see renderChildren); this is a normal text link
+          text = `<a href="${escapeHtml(linkHref(def))}"${linkTarget(def)} class="content-link">${text}</a>`;
         } else if (def._type === 'fontFamily') {
           if (def.family && def.family !== 'default') {
             text = `<span class="font-family-${def.family}">${text}</span>`;
@@ -209,7 +233,55 @@ function renderChildren(block: any): string {
       }
     }
     return text;
-  }).join('');
+  });
+
+  // Join, wrapping each glued last word together with its button
+  let html = '';
+  children.forEach((child: any, i: number) => {
+    html += glued.has(child) ? `<span class="button-glue">${parts[i]}${parts[i + 1]}</span>` : '';
+    if (glued.has(child) || glued.has(children[i - 1])) return;
+    html += parts[i];
+  });
+  return html;
+}
+
+/** href of a link or button (page on this site, URL or email). */
+function linkHref(def: any): string {
+  let href = def.linkType === 'page' ? internalHref(def) : (def.href || '#');
+  if (href && !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('/') && !href.startsWith('#')) {
+    if (href.includes('@')) {
+      href = `mailto:${href}`;
+    }
+  }
+  // Append ?subject= for mailto: links when a subject is provided
+  if (def.linkType !== 'page' && href.startsWith('mailto:') && def.subject) {
+    href += `?subject=${encodeURIComponent(def.subject)}`;
+  }
+  return href;
+}
+
+function linkTarget(def: any): string {
+  return def.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
+}
+
+/** A link with "Display as button": its look comes only from its own settings (style, size, icon),
+ *  never from the formatting of the text around it. */
+function renderButton(def: any, rawText: string, afterText: boolean): string {
+  const style = pick(def.buttonStyle, ['primary', 'outline', 'round'], 'primary');
+  const size = pick(def.buttonSize, ['small', 'medium', 'large'], 'medium');
+  const classes = ['content-button', `content-button--${size}`];
+  if (style !== 'primary') classes.push(`content-button--${style}`);
+  if (style === 'round' && def.roundFill === 'filled') classes.push('content-button--round-filled');
+  if (afterText) classes.push('content-button--after-text');
+  const label = escapeHtml(rawText.replace(/\s+/g, ' ').trim());
+
+  if (style === 'round') {
+    // Only an icon; screen readers get the Accessible label (or else the text the link is on)
+    const icon = buttonIcon(def.icon && def.icon !== 'none' ? def.icon : 'arrowRight');
+    const ariaLabel = escapeHtml((def.ariaLabel || '').trim()) || label;
+    return `<a href="${escapeHtml(linkHref(def))}"${linkTarget(def)} class="${classes.join(' ')}" aria-label="${ariaLabel}">${icon}</a>`;
+  }
+  return `<a href="${escapeHtml(linkHref(def))}"${linkTarget(def)} class="${classes.join(' ')}"><span class="button-label">${label}</span>${buttonIcon(def.icon)}</a>`;
 }
 
 // Pages a "Page on this website" link may point to (same list as in the Sanity link options).

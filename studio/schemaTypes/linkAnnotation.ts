@@ -13,6 +13,7 @@ export const INTERNAL_PAGES = [
 
 // Links saved before "Link to" existed have no linkType and are URL links.
 const isPageLink = (parent: any) => parent?.linkType === 'page'
+const isRoundButton = (parent: any) => Boolean(parent?.asButton) && parent?.buttonStyle === 'round'
 
 export default defineType({
   name: 'link',
@@ -71,7 +72,7 @@ export default defineType({
       name: 'asButton',
       type: 'boolean',
       title: 'Display as button',
-      description: 'Shows this link as a button in Okaloa Red instead of underlined text. Two buttons in the same paragraph (separated by a space) sit side by side.'
+      description: 'Shows this link as a button in Okaloa Red instead of underlined text. Two buttons in the same paragraph (separated by a space) sit side by side. For a round button, type any text (e.g. →) to attach the link to: it is not shown.'
     }),
     defineField({
       name: 'buttonStyle',
@@ -81,11 +82,69 @@ export default defineType({
         list: [
           {title: 'Filled', value: 'primary'},
           {title: 'Outline', value: 'outline'},
+          {title: 'Icon only (round)', value: 'round'},
         ],
         layout: 'radio',
         direction: 'horizontal',
       },
       initialValue: 'primary',
+      hidden: ({parent}) => !parent?.asButton,
+    }),
+    defineField({
+      name: 'roundFill',
+      type: 'string',
+      title: 'Round button fill',
+      options: {
+        list: [
+          {title: 'Outline', value: 'outline'},
+          {title: 'Filled', value: 'filled'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'outline',
+      hidden: ({parent}) => !isRoundButton(parent),
+    }),
+    defineField({
+      name: 'ariaLabel',
+      type: 'string',
+      title: 'Accessible label',
+      description: 'What the button does, read out by screen readers, e.g. "Explore all the ways to learn with us". The round button shows no text, so this replaces it.',
+      hidden: ({parent}) => !isRoundButton(parent),
+    }),
+    defineField({
+      name: 'buttonSize',
+      type: 'string',
+      title: 'Button size',
+      options: {
+        list: [
+          {title: 'Small', value: 'small'},
+          {title: 'Medium', value: 'medium'},
+          {title: 'Large', value: 'large'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'medium',
+      hidden: ({parent}) => !parent?.asButton,
+    }),
+    defineField({
+      name: 'icon',
+      type: 'string',
+      title: 'Icon',
+      description: 'Shown after the text. A round button shows only the icon (Arrow right when None is chosen).',
+      options: {
+        list: [
+          {title: 'None', value: 'none'},
+          {title: 'Arrow right', value: 'arrowRight'},
+          {title: 'Mail', value: 'mail'},
+          {title: 'Download', value: 'download'},
+          {title: 'External link', value: 'externalLink'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'none',
       hidden: ({parent}) => !parent?.asButton,
     })
   ]

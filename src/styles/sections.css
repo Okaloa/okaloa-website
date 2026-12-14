@@ -153,27 +153,60 @@
   }
 }
 
-/* ---------- Button (link with "Display as button") ---------- */
+/* ---------- Button (link with "Display as button") ----------
+   Its look comes only from its own settings (Button style, Button size, Icon), never from
+   the text around it: font size, weight, letter spacing and style are all set here. */
 .content-button {
+  --button-font-size: 1.125rem;          /* Medium (default): the "Book a workshop" button */
+  --button-padding: 1rem 2rem;
+  --button-icon-size: 1em;
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
+  justify-content: center;
+  gap: 0.5rem;                           /* between text and icon */
+  vertical-align: middle;
+  padding: var(--button-padding);
   border-radius: var(--radius-md);
   background-color: var(--color-brand-red);
   color: var(--color-neutral-white) !important;
   font-family: var(--font-sans);
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: var(--button-font-size) !important;
+  font-style: normal;
+  font-weight: 700 !important;
+  letter-spacing: normal;
+  line-height: 1.3 !important;
+  text-transform: none;
   text-decoration: none;
+  white-space: normal;
   transition: background-color 0.2s, transform 0.15s;
+}
+
+.content-button--small {
+  --button-font-size: 1rem;
+  --button-padding: 0.75rem 1.5rem;
+}
+
+.content-button--large {
+  --button-font-size: 1.25rem;
+  --button-padding: 1.125rem 2.5rem;
 }
 
 .content-button:hover {
   background-color: var(--color-brand-red-hover);
   color: var(--color-neutral-white) !important;
   transform: translateY(-1px);
+}
+
+/* Icon (Lucide line icon, in the button's text colour) */
+.content-button .button-icon {
+  flex: none;
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  transition: transform 0.2s;
+}
+
+.content-button:hover .button-icon--arrowRight {
+  transform: translateX(3px);
 }
 
 /* Outline button ("Button style: Outline"): same size as the filled button, because the
@@ -187,6 +220,55 @@
 .content-button--outline:hover {
   background-color: rgba(221, 99, 67, 0.1); /* light tint of Okaloa Red */
   color: var(--color-brand-red) !important;
+}
+
+/* Icon only (round): a circle with just the icon. Outline by default, or Filled */
+.content-button--round {
+  --round-size: 2.5rem;                  /* Medium: 40px */
+  --button-icon-size: 1.25rem;
+  width: var(--round-size);
+  height: var(--round-size);
+  padding: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-brand-red);
+  color: var(--color-brand-red) !important;
+}
+
+.content-button--round.content-button--small {
+  --round-size: 2rem;                    /* 32px */
+  --button-icon-size: 1rem;
+}
+
+.content-button--round.content-button--large {
+  --round-size: 3rem;                    /* 48px */
+  --button-icon-size: 1.375rem;
+}
+
+.content-button--round:hover {
+  background-color: rgba(221, 99, 67, 0.1);
+  color: var(--color-brand-red) !important;
+}
+
+.content-button--round.content-button--round-filled {
+  background-color: var(--color-brand-red);
+  box-shadow: none;
+  color: var(--color-neutral-white) !important;
+}
+
+.content-button--round.content-button--round-filled:hover {
+  background-color: var(--color-brand-red-hover);
+  color: var(--color-neutral-white) !important;
+}
+
+/* A button right after text in the same paragraph: a clear gap, centred on the line. The last word
+   before it is kept with the button (.button-glue), so on narrow screens they wrap together. */
+.content-button--after-text {
+  margin-left: 0.75rem;
+}
+
+.button-glue {
+  white-space: nowrap;
 }
 
 /* Two or more buttons in one paragraph: side by side, stacked on phones */
@@ -393,11 +475,6 @@
   color: var(--color-text-light);
 }
 
-.hero-block .content-button {
-  font-size: 1.25rem;
-  padding: 1.125rem 2.5rem;
-}
-
 /* Dark band behind the fixed menu when a page has no hero */
 .hero-strip {
   height: 6.5rem;
@@ -416,8 +493,8 @@
   }
 }
 
-/* Font Size from the editor always wins, also when it is set around a link or button */
-[class^="text-size-"] :is(.content-button, .content-link) {
+/* Font Size from the editor always wins for a link set inside it (buttons have their own sizes) */
+[class^="text-size-"] .content-link {
   font-size: inherit !important;
 }
 
@@ -446,6 +523,24 @@
   color: var(--color-neutral-white) !important;
 }
 
-:is(.rt-box--red, .page-section--red) .content-button--outline:hover {
+:is(.rt-box--red, .page-section--red) :is(.content-button--outline, .content-button--round):hover {
   background-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-neutral-white) !important;
+}
+
+:is(.rt-box--red, .page-section--red) .content-button--round {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-neutral-white);
+  color: var(--color-neutral-white) !important;
+}
+
+:is(.rt-box--red, .page-section--red) .content-button--round.content-button--round-filled {
+  background-color: var(--color-neutral-white);
+  box-shadow: none;
+  color: var(--color-brand-red) !important;
+}
+
+:is(.rt-box--red, .page-section--red) .content-button--round.content-button--round-filled:hover {
+  background-color: var(--color-neutral-white);
+  color: var(--color-brand-red-hover) !important;
 }
