@@ -32,6 +32,7 @@ export default defineType({
         list: [
           {title: 'Top', value: 'top'},
           {title: 'Middle', value: 'middle'},
+          {title: 'Bottom', value: 'bottom'},
         ],
         layout: 'radio',
         direction: 'horizontal',

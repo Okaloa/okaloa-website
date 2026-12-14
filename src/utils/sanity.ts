@@ -257,7 +257,7 @@ function renderBox(block: any, options: RenderOptions): string {
 
 function renderColumns(block: any, options: RenderOptions): string {
   const count = block.columnCount === 3 ? 3 : 2;
-  const align = pick(block.verticalAlign, ['top', 'middle'], 'top');
+  const align = pick(block.verticalAlign, ['top', 'middle', 'bottom'], 'top');
   const columns = [block.column1, block.column2, block.column3].slice(0, count);
   const inner = columns
     .map((column) => `<div class="rt-column rt-flow">${portableTextToHtml(column, options)}</div>`)

@@ -134,6 +134,7 @@
 
 .rt-columns--top { align-items: stretch; }
 .rt-columns--middle { align-items: center; }
+.rt-columns--bottom { align-items: end; }
 
 /* A box that is the only content of a column fills the column height */
 .rt-column > .rt-box:only-child {
