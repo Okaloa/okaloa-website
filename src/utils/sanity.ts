@@ -2,18 +2,28 @@ import {createClient} from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
 import { paletteKey, isHex, lowOnDark, resolveSurface, resolveBorder, type Surface } from './palette'
 import { buttonIcon } from './icons'
+import { smartQuotes } from './smartQuotes'
 
 const SANITY_PROJECT_ID = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'b7wqv3yo';
 const SANITY_DATASET = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 
-export const sanityClient = createClient({
+const client = createClient({
   projectId: SANITY_PROJECT_ID,
   dataset: SANITY_DATASET,
   useCdn: false, // false to ensure published changes appear immediately on refresh
   apiVersion: '2025-07-01'
 })
 
-const builder = imageUrlBuilder(sanityClient)
+/**
+ * Every page loads its content through this. Straight quotes in the text become curly ones
+ * (see smartQuotes.ts); the content in Sanity itself is not changed.
+ */
+export const sanityClient = {
+  fetch: async (query: string, params: Record<string, any> = {}): Promise<any> =>
+    smartQuotes(await client.fetch(query, params)),
+};
+
+const builder = imageUrlBuilder(client)
 
 /** Fetch a single-document page (e.g. "home") by its id; null when it can't be loaded. */
 export async function fetchSingleton(id: string): Promise<any> {
