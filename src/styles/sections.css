@@ -498,6 +498,21 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   text-wrap: balance;
 }
 
+/* Box "Centre content": all text centred; headings get a limited width, so a long one breaks
+   into balanced lines (e.g. after "risk," in the DE-RISKING box), centred in the box. */
+.rt-box--centred {
+  text-align: center;
+}
+
+.rt-box--centred .rt-flow > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rt-box--centred .rt-flow > :is(h3, h4) {
+  max-width: 40rem;
+}
+
 /* Headings in boxes and columns-in-boxes step down a little */
 .rt-box h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 :is(.rt-box, .rt-column) .rt-box h3 { font-size: clamp(1.25rem, 1.8vw, 1.4rem); font-weight: 800; }

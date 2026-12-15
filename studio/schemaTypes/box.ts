@@ -55,17 +55,24 @@ export default defineType({
       type: 'boolean',
       initialValue: true,
     }),
+    defineField({
+      name: 'centred',
+      title: 'Centre content',
+      type: 'boolean',
+      description: 'Centres all text in the box. Headings break into balanced lines of limited width.',
+      initialValue: false,
+    }),
   ],
   preview: {
-    select: {content: 'content', background: 'background', topBorder: 'topBorder'},
-    prepare({content, background, topBorder}) {
+    select: {content: 'content', background: 'background', topBorder: 'topBorder', centred: 'centred'},
+    prepare({content, background, topBorder, centred}) {
       const bg = BOX_BACKGROUNDS.find((b) => b.value === background)?.title.replace(/ \(.*\)/, '') || 'White'
       const borderTitle = [{title: 'Dark', value: 'dark'}, ...surfacePaletteOptions(), CUSTOM].find((o) => o.value === topBorder)?.title
       const border = borderTitle ? ` · ${borderTitle.replace(' (hex code)', '').toLowerCase()} top border` : ''
       const image = firstImage(content)
       return {
         title: firstHeading(content) || (image ? 'Image' : 'Empty box'),
-        subtitle: `Box · ${bg}${border} · ${describeContent(content)}`,
+        subtitle: `Box · ${bg}${border}${centred ? ' · centred' : ''} · ${describeContent(content)}`,
         media: image ? {_type: 'image', asset: image.asset} : BlockElementIcon,
       }
     },

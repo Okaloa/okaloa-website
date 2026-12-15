@@ -338,6 +338,7 @@ function renderBox(block: any, options: RenderOptions): string {
     surface.classes,
     border ? `rt-box--border-${border.key}` : '',
     block.rounded === false ? '' : 'rt-box--rounded',
+    block.centred ? 'rt-box--centred' : '',
   ].filter(Boolean).join(' ');
   const styles = [surface.style, border?.key === 'custom' ? `--box-border-color: ${border.hex}` : ''].filter(Boolean).join('; ');
   const style = styles ? ` style="${styles}"` : '';
