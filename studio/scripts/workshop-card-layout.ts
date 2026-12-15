@@ -4,7 +4,7 @@
  * - Below: one white card (Box, Card style, red top border) with the label
  *   "Interactive workshop · 2 hours", the intro paragraph (moved out of the top columns),
  *   a thin divider and Columns 2/3 – 1/3: question + answer | button.
- *   The answer becomes normal body text (was large orange Heading 4).
+ *   The answer becomes normal body text (no orange; it was large orange text).
  * - The divider and "Want to go further?" line below stay as they are.
  * No other text changes. Backs up the published homepage in ../reference/ first.
  *
@@ -39,7 +39,7 @@ async function main() {
   const intro = topRest.find((b: any) => b._type === 'block' && /^Bring an initiative/.test(text(b)))
   if (heading.style !== 'h2' || subheading.style !== 'h4' || !intro) throw new Error('top columns not as expected')
   const [question, answer] = oldBox.content
-  if (oldBox.content.length !== 2 || !/^Been improving/.test(text(question)) || answer.style !== 'h4')
+  if (oldBox.content.length !== 2 || !/^Been improving/.test(text(question)) || !['h4', 'normal'].includes(answer.style))
     throw new Error('old callout box not as expected')
   if (!buttonPara.markDefs?.some((d: any) => d._type === 'link' && d.asButton)) throw new Error('button not found')
 
