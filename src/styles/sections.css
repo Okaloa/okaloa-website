@@ -566,6 +566,15 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   max-width: 70ch;
 }
 
+/* From tablet up, the card's text runs to the right edge of the button in the row below it.
+   --card-text-width is measured by a small script in Layout.astro (the button's width
+   depends on its text); without it the 70ch limit above stays. */
+@media (min-width: 860px) {
+  .rt-box--card > .rt-flow > p:not(.rt-label) {
+    max-width: var(--card-text-width, 70ch);
+  }
+}
+
 /* Buttons in a card stay on one line; in a 2/3 – 1/3 row the narrow column grows just enough
    to fit its button (on tablets the 1/3 column is narrower than "Try it with your team") */
 .rt-box--card .content-button {
