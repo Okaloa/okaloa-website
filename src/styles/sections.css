@@ -356,8 +356,22 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(221, 99, 67, 0.12) 0%, rgba(37, 52, 55, 0) 70%);
+  /* The hero's warm glow, with the same strength in the middle and about the same width
+     (--closing-glow-width to each side). Vertically it fades out to nothing exactly at the
+     top and bottom edge (50% of the height), so the band flows into the plain footer below
+     without a visible step. */
+  background: radial-gradient(ellipse var(--closing-glow-width) 50% at center, rgba(221, 99, 67, 0.12) 0%, rgba(37, 52, 55, 0) 100%);
   pointer-events: none;
+}
+
+.page-section--closing {
+  --closing-glow-width: 38%;   /* ≈ the hero glow on desktop and tablet */
+}
+
+@media (max-width: 600px) {
+  .page-section--closing {
+    --closing-glow-width: 56%; /* ≈ the hero glow on phones */
+  }
 }
 
 .page-section--closing .page-section__inner {
