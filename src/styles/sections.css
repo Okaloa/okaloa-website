@@ -338,6 +338,19 @@
   margin: 0 auto;
 }
 
+/* "Compact height": a band such as the closing call to action, less tall than a normal
+   section (the hero's 4rem padding on phones, up to 5rem on desktop). Its body text and
+   spacing are those of a box, so content moved out of a box looks the same. */
+.page-section--compact {
+  --flow-gap: 0.75rem;
+  padding-top: clamp(4rem, 7vw, 5rem);
+  padding-bottom: clamp(4rem, 7vw, 5rem);
+}
+
+.page-section.page-section--compact :is(p, li) {
+  font-size: 1.125rem;
+}
+
 /* Everything in a section (label, headings, statements, lead text, boxes, columns, images)
    uses the full content width. The one exception is plain body text, below. */
 

@@ -1,5 +1,5 @@
 ---
-// A full-width page band: optional label, optional anchor id, background colour
+// A full-width page band: optional label (can be hidden on the website), optional anchor id, background colour
 // and rich text content. Not rendered at all while its content is empty.
 import { portableTextToHtml, hasContent, surfaceAttributes } from '../utils/sanity';
 import { resolveSurface } from '../utils/palette';
@@ -11,6 +11,8 @@ interface Props {
     background?: string;
     backgroundCustom?: string;
     centred?: boolean;
+    hideLabel?: boolean;
+    compact?: boolean;
     content?: any[];
   };
 }
@@ -24,11 +26,11 @@ const surface = surfaceAttributes('page-section', resolveSurface(section?.backgr
 {show && (
   <section
     id={section?.anchorId || undefined}
-    class:list={['page-section', surface.classes, { 'page-section--centred': section?.centred }]}
+    class:list={['page-section', surface.classes, { 'page-section--centred': section?.centred, 'page-section--compact': section?.compact }]}
     style={surface.style || undefined}
   >
     <div class="page-section__inner">
-      {section?.label && <p class="section-label">{section.label}</p>}
+      {section?.label && !section?.hideLabel && <p class="section-label">{section.label}</p>}
       <div class="page-section__content content-flow rt-flow">
         <Fragment set:html={portableTextToHtml(section?.content, { skipEmptyParagraphs: true })} />
       </div>

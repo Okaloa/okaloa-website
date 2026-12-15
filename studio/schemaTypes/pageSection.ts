@@ -28,6 +28,14 @@ export default defineType({
       placeholder: 'Optional, e.g. 01 — The shift',
     }),
     defineField({
+      name: 'hideLabel',
+      title: 'Hide label on website',
+      type: 'boolean',
+      fieldset: 'settings',
+      description: 'The label then only names the section here in Sanity, e.g. "Closing call to action".',
+      initialValue: false,
+    }),
+    defineField({
       name: 'anchorId',
       title: 'Anchor id',
       type: 'string',
@@ -54,6 +62,14 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'compact',
+      title: 'Compact height',
+      type: 'boolean',
+      fieldset: 'settings',
+      description: 'Less space above and below, with body text as in a box. For a band such as the closing call to action.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'content',
       title: 'Content',
       type: 'richText',
@@ -62,13 +78,13 @@ export default defineType({
   ],
   // How the section appears in the Sections list
   preview: {
-    select: {label: 'label', content: 'content', background: 'background', backgroundCustom: 'backgroundCustom', centred: 'centred', anchorId: 'anchorId'},
-    prepare({label, content, background, backgroundCustom, centred, anchorId}) {
+    select: {label: 'label', content: 'content', background: 'background', backgroundCustom: 'backgroundCustom', centred: 'centred', anchorId: 'anchorId', hideLabel: 'hideLabel', compact: 'compact'},
+    prepare({label, content, background, backgroundCustom, centred, anchorId, hideLabel, compact}) {
       const bg = BOX_BACKGROUNDS.find((b) => b.value === (background || 'white'))?.title.replace(/ \(.*\)/, '')
       const bgText = background === 'custom' ? `Custom ${backgroundCustom || ''}`.trim() : bg
       return {
         title: label || firstHeading(content) || 'New section (empty)',
-        subtitle: [bgText, centred ? 'centred' : '', anchorId ? `#${anchorId}` : ''].filter(Boolean).join(' · '),
+        subtitle: [bgText, compact ? 'compact' : '', centred ? 'centred' : '', hideLabel && label ? 'label hidden' : '', anchorId ? `#${anchorId}` : ''].filter(Boolean).join(' · '),
         media: swatch(surfaceHex(background || 'white', backgroundCustom) || '#ffffff'),
       }
     },
