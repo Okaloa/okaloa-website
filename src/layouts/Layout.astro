@@ -475,7 +475,9 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     pointer-events: auto;
   }
 
-  /* Footer Styling */
+  /* Footer Styling
+     Text and links use the neutral light grey of body text on dark (as in the closing band
+     above the footer), headings are white, and links turn white on hover. */
   .main-footer {
     background-color: var(--color-bg-dark-hero);
     color: var(--color-neutral-white);
@@ -508,7 +510,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   .footer-tagline p,
   .footer-tagline :global(p) {
     font-size: 0.95rem;
-    color: #a0aec0;
+    color: var(--color-text-light-muted);
     line-height: 1.6;
     margin-bottom: var(--space-xs);
   }
@@ -541,16 +543,16 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   
   .footer-nav a {
     font-size: 0.95rem;
-    color: #a0aec0;
+    color: var(--color-text-light-muted);
   }
   
   .footer-nav a:hover {
-    color: var(--color-brand-red);
+    color: var(--color-text-light);
   }
   
   .footer-contact p {
     font-size: 0.95rem;
-    color: #a0aec0;
+    color: var(--color-text-light-muted);
     margin-bottom: var(--space-sm);
   }
   
@@ -561,12 +563,12 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   }
   
   .contact-link {
-    color: #a0aec0;
+    color: var(--color-text-light-muted);
     font-size: 0.95rem;
   }
   
   .contact-link:hover {
-    color: var(--color-brand-red);
+    color: var(--color-text-light);
   }
   
   .footer-bottom {
@@ -576,9 +578,9 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     font-size: 0.9rem;
   }
 
-  /* Subtle, but readable: 4.9:1 on the dark footer (the other footer text is 5.7:1) */
+  /* Slightly softer than the other footer text (7.2:1), but readable: 5.1:1 */
   .footer-bottom p {
-    color: #94a0b2;
+    color: rgba(255, 255, 255, 0.55);
   }
 
   /* Contact Popover Styles */
