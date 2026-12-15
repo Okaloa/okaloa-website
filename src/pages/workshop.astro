@@ -18,15 +18,11 @@ try {
 
 const workshopPage = content || {};
 
-const footerTagline = await sanityClient.fetch(
-  `*[_type == "homepage" && (_id == "homepage" || _id == "drafts.homepage")] | order(_updatedAt desc)[0]{ footerTagline }.footerTagline`
-).catch(() => null);
 ---
 
 <Layout
   title="Workshop — Okaloa"
   description="Learn more about Okaloa's Workshop."
-  footerTagline={footerTagline}
 >
   <!-- Header backdrop (dark strip behind sticky nav only) -->
   <header class="workshop-hero"></header>

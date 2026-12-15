@@ -3,16 +3,14 @@ export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
 import PageSection from '../components/PageSection.astro';
-import { fetchSingleton, fetchFooterTagline } from '../utils/sanity';
+import { fetchSingleton } from '../utils/sanity';
 
 const page = (await fetchSingleton('learnWithUs')) || {};
-const footerTagline = await fetchFooterTagline();
 ---
 
 <Layout
   title="Learn with us — Okaloa"
   description="Build your de-risking capability."
-  footerTagline={footerTagline}
 >
   {/* No hero on this page: a dark strip sits behind the menu, like on the About page */}
   <div class="hero-strip" aria-hidden="true"></div>

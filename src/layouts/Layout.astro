@@ -3,19 +3,33 @@ import '@fontsource-variable/nunito-sans/wght.css';
 import '@fontsource-variable/nunito-sans/wght-italic.css';
 import '../styles/global.css';
 import '../styles/sections.css';
-import { portableTextToHtml } from '../utils/sanity';
+import { portableTextToHtml, fetchFooter } from '../utils/sanity';
 
 interface Props {
   title: string;
   description?: string;
-  footerTagline?: any;
 }
 
-const { 
-  title, 
+const {
+  title,
   description = "Helping leaders de-risk strategic initiatives",
-  footerTagline = "Helping leaders de-risk strategic initiatives\n\nA good strategy doesn’t reliably turn into value. The gap exists because of unaddressed risk. De-risking closes that gap."
 } = Astro.props;
+
+// Footer content comes from the "Footer" document in Sanity (the Navigation column is fixed
+// below). Each value falls back to the text below when it is empty or Sanity can't be reached.
+const footer = (await fetchFooter()) || {};
+const footerTagline = footer.tagline?.length
+  ? footer.tagline
+  : 'De-risking is a capability, not a method. We help you develop it.';
+const contactHeading = footer.contactHeading || 'Contact us';
+const addressLines = (footer.address || 'Egelantierlaan 17\n1851 Humbeek, Belgium')
+  .split('\n').map((line: string) => line.trim()).filter(Boolean);
+const vat = footer.vat || 'BE0478.205.050';
+const phone = footer.phone || '+32 473 56 50 98';
+const phoneHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
+const email = (footer.email || 'info@okaloa.com').trim();
+const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
+  .replaceAll('{year}', String(new Date().getFullYear()));
 ---
 
 <!DOCTYPE html>
@@ -109,18 +123,20 @@ const {
         </div>
         
         <div class="footer-contact">
-          <h4>Contact Us</h4>
-          <p>Egelantierlaan 17<br />1851 Humbeek, Belgium</p>
-          <p>VAT: BE0478.205.050</p>
+          <h4>{contactHeading}</h4>
+          {addressLines.length > 0 && (
+            <p>{addressLines.map((line: string, i: number) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</p>
+          )}
+          {vat && <p>VAT: {vat}</p>}
           <div class="contact-methods">
-            <a href="tel:+32473565098" id="footer-phone" class="contact-link">Phone: +32 473 56 50 98</a>
-            <a href="mailto:info@okaloa.com" id="footer-email" class="contact-link">Email: info@okaloa.com</a>
+            {phone && <a href={phoneHref} id="footer-phone" class="contact-link">Phone: {phone}</a>}
+            {email && <a href={`mailto:${email}`} id="footer-email" class="contact-link">Email: {email}</a>}
           </div>
         </div>
       </div>
       
       <div class="container footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Okaloa. All rights reserved.</p>
+        <p>{copyright}</p>
       </div>
     </footer>
 
@@ -552,7 +568,11 @@ const {
     padding-top: var(--space-md);
     text-align: center;
     font-size: 0.9rem;
-    color: #718096;
+  }
+
+  /* Subtle, but readable: 4.9:1 on the dark footer (the other footer text is 5.7:1) */
+  .footer-bottom p {
+    color: #94a0b2;
   }
 
   /* Contact Popover Styles */

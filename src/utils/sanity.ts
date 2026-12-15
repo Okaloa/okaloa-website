@@ -38,12 +38,9 @@ export async function fetchSingleton(id: string): Promise<any> {
   }
 }
 
-/** The footer tagline, which is still stored in the old homepage document ("Homepage (old)"). */
-export async function fetchFooterTagline(): Promise<any> {
-  const tagline = await sanityClient.fetch(
-    `*[_type == "homepage" && (_id == "homepage" || _id == "drafts.homepage")] | order(_updatedAt desc)[0].footerTagline`
-  ).catch(() => null);
-  return tagline ?? undefined; // undefined lets the Layout fall back to its default text
+/** The footer content from the "Footer" document in Sanity; null when it can't be loaded. */
+export async function fetchFooter(): Promise<any> {
+  return fetchSingleton('footer');
 }
 
 export function urlForImage(source: any): string | null {

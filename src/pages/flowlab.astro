@@ -22,15 +22,11 @@ try {
 
 const flowlabPage = content || {};
 
-const footerTagline = await sanityClient.fetch(
-  `*[_type == "homepage" && (_id == "homepage" || _id == "drafts.homepage")] | order(_updatedAt desc)[0]{ footerTagline }.footerTagline`
-).catch(() => null);
 ---
 
 <Layout
   title="Okaloa Flowlab — Okaloa"
   description="Learn more about Okaloa Flowlab."
-  footerTagline={footerTagline}
 >
   <!-- Header backdrop (dark strip behind sticky nav only) -->
   <header class="flowlab-hero"></header>

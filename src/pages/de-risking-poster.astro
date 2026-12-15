@@ -18,15 +18,11 @@ try {
 
 const posterPage = content || {};
 
-const footerTagline = await sanityClient.fetch(
-  `*[_type == "homepage" && (_id == "homepage" || _id == "drafts.homepage")] | order(_updatedAt desc)[0]{ footerTagline }.footerTagline`
-).catch(() => null);
 ---
 
 <Layout
   title="De-risking Poster — Okaloa"
   description="Okaloa de-risking poster."
-  footerTagline={footerTagline}
 >
   <!-- Header backdrop (dark strip behind sticky nav only) -->
   <header class="about-hero"></header>

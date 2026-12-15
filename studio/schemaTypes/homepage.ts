@@ -190,7 +190,7 @@ export default defineType({
       name: 'footerTagline',
       title: 'Footer Tagline / Text Under Logo',
       type: 'richText',
-      description: 'Text block displayed underneath the Okaloa logo in the website footer. Supports multiple paragraphs, newlines, formatting, and links.'
+      description: 'No longer used on the website: the footer tagline is now edited in the Footer document.'
     }),
   ]
 })

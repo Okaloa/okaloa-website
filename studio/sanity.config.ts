@@ -3,7 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 import {StudioLayout} from './studioStyles'
 
-const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'homepage', 'about', 'flowlab', 'workshop', 'training', 'deRiskingPoster'])
+const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'homepage', 'about', 'flowlab', 'workshop', 'training', 'deRiskingPoster', 'footer'])
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore'])
 
 const myStructure = (S: any) =>
@@ -89,8 +89,21 @@ const myStructure = (S: any) =>
 
       S.divider(),
 
-      // Old homepage: no longer shown on the website, kept for reference
-      // (the footer tagline on every page is still read from it).
+      // Footer on every page (except its Navigation column, which is fixed in the code)
+      S.listItem()
+        .title('Footer')
+        .id('footer-singleton')
+        .child(
+          S.document()
+            .schemaType('footer')
+            .documentId('footer')
+            .title('Footer')
+        ),
+
+      S.divider(),
+
+      // Old homepage: no longer shown on the website, kept for reference only
+      // (the footer tagline now comes from the Footer document).
       S.listItem()
         .title('Homepage (old)')
         .id('homepage-singleton')

@@ -4,16 +4,14 @@ export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
 import PageSection from '../components/PageSection.astro';
-import { fetchSingleton, fetchFooterTagline } from '../utils/sanity';
+import { fetchSingleton } from '../utils/sanity';
 
 const page = (await fetchSingleton('home')) || {};
-const footerTagline = await fetchFooterTagline();
 ---
 
 <Layout
   title="Okaloa"
   description="Helping leaders de-risk strategic initiatives"
-  footerTagline={footerTagline}
 >
   <HeroSection section={page.hero} />
   {/* Sections in the order chosen in Sanity */}
