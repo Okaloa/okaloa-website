@@ -62,11 +62,13 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
-      name: 'compact',
-      title: 'Compact height',
+      name: 'closing',
+      title: 'Closing band (like the hero)',
       type: 'boolean',
       fieldset: 'settings',
-      description: 'Less space above and below, with body text as in a box. For a band such as the closing call to action.',
+      description:
+        'For the closing call to action at the end of a page: the hero background with its warm glow, ' +
+        'everything centred, Heading 2 at the size of the hero title, and about two thirds of the hero\'s height.',
       initialValue: false,
     }),
     defineField({
@@ -78,13 +80,13 @@ export default defineType({
   ],
   // How the section appears in the Sections list
   preview: {
-    select: {label: 'label', content: 'content', background: 'background', backgroundCustom: 'backgroundCustom', centred: 'centred', anchorId: 'anchorId', hideLabel: 'hideLabel', compact: 'compact'},
-    prepare({label, content, background, backgroundCustom, centred, anchorId, hideLabel, compact}) {
+    select: {label: 'label', content: 'content', background: 'background', backgroundCustom: 'backgroundCustom', centred: 'centred', anchorId: 'anchorId', hideLabel: 'hideLabel', closing: 'closing'},
+    prepare({label, content, background, backgroundCustom, centred, anchorId, hideLabel, closing}) {
       const bg = BOX_BACKGROUNDS.find((b) => b.value === (background || 'white'))?.title.replace(/ \(.*\)/, '')
       const bgText = background === 'custom' ? `Custom ${backgroundCustom || ''}`.trim() : bg
       return {
         title: label || firstHeading(content) || 'New section (empty)',
-        subtitle: [bgText, compact ? 'compact' : '', centred ? 'centred' : '', hideLabel && label ? 'label hidden' : '', anchorId ? `#${anchorId}` : ''].filter(Boolean).join(' · '),
+        subtitle: [bgText, closing ? 'closing band' : '', centred ? 'centred' : '', hideLabel && label ? 'label hidden' : '', anchorId ? `#${anchorId}` : ''].filter(Boolean).join(' · '),
         media: swatch(surfaceHex(background || 'white', backgroundCustom) || '#ffffff'),
       }
     },

@@ -104,6 +104,8 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
 
     <!-- Footer (Classic Dark Grey style) -->
     <footer class="main-footer">
+      <!-- Only shown below a closing band (see sections.css) -->
+      <div class="container footer-top-divider" aria-hidden="true"></div>
       <div class="container footer-grid">
         <div class="footer-brand">
           <img src="/images/okaloa-logo-reverse.png" alt="Okaloa Logo" height="32" class="footer-logo-img" />
@@ -482,6 +484,10 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   
+  .footer-top-divider {
+    display: none;
+  }
+
   .footer-grid {
     display: grid;
     grid-template-columns: 1fr;

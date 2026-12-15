@@ -12,7 +12,7 @@ interface Props {
     backgroundCustom?: string;
     centred?: boolean;
     hideLabel?: boolean;
-    compact?: boolean;
+    closing?: boolean;
     content?: any[];
   };
 }
@@ -21,18 +21,25 @@ const { section } = Astro.props;
 const show = hasContent(section?.content);
 // Background class, light/dark text, and the colour itself for a custom background
 const surface = surfaceAttributes('page-section', resolveSurface(section?.background, section?.backgroundCustom));
+let html = portableTextToHtml(section?.content, { skipEmptyParagraphs: true });
+// Closing band: its large centred heading must not break inside a word such as "de-risking"
+// ("de-" / "risking" on a phone), so hyphenated words are kept together (text only, not the tags).
+if (section?.closing) {
+  html = html.replace(/>([^<]+)</g, (_, text) =>
+    '>' + text.replace(/[\p{L}’']+(?:-[\p{L}’']+)+/gu, (word: string) => `<span class="nowrap">${word}</span>`) + '<');
+}
 ---
 
 {show && (
   <section
     id={section?.anchorId || undefined}
-    class:list={['page-section', surface.classes, { 'page-section--centred': section?.centred, 'page-section--compact': section?.compact }]}
+    class:list={['page-section', surface.classes, { 'page-section--centred': section?.centred || section?.closing, 'page-section--closing': section?.closing }]}
     style={surface.style || undefined}
   >
     <div class="page-section__inner">
       {section?.label && !section?.hideLabel && <p class="section-label">{section.label}</p>}
       <div class="page-section__content content-flow rt-flow">
-        <Fragment set:html={portableTextToHtml(section?.content, { skipEmptyParagraphs: true })} />
+        <Fragment set:html={html} />
       </div>
     </div>
   </section>

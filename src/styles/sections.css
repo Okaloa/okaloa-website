@@ -338,17 +338,70 @@
   margin: 0 auto;
 }
 
-/* "Compact height": a band such as the closing call to action, less tall than a normal
-   section (the hero's 4rem padding on phones, up to 5rem on desktop). Its body text and
-   spacing are those of a box, so content moved out of a box looks the same. */
-.page-section--compact {
-  --flow-gap: 0.75rem;
-  padding-top: clamp(4rem, 7vw, 5rem);
-  padding-bottom: clamp(4rem, 7vw, 5rem);
+/* "Closing band (like the hero)": the closing call to action at the end of a page, so the page
+   ends the way it opens. Hero background and warm glow, centred (it also gets
+   .page-section--centred), Heading 2 at the size of the hero title, the hero's 2.5rem between the
+   text and the button, and about two thirds of the hero's height (at least the hero's padding). */
+.page-section--closing {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: calc(clamp(var(--hero-min-height), var(--hero-height), var(--hero-max-height)) * 2 / 3);
+  padding-top: var(--hero-padding-y);
+  padding-bottom: var(--hero-padding-y);
 }
 
-.page-section.page-section--compact :is(p, li) {
+.page-section--closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(221, 99, 67, 0.12) 0%, rgba(37, 52, 55, 0) 70%);
+  pointer-events: none;
+}
+
+.page-section--closing .page-section__inner {
+  position: relative;
+  width: 100%;
+}
+
+.page-section.page-section--closing h2 {
+  font-size: clamp(2.25rem, 3.9vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text-light);
+  text-wrap: balance;
+}
+
+.page-section--closing .nowrap {
+  white-space: nowrap;
+}
+
+.page-section.page-section--closing :is(p, li) {
   font-size: 1.125rem;
+}
+
+.page-section--closing .page-section__content > p:not(:has(.content-button)) {
+  max-width: 42.5rem; /* 680px: the text wraps into two balanced lines on desktop */
+  text-wrap: balance;
+}
+
+.page-section--closing .page-section__content > :has(.content-button) {
+  margin-top: 2.5rem;
+}
+
+/* The footer below a closing band: no full-width line, but one at content width,
+   like the line above the copyright (see .footer-top-divider in Layout.astro). */
+main:has(> .page-section--closing:last-child) + .main-footer {
+  border-top: 0;
+  padding-top: 0;
+}
+
+main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divider {
+  display: block;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: var(--space-xxl);
 }
 
 /* Everything in a section (label, headings, statements, lead text, boxes, columns, images)
