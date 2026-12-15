@@ -24,6 +24,23 @@ export default defineType({
       initialValue: 2,
     }),
     defineField({
+      name: 'widths',
+      title: 'Column widths',
+      type: 'string',
+      description: 'For 2 columns. On phones they always stack.',
+      options: {
+        list: [
+          {title: 'Equal', value: 'equal'},
+          {title: '2/3 – 1/3 (left wider)', value: 'wideNarrow'},
+          {title: '1/3 – 2/3 (right wider)', value: 'narrowWide'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'equal',
+      hidden: ({parent}) => parent?.columnCount === 3,
+    }),
+    defineField({
       name: 'verticalAlign',
       title: 'Vertical alignment',
       type: 'string',

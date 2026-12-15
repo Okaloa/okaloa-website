@@ -151,6 +151,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
   }
+
+  /* "Column widths" for 2 columns */
+  .rt-columns--2.rt-columns--wideNarrow { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .rt-columns--2.rt-columns--narrowWide { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 
 /* ---------- Button (link with "Display as button") ----------
@@ -324,6 +328,18 @@
   color: var(--surface-label);
 }
 
+/* Text style "Label (small capitals)": the same look as the section label, as a paragraph
+   anywhere in the content. Give it a Text colour (e.g. Okaloa Red) in the editor. */
+.page-section .rt-label,
+.page-section .rt-box .rt-label {
+  font-size: clamp(0.96875rem, 0.9rem + 0.25vw, 1.03125rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
 /* ---------- Page section ---------- */
 .page-section {
   padding: var(--section-padding-y) var(--section-padding-x);
@@ -492,6 +508,17 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   color: var(--surface-text);
 }
 
+/* A Heading 2 in the wide column of a 2/3 – 1/3 split is a little smaller (59px instead of 62px
+   on a 1440px screen), so a section heading such as "De-risking is easier to experience than to
+   explain." fits on two lines. Phones and tablets below 860px wide stack the columns: unchanged. */
+@media (min-width: 860px) {
+  .page-section .rt-columns--wideNarrow > .rt-column:first-child h2,
+  .page-section .rt-columns--narrowWide > .rt-column:last-child h2 {
+    font-size: clamp(2.25rem, 4.1vw, 3.7rem);
+    text-wrap: balance;
+  }
+}
+
 /* Headings in boxes break into lines of about equal length, never one word on the last line
    (e.g. the orange definition line in the DE-RISKING box on the homepage) */
 .page-section .rt-box :is(h2, h3, h4) {
@@ -511,6 +538,50 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
 
 .rt-box--centred .rt-flow > :is(h3, h4) {
   max-width: 40rem;
+}
+
+/* In a centred box, a little more room between a heading and the text below it
+   (the orange definition line and the goal line in the DE-RISKING box) */
+.rt-box--centred .rt-flow > h4 + p {
+  margin-top: 1.25rem;
+}
+
+/* Box "Card style": a thin line in the Top border colour, rounded bottom corners, a very
+   subtle shadow and generous padding (44px by 48px on desktop). Text at body size. */
+.rt-box.rt-box--card {
+  --flow-gap: 1rem;
+  --flow-gap-large: 2rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3rem);
+  border-top-width: 4px;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 1px 2px rgba(37, 52, 55, 0.04), 0 6px 20px rgba(37, 52, 55, 0.06);
+}
+
+.page-section .rt-box--card :is(p, li) {
+  font-size: 1.25rem;
+  text-wrap: pretty; /* no single word on the last line */
+}
+
+.rt-box--card > .rt-flow > p:not(.rt-label) {
+  max-width: 70ch;
+}
+
+/* Buttons in a card stay on one line; in a 2/3 – 1/3 row the narrow column grows just enough
+   to fit its button (on tablets the 1/3 column is narrower than "Try it with your team") */
+.rt-box--card .content-button {
+  white-space: nowrap;
+}
+
+@media (min-width: 860px) {
+  .rt-box--card .rt-columns--2.rt-columns--wideNarrow {
+    grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .page-section .rt-box--card :is(p, li) {
+    font-size: 1.125rem;
+  }
 }
 
 /* Headings in boxes and columns-in-boxes step down a little */

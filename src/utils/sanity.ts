@@ -339,6 +339,7 @@ function renderBox(block: any, options: RenderOptions): string {
     border ? `rt-box--border-${border.key}` : '',
     block.rounded === false ? '' : 'rt-box--rounded',
     block.centred ? 'rt-box--centred' : '',
+    block.card ? 'rt-box--card' : '',
   ].filter(Boolean).join(' ');
   const styles = [surface.style, border?.key === 'custom' ? `--box-border-color: ${border.hex}` : ''].filter(Boolean).join('; ');
   const style = styles ? ` style="${styles}"` : '';
@@ -349,10 +350,12 @@ function renderColumns(block: any, options: RenderOptions): string {
   const count = block.columnCount === 3 ? 3 : 2;
   const align = pick(block.verticalAlign, ['top', 'middle', 'bottom'], 'top');
   const columns = [block.column1, block.column2, block.column3].slice(0, count);
+  const widths = count === 2 ? pick(block.widths, ['equal', 'wideNarrow', 'narrowWide'], 'equal') : 'equal';
   const inner = columns
     .map((column) => `<div class="rt-column rt-flow">${portableTextToHtml(column, options)}</div>`)
     .join('');
-  return `<div class="rt-columns rt-columns--${count} rt-columns--${align}">${inner}</div>`;
+  const widthClass = widths === 'equal' ? '' : ` rt-columns--${widths}`;
+  return `<div class="rt-columns rt-columns--${count} rt-columns--${align}${widthClass}">${inner}</div>`;
 }
 
 const LIST_OPEN_TAGS: Record<string, string> = {
@@ -495,7 +498,7 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
         else if (style === 'h4') tag = 'h4';
         else if (style === 'blockquote') tag = 'blockquote';
 
-        let extraClass = style === 'lead' ? ' lead-text' : '';
+        let extraClass = style === 'lead' ? ' lead-text' : style === 'label' ? ' rt-label' : '';
         if (tag === 'p' && isButtonRow(block)) extraClass += ' rt-button-row';
         if (tag === 'blockquote') extraClass += ' content-quote quote-accent-left';
 
