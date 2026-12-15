@@ -566,12 +566,15 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   max-width: 70ch;
 }
 
-/* From tablet up, the card's text runs to the right edge of the button in the row below it.
-   --card-text-width is measured by a small script in Layout.astro (the button's width
-   depends on its text); without it the 70ch limit above stays. */
+/* From tablet up, everything in the card ends at one right edge (the end of the divider):
+   the text uses the full inner width and the button sits at the right of its column. */
 @media (min-width: 860px) {
   .rt-box--card > .rt-flow > p:not(.rt-label) {
-    max-width: var(--card-text-width, 70ch);
+    max-width: none;
+  }
+
+  .rt-box--card .rt-columns--2 > .rt-column:last-child > p:has(> .content-button) {
+    text-align: right;
   }
 }
 

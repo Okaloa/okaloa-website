@@ -149,22 +149,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       });
     </script>
 
-    <!-- Card style boxes: the text runs to the right edge of the button in the row below it
-         (sets --card-text-width, used in sections.css) -->
-    <script>
-      document.querySelectorAll('.rt-box--card').forEach((card) => {
-        const flow = card.querySelector(':scope > .rt-flow');
-        const button = flow?.querySelector(':scope > .rt-columns .content-button');
-        if (!flow || !button) return;
-        const update = () => {
-          const width = button.getBoundingClientRect().right - flow.getBoundingClientRect().left;
-          card.style.setProperty('--card-text-width', `${Math.round(width)}px`);
-        };
-        new ResizeObserver(update).observe(card);
-        new ResizeObserver(update).observe(button);
-      });
-    </script>
-
     <!-- Interactive script for sticky navbar, mobile menu, backdrop, and contact popover -->
     <script>
       const nav = document.getElementById('main-nav');
