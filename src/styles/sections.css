@@ -165,6 +165,12 @@
 .rt-columns--middle { align-items: center; }
 .rt-columns--bottom { align-items: end; }
 
+/* Text directly below an image in a column is its caption-like label (e.g. the names under the
+   portraits on the About page): a small gap, so it clearly belongs to that image */
+.rt-column > .content-embedded-image + p {
+  margin-top: 1.25rem;
+}
+
 /* A box that is the only content of a column fills the column height */
 .rt-column > .rt-box:only-child {
   height: 100%;
