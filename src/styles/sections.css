@@ -55,7 +55,8 @@
   margin-top: var(--flow-gap);
 }
 
-.rt-flow > * + :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator, .rt-loop),
+/* …and above a label that starts a new group further down (e.g. "Organisations" on the Flowlab page) */
+.rt-flow > * + :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator, .rt-loop, .rt-label),
 .rt-flow > :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator, .rt-loop) + * {
   margin-top: var(--flow-gap-large);
 }

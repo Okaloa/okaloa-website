@@ -1,50 +1,36 @@
 import {defineType, defineField} from 'sanity'
+import {sectionsField} from './sectionsField'
+
+// Built like the Homepage and the About page: a Hero and reorderable Sections.
+// The old fields are kept (folded away, read-only) so their content is not lost; the website no longer shows them.
+const old = (name: string, title: string, type: string) =>
+  defineField({name, title, type, fieldset: 'old', readOnly: true})
 
 export default defineType({
   name: 'flowlab',
   title: 'Okaloa Flowlab Page',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'old',
+      title: 'Old Flowlab page (no longer shown on the website)',
+      options: {collapsible: true, collapsed: true},
+    },
+  ],
   fields: [
-    // About Okaloa Flowlab Section
     defineField({
-      name: 'aboutFlowlabTitle',
-      title: 'About Okaloa Flowlab — Section Title',
-      type: 'string',
-      description: 'Heading for the About Okaloa Flowlab section. Defaults to "About Okaloa Flowlab".'
+      name: 'hero',
+      title: 'Hero',
+      type: 'heroSection',
+      options: {collapsible: true, collapsed: true},
     }),
-    defineField({
-      name: 'aboutFlowlabSection',
-      title: 'About Okaloa Flowlab — Section Content',
-      type: 'sectionContent',
-      description: 'Content block for the About Okaloa Flowlab section.'
-    }),
-
-    // Pricing Physical Material Section
-    defineField({
-      name: 'pricingPhysicalTitle',
-      title: 'Pricing Physical Material — Section Title',
-      type: 'string',
-      description: 'Heading for the Pricing Physical material section. Defaults to "Pricing Physical material".'
-    }),
-    defineField({
-      name: 'pricingPhysicalSection',
-      title: 'Pricing Physical Material — Section Content',
-      type: 'sectionContent',
-      description: 'Content block for the Pricing Physical material section.'
-    }),
-
-    // Pricing Online Version Section
-    defineField({
-      name: 'pricingOnlineTitle',
-      title: 'Pricing Online Version — Section Title',
-      type: 'string',
-      description: 'Heading for the Pricing Online version section. Defaults to "Pricing Online version".'
-    }),
-    defineField({
-      name: 'pricingOnlineSection',
-      title: 'Pricing Online Version — Section Content',
-      type: 'sectionContent',
-      description: 'Content block for the Pricing Online version section.'
-    }),
-  ]
+    sectionsField(),
+    old('aboutFlowlabTitle', 'About Okaloa Flowlab — Section Title', 'string'),
+    old('aboutFlowlabSection', 'About Okaloa Flowlab — Section Content', 'sectionContent'),
+    old('pricingPhysicalTitle', 'Pricing Physical Material — Section Title', 'string'),
+    old('pricingPhysicalSection', 'Pricing Physical Material — Section Content', 'sectionContent'),
+    old('pricingOnlineTitle', 'Pricing Online Version — Section Title', 'string'),
+    old('pricingOnlineSection', 'Pricing Online Version — Section Content', 'sectionContent'),
+  ],
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'Okaloa Flowlab Page'})},
 })
