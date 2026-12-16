@@ -125,6 +125,35 @@
   font-size: 1.0625rem;
 }
 
+/* A box that fills its column (e.g. three cards side by side): its last paragraph sits at the
+   bottom, so links such as "Explore the trainings →" line up across cards of different length. */
+.rt-column > .rt-box:only-child > .rt-flow {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.rt-column > .rt-box:only-child > .rt-flow > :last-child:not(:first-child) {
+  margin-top: auto;
+  padding-top: var(--flow-gap-large);
+}
+
+/* Text style "Quote" in a section: a highlighted block with a red line on the left
+   (e.g. "That's what we now call de-risking:" on the About page), at body text size */
+.page-section blockquote.block-paragraph {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--surface-text);
+}
+
+@media (max-width: 600px) {
+  .page-section blockquote.block-paragraph {
+    padding: 1rem 1.25rem;
+    font-size: 1.125rem;
+  }
+}
+
 /* ---------- Columns ---------- */
 .rt-columns {
   display: grid;

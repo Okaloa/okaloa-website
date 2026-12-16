@@ -2,45 +2,18 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
-import SectionBlock from '../components/SectionBlock.astro';
-import { sanityClient, portableTextToHtml } from '../utils/sanity';
+import HeroSection from '../components/HeroSection.astro';
+import PageSection from '../components/PageSection.astro';
+import { fetchSingleton } from '../utils/sanity';
 
-let content = null;
-
-try {
-  content = await sanityClient.fetch(`*[_type == "about" && (_id == "about" || _id == "drafts.about")] | order(_updatedAt desc)[0]{
-    aboutTitle,
-    aboutSection
-  }`);
-} catch (e) {
-  console.error("Failed to fetch About page content from Sanity CMS:", e);
-}
-
-const aboutPage = content || {};
-
+const page = (await fetchSingleton('about')) || {};
 ---
 
 <Layout
   title="About — Okaloa"
-  description="Learn more about Okaloa and who we are."
+  description="Who we are, and how de-risking came about."
 >
-  <!-- Header backdrop (dark strip behind sticky nav only) -->
-  <header class="about-hero"></header>
-
-  <!-- About Content -->
-  <SectionBlock
-    id="about"
-    title="About"
-    titleOverride={aboutPage.aboutTitle}
-    section={aboutPage.aboutSection}
-    bgClass="section-light"
-  />
+  <HeroSection section={page.hero} />
+  {/* Sections in the order chosen in Sanity */}
+  {(page.sections || []).map((section: any) => <PageSection section={section} />)}
 </Layout>
-
-<style>
-  /* Dark backdrop sized to match the sticky nav only — page content below is light */
-  .about-hero {
-    height: 6.5rem;
-    background-color: var(--color-bg-dark-hero);
-  }
-</style>
