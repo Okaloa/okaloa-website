@@ -11,6 +11,7 @@ import separator from './separator'
 import quote from './quote'
 import box from './box'
 import columns from './columns'
+import infinityLoop from './infinityLoop'
 import pageSection from './pageSection'
 import heroSection from './heroSection'
 import home from './home'
@@ -39,6 +40,7 @@ export const schemaTypes = [
   quote,
   box,
   columns,
+  infinityLoop,
   pageSection,
   heroSection,
   sectionContent,

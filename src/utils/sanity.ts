@@ -1,6 +1,6 @@
 import {createClient} from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
-import { paletteKey, isHex, lowOnDark, resolveSurface, resolveBorder, type Surface } from './palette'
+import { PALETTE, paletteKey, isHex, lowOnDark, resolveSurface, resolveBorder, type Surface } from './palette'
 import { buttonIcon } from './icons'
 import { smartQuotes } from './smartQuotes'
 
@@ -358,6 +358,29 @@ function renderColumns(block: any, options: RenderOptions): string {
   return `<div class="rt-columns rt-columns--${count} rt-columns--${align}${widthClass}">${inner}</div>`;
 }
 
+// The two loops of the Infinity loop block (drawn in a 1000 x 420 area; the visible part is 364 high); they meet in the middle.
+const LOOP_LEFT = 'M500,210 C440,120 370,40 265,40 C150,40 60,115 60,210 C60,305 150,380 265,380 C370,380 440,300 500,210 Z';
+const LOOP_RIGHT = 'M500,210 C560,120 630,40 735,40 C850,40 940,115 940,210 C940,305 850,380 735,380 C630,380 560,300 500,210 Z';
+
+/** Infinity loop: two connected loops, each with a title and text inside, in its own palette colour.
+ *  On phones the shape is hidden and the two texts become stacked blocks (see sections.css). */
+function renderInfinityLoop(block: any): string {
+  const color = (key: any, fallback: string) => PALETTE[paletteKey(key) || ''] || PALETTE[fallback];
+  const left = color(block.leftColor, 'okaloa-blue');
+  const right = color(block.rightColor, 'okaloa-green');
+  const item = (side: string) => {
+    const title = escapeHtml(block[`${side}Title`] || '');
+    const text = escapeHtml(block[`${side}Text`] || '').replace(/\n/g, '<br />');
+    if (!title && !text) return `<div class="rt-loop__item rt-loop__item--${side}"></div>`;
+    return `<div class="rt-loop__item rt-loop__item--${side}">${title ? `<p class="rt-loop__title">${title}</p>` : ''}${text ? `<p class="rt-loop__text">${text}</p>` : ''}</div>`;
+  };
+  return `<div class="rt-loop" style="--loop-left: ${left}; --loop-right: ${right}">`
+    + `<svg class="rt-loop__shape" viewBox="0 28 1000 364" aria-hidden="true" focusable="false">`
+    + `<path class="rt-loop__path rt-loop__path--left" d="${LOOP_LEFT}" />`
+    + `<path class="rt-loop__path rt-loop__path--right" d="${LOOP_RIGHT}" />`
+    + `</svg>${item('left')}${item('right')}</div>`;
+}
+
 const LIST_OPEN_TAGS: Record<string, string> = {
   bullet: '<ul class="content-list bullet-list">',
   number: '<ol class="content-list number-list">',
@@ -452,6 +475,11 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
     if (block._type === 'columns') {
       closeList();
       html += renderColumns(block, options);
+      continue;
+    }
+    if (block._type === 'infinityLoop') {
+      closeList();
+      html += renderInfinityLoop(block);
       continue;
     }
 

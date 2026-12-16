@@ -55,8 +55,8 @@
   margin-top: var(--flow-gap);
 }
 
-.rt-flow > * + :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator),
-.rt-flow > :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator) + * {
+.rt-flow > * + :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator, .rt-loop),
+.rt-flow > :is(.rt-box, .rt-columns, .content-embedded-image, .content-separator, .rt-loop) + * {
   margin-top: var(--flow-gap-large);
 }
 
@@ -138,6 +138,21 @@
   padding-top: var(--flow-gap-large);
 }
 
+/* …unless a line comes right before that last paragraph (e.g. the "For …" line in the training
+   cards): then the line goes down together with it, with the usual space on both sides */
+.rt-column > .rt-box:only-child > .rt-flow > :has(+ .content-separator:nth-last-child(2)) {
+  margin-bottom: var(--flow-gap-large);
+}
+
+.rt-column > .rt-box:only-child > .rt-flow > .content-separator:nth-last-child(2) {
+  margin-top: auto;
+}
+
+.rt-column > .rt-box:only-child > .rt-flow > .content-separator + :last-child {
+  margin-top: var(--flow-gap-large);
+  padding-top: 0;
+}
+
 /* Text style "Quote" in a section: a highlighted block with a red line on the left
    (e.g. "That's what we now call de-risking:" on the About page), at body text size */
 .page-section blockquote.block-paragraph {
@@ -190,6 +205,99 @@
   /* "Column widths" for 2 columns */
   .rt-columns--2.rt-columns--wideNarrow { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .rt-columns--2.rt-columns--narrowWide { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+
+/* ---------- Infinity loop ----------
+   Two connected loops (SVG) with a title and text inside each, in the loop's colour
+   (--loop-left / --loop-right, set in the code). Strokes and fill are light tints of that colour.
+   Phones: the shape is hidden and the texts become two stacked blocks with a coloured left line. */
+/* The two texts sit in one grid row, centred in the loops' height, both starting at the same
+   height so their titles line up even when one text is longer. Columns: the text in each loop
+   is 30% wide, centred in that loop (at 26.5% and 73.5% of the width). */
+.rt-loop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11.5% 30% 17% 30% 11.5%;
+  align-content: center;
+  align-items: start;
+  width: 100%;
+  max-width: 62.5rem; /* 1000px */
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: 1000 / 364;
+}
+
+.rt-loop__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rt-loop__path {
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.rt-loop__path--left {
+  fill: color-mix(in srgb, var(--loop-left) 7%, transparent);
+  stroke: color-mix(in srgb, var(--loop-left) 40%, white);
+}
+
+.rt-loop__path--right {
+  fill: color-mix(in srgb, var(--loop-right) 7%, transparent);
+  stroke: color-mix(in srgb, var(--loop-right) 40%, white);
+}
+
+.rt-loop__item {
+  position: relative; /* above the shape */
+  text-align: center;
+}
+
+.rt-loop__item--left { grid-column: 2; --loop-color: var(--loop-left); }
+.rt-loop__item--right { grid-column: 4; --loop-color: var(--loop-right); }
+
+.rt-loop .rt-loop__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--loop-color);
+  text-wrap: balance;
+}
+
+.rt-loop .rt-loop__text {
+  margin: 0.625rem 0 0;
+  font-size: clamp(1rem, 1.45vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--surface-text);
+  text-wrap: pretty;
+}
+
+@media (max-width: 759px) {
+  .rt-loop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    aspect-ratio: auto;
+  }
+
+  .rt-loop__item--left,
+  .rt-loop__item--right {
+    grid-column: 1;
+  }
+
+  .rt-loop__shape {
+    display: none;
+  }
+
+  .rt-loop__item {
+    padding: 1.125rem 1.25rem;
+    border-left: 4px solid var(--loop-color);
+    border-radius: 0 12px 12px 0;
+    background: color-mix(in srgb, var(--loop-color) 7%, transparent);
+    text-align: left;
+  }
 }
 
 /* ---------- Button (link with "Display as button") ----------

@@ -66,6 +66,7 @@ export function describeContent(blocks: any): string {
     else if (block?._type === 'columns') add('columns')
     else if (block?._type === 'separator') add('line')
     else if (block?._type === 'quote') add('quote')
+    else if (block?._type === 'infinityLoop') add('infinity loop')
   }
   return kinds.length ? kinds.join(' + ') : 'empty'
 }

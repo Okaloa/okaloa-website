@@ -77,6 +77,7 @@ export default defineType({
     // Order = order in the editor's insert toolbar: the most used blocks first
     defineArrayMember({ type: 'box' }),
     defineArrayMember({ type: 'columns' }),
+    defineArrayMember({ type: 'infinityLoop' }),
     defineArrayMember({ type: 'imageBlock' }),
     defineArrayMember({ type: 'separator' }),
     defineArrayMember({ type: 'quote' }),
