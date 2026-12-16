@@ -153,6 +153,43 @@
   padding-top: 0;
 }
 
+/* Cards side by side that end with a line and a "For …" line (Learn with us, section 02): from
+   tablet up the cards share rows (CSS subgrid), so the lines sit at the same height in every
+   card and the "For" texts start right below them, whatever the length of the texts above.
+   The line goes in the second-to-last row and the "For" text in the last; the other parts fill
+   the rows from the top (unused rows have no height). */
+@media (min-width: 860px) {
+  .rt-columns:has(> .rt-column > .rt-box:only-child > .rt-flow > .content-separator:nth-last-child(2)) {
+    row-gap: 0;
+  }
+
+  .rt-column:has(> .rt-box:only-child > .rt-flow > .content-separator:nth-last-child(2)) {
+    display: grid;
+    grid-row: span 12;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .rt-column > .rt-box:only-child:has(> .rt-flow > .content-separator:nth-last-child(2)),
+  .rt-column > .rt-box:only-child > .rt-flow:has(> .content-separator:nth-last-child(2)) {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .rt-column > .rt-box:only-child > .rt-flow > .content-separator:nth-last-child(2) {
+    grid-row: -3;
+    margin-top: 0;
+  }
+
+  .rt-column > .rt-box:only-child > .rt-flow > .content-separator + :last-child {
+    grid-row: -2;
+  }
+}
+
 /* Text style "Quote" in a section: a highlighted block with a red line on the left
    (e.g. "That's what we now call de-risking:" on the About page), at body text size */
 .page-section blockquote.block-paragraph {
