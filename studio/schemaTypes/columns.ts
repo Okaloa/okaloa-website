@@ -31,6 +31,7 @@ export default defineType({
       options: {
         list: [
           {title: 'Equal', value: 'equal'},
+          {title: '3/5 – 2/5 (left a bit wider)', value: 'wideNarrowSoft'},
           {title: '2/3 – 1/3 (left wider)', value: 'wideNarrow'},
           {title: '1/3 – 2/3 (right wider)', value: 'narrowWide'},
         ],

@@ -117,9 +117,8 @@ const hero = {
 
 const sections = [
   section('01 — What it is', 'white', [
-    columns(
-      2,
-      'middle',
+    {
+      ...columns(2, 'middle',
       [
         block('h3', ['A simulation of how work flows.']),
         block('h3', [{text: 'Experience it together.', marks: ['#0']}], [red]),
@@ -149,8 +148,9 @@ const sections = [
           [body24]
         ),
       ],
-      [{...image('Illustration of Okaloa Flowlab'), asset: {_type: 'reference', _ref: ILLUSTRATION}}]
-    ),
+      [{...image('Illustration of Okaloa Flowlab'), asset: {_type: 'reference', _ref: ILLUSTRATION}}]),
+      widths: 'wideNarrowSoft', // about 60/40: the heading fits on one line on desktop
+    },
   ]),
   section('02 — Physical material', 'lightGrey', [
     block('h3', ['For in-person workshops.']),
@@ -161,7 +161,6 @@ const sections = [
       priceCard('Multi-team set', 'An add-on to the Team Flow set, to run a multi-team simulation.', '€850'),
       priceCard('Combi pack', 'The Team Flow set and the Multi-team add-on together.', '€1,750')
     ),
-    note('All prices exclude VAT and shipping costs. For customers based in Belgium, and for individuals within the EU, 21% Belgian VAT is added.'),
   ]),
   section('03 — Online version', 'white', [
     block('h3', ['Online or in the room,']),
@@ -182,7 +181,7 @@ const sections = [
       priceCard('Basic licence', 'Team Flow only. Unlimited sessions.', '€450'),
       priceCard('Advanced licence', 'Team Flow and Multi-team. Unlimited sessions.', '€750')
     ),
-    note('All prices exclude VAT. For customers based in Belgium, and for individuals within the EU, 21% Belgian VAT is added.'),
+    note('All prices exclude VAT, and the physical material excludes shipping costs. For customers based in Belgium, and for individuals within the EU, 21% Belgian VAT is added.'),
   ]),
   section(
     'Closing call to action',

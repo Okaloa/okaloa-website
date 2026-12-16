@@ -241,6 +241,7 @@
   }
 
   /* "Column widths" for 2 columns */
+  .rt-columns--2.rt-columns--wideNarrowSoft { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .rt-columns--2.rt-columns--wideNarrow { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .rt-columns--2.rt-columns--narrowWide { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
