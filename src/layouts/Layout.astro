@@ -28,6 +28,14 @@ const vat = footer.vat || 'BE0478.205.050';
 const phone = footer.phone || '+32 473 56 50 98';
 const phoneHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
 const email = (footer.email || 'info@okaloa.com').trim();
+// The menu item of the page the visitor is on (shown with a red underline in the menu)
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const menuItems = [
+  { href: '/', label: 'Home' },
+  { href: '/learn-with-us', label: 'Learn with us' },
+  { href: '/flowlab', label: 'Okaloa Flowlab' },
+  { href: '/about', label: 'About' },
+];
 const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   .replaceAll('{year}', String(new Date().getFullYear()));
 ---
@@ -66,10 +74,15 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
         </a>
         
         <ul class="nav-links" id="nav-links">
-          <li><a href="/" class="nav-item">Home</a></li>
-          <li><a href="/learn-with-us" class="nav-item">Learn with us</a></li>
-          <li><a href="/flowlab" class="nav-item">Okaloa Flowlab</a></li>
-          <li><a href="/about" class="nav-item">About</a></li>
+          {menuItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={['nav-item', { 'nav-item--active': item.href === currentPath }]}
+                aria-current={item.href === currentPath ? 'page' : undefined}
+              >{item.label}</a>
+            </li>
+          ))}
           <li class="nav-contact-wrapper">
             <a href="mailto:info@okaloa.com" class="contact-btn" id="nav-contact-btn">Contact</a>
             <div id="contact-popover" class="contact-popover" aria-hidden="true">
@@ -338,6 +351,26 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   nav.scrolled .nav-item:hover {
     color: var(--color-brand-red);
   }
+
+  /* The page the visitor is on: a thin Okaloa Red line under the text (as wide as the text)
+     and slightly brighter text than the other items, on the dark and on the white header */
+  .nav-item--active {
+    color: var(--color-neutral-white);
+    text-decoration: underline;
+    text-decoration-color: var(--color-brand-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  nav.scrolled .nav-item--active {
+    color: var(--color-text-dark);
+  }
+
+  /* …and it still turns red on hover, like the other items */
+  .nav-item--active:hover,
+  nav.scrolled .nav-item--active:hover {
+    color: var(--color-brand-red);
+  }
   
   /* Action Button */
   .contact-btn {
@@ -424,6 +457,10 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       color: rgba(255, 255, 255, 0.92) !important; /* Force white links in mobile overlay */
     }
     
+    .nav-links a.nav-item--active {
+      color: var(--color-neutral-white) !important;
+    }
+
     .nav-links .nav-contact-wrapper {
       border-bottom: none;
       width: 100%;
