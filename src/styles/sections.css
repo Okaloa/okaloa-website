@@ -958,6 +958,74 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   color: var(--color-text-light);
 }
 
+/* Light heroes (Hero style "White with illustration" and "Grey"): below the dark band behind the
+   menu, left-aligned text in the hero heading size, dark charcoal (red lines stay Okaloa Red).
+   Same total height as the dark hero on desktop. (Below a white hero, section 01 is grey.) */
+.hero-block--light {
+  min-height: calc(clamp(var(--hero-min-height), var(--hero-height), var(--hero-max-height)) - 6.5rem);
+  padding-top: var(--hero-padding-y);
+  text-align: left;
+}
+
+/* Tablet and phone: the height follows the text, as in the dark hero */
+@media (max-width: 899px) {
+  .hero-block--light {
+    min-height: 0;
+  }
+}
+
+.hero-block--white { background-color: var(--color-bg-light); }
+.hero-block--grey { background-color: var(--color-bg-light-soft); }
+
+.hero-block--light::before {
+  display: none; /* no red glow */
+}
+
+.hero-block--light .hero-block__inner > *,
+.hero-block--light .hero-block__text > * {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.hero-block--light .hero-block__text > * + * {
+  margin-top: 2.5rem;
+}
+
+.hero-block.hero-block--light h1 {
+  color: var(--color-text-dark);
+  text-wrap: pretty; /* left-aligned: fill the lines (balanced lines look ragged on phones) */
+}
+
+.hero-block.hero-block--light :is(p, .lead-text) {
+  color: var(--surface-text);
+}
+
+/* With an illustration: text (about 55%) and illustration (about 45%) side by side, both
+   vertically centred. Below 860px wide: text first, illustration below, both full width. */
+.hero-block__inner--split {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-block__inner--split > * + * {
+  margin-top: 0;
+}
+
+.hero-block__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 859px) {
+  .hero-block__inner--split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
 /* Dark band behind the fixed menu when a page has no hero */
 .hero-strip {
   height: 6.5rem;

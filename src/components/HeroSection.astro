@@ -1,24 +1,49 @@
 ---
-// Dark full-screen introduction at the top of a page.
-// Its "Heading 2" lines become the page's main <h1> title.
+// The introduction at the top of a page. Its "Heading 2" lines become the page's main <h1> title.
+// Hero style "Dark" (default): the dark full-screen hero with centred text.
+// "White" (with an optional illustration on the right) and "Grey": a light hero with left-aligned
+// text, below the dark band behind the menu (so the menu looks the same on every page).
 // When empty, only a dark strip behind the menu is shown (like the About page).
-import { portableTextToHtml, hasContent } from '../utils/sanity';
+import { portableTextToHtml, hasContent, urlForImage } from '../utils/sanity';
 
 interface Props {
-  section?: { content?: any[] };
+  section?: {
+    style?: string;
+    content?: any[];
+    illustration?: { asset?: any; alt?: string };
+  };
 }
 
 const { section } = Astro.props;
 const content = section?.content;
 const show = hasContent(content);
+const style = section?.style === 'white' || section?.style === 'grey' ? section.style : 'dark';
+const html = show ? portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true }) : '';
+const illustration = style === 'white' && section?.illustration?.asset ? urlForImage(section.illustration) : null;
 ---
 
-{show ? (
+{!show ? (
+  <div class="hero-strip" aria-hidden="true"></div>
+) : style === 'dark' ? (
   <header class="hero-block surface-dark">
     <div class="hero-block__inner rt-flow">
-      <Fragment set:html={portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true })} />
+      <Fragment set:html={html} />
     </div>
   </header>
 ) : (
-  <div class="hero-strip" aria-hidden="true"></div>
+  <>
+    <div class="hero-strip" aria-hidden="true"></div>
+    <header class={`hero-block hero-block--light hero-block--${style} surface-light`}>
+      <div class:list={['hero-block__inner', { 'hero-block__inner--split': illustration }]}>
+        <div class="hero-block__text rt-flow">
+          <Fragment set:html={html} />
+        </div>
+        {illustration && (
+          <div class="hero-block__media">
+            <img src={illustration} alt={section?.illustration?.alt || ''} />
+          </div>
+        )}
+      </div>
+    </header>
+  </>
 )}
