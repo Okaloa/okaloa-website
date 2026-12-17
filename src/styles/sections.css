@@ -395,17 +395,29 @@
   transform: translateX(3px);
 }
 
-/* Outline button ("Button style: Outline"): same size as the filled button, because the
-   border is drawn inside it (inset shadow) instead of adding to its width and height */
+/* Outlined buttons ("Secondary on light" = stored value "outline", and "Secondary on dark"):
+   same size as the filled button, because the border is drawn inside it (inset shadow)
+   instead of adding to its width and height. Filled on hover. */
 .content-button--outline {
   background-color: transparent;
-  box-shadow: inset 0 0 0 2px var(--color-brand-red);
+  box-shadow: inset 0 0 0 1.5px var(--color-brand-red);
   color: var(--color-brand-red) !important;
 }
 
 .content-button--outline:hover {
-  background-color: rgba(221, 99, 67, 0.1); /* light tint of Okaloa Red */
-  color: var(--color-brand-red) !important;
+  background-color: var(--color-brand-red);
+  color: var(--color-neutral-white) !important;
+}
+
+.content-button--secondaryOnDark {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-neutral-white);
+  color: var(--color-neutral-white) !important;
+}
+
+.content-button--secondaryOnDark:hover {
+  background-color: var(--color-neutral-white);
+  color: var(--color-text-dark) !important;
 }
 
 /* Icon only (round): a circle with just the icon. Outline by default, or Filled */
@@ -603,6 +615,57 @@
   margin-top: 2.5rem;
 }
 
+/* Closing band in two parts (when its "Secondary call to action" is filled in, e.g. Learn with us):
+   the main call to action on the left (about 60%, left-aligned instead of centred), and the smaller
+   secondary block on the right (about 40%), after a thin light line, vertically centred.
+   Below 860px wide the parts stack, main first, with the line between them. */
+.closing-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  column-gap: clamp(3rem, 6vw, 6rem);
+  text-align: left;
+}
+
+.closing-split__aside {
+  padding-left: clamp(2rem, 4vw, 3.5rem);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-section.page-section--closing .closing-split__title {
+  margin: 0;
+  font-size: 1.375rem; /* 22px, like the card headings */
+  font-weight: var(--font-weight-extra-bold);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--color-text-light);
+}
+
+.page-section.page-section--closing .closing-split__text {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--surface-text);
+}
+
+.closing-split__action {
+  margin: 1.5rem 0 0;
+}
+
+@media (max-width: 859px) {
+  .closing-split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xl);
+  }
+
+  .closing-split__aside {
+    padding-left: 0;
+    padding-top: var(--space-xl);
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
 /* The footer below a closing band: no full-width line, but one at content width,
    like the line above the copyright (see .footer-top-divider in Layout.astro). */
 main:has(> .page-section--closing:last-child) + .main-footer {
@@ -781,6 +844,10 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
 /* Headings in boxes and columns-in-boxes step down a little */
 .rt-box h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 :is(.rt-box, .rt-column) .rt-box h3 { font-size: clamp(1.25rem, 1.8vw, 1.4rem); font-weight: 800; }
+
+/* A Heading 3 in a card always has the card heading size, also when the card sits directly in a
+   section instead of in a column (otherwise it would get the large section heading size) */
+.page-section .rt-box--card h3 { font-size: clamp(1.25rem, 1.8vw, 1.4rem); font-weight: 800; }
 
 /* ---------- Hero ---------- */
 /* Height and spacing come from the --hero-* variables in global.css. The text is centred

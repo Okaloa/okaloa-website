@@ -14,6 +14,14 @@ interface Props {
     hideLabel?: boolean;
     closing?: boolean;
     content?: any[];
+    secondaryCta?: {
+      title?: string;
+      text?: string;
+      linkTitle?: string;
+      buttonStyle?: string;
+      email?: string;
+      subject?: string;
+    };
   };
 }
 
@@ -28,19 +36,46 @@ if (section?.closing) {
   html = html.replace(/>([^<]+)</g, (_, text) =>
     '>' + text.replace(/[\p{L}’']+(?:-[\p{L}’']+)+/gu, (word: string) => `<span class="nowrap">${word}</span>`) + '<');
 }
+// Closing band with a filled-in "Secondary call to action": two parts (main call to action on the
+// left, left-aligned; the secondary block on the right after a thin line). Otherwise the usual centred band.
+const cta = section?.closing ? section?.secondaryCta : undefined;
+const split = Boolean(cta?.title?.trim() || cta?.text?.trim());
+const ctaEmail = cta?.email?.trim() || 'info@okaloa.com';
+// Button style: Primary (default), Secondary on dark or Secondary on light ("outline")
+const ctaButtonClass = ({ secondaryOnDark: 'content-button--secondaryOnDark', outline: 'content-button--outline' } as Record<string, string>)[cta?.buttonStyle || ''] || '';
+const ctaHref = `mailto:${ctaEmail}${cta?.subject?.trim() ? `?subject=${encodeURIComponent(cta.subject.trim())}` : ''}`;
 ---
 
 {show && (
   <section
     id={section?.anchorId || undefined}
-    class:list={['page-section', surface.classes, { 'page-section--centred': section?.centred || section?.closing, 'page-section--closing': section?.closing }]}
+    class:list={['page-section', surface.classes, { 'page-section--centred': !split && (section?.centred || section?.closing), 'page-section--closing': section?.closing, 'page-section--closing-split': split }]}
     style={surface.style || undefined}
   >
     <div class="page-section__inner">
       {section?.label && !section?.hideLabel && <p class="section-label">{section.label}</p>}
-      <div class="page-section__content content-flow rt-flow">
-        <Fragment set:html={html} />
-      </div>
+      {split ? (
+        <div class="closing-split">
+          <div class="closing-split__main page-section__content content-flow rt-flow">
+            <Fragment set:html={html} />
+          </div>
+          <div class="closing-split__aside">
+            {cta?.title && <h3 class="closing-split__title">{cta.title}</h3>}
+            {cta?.text && <p class="closing-split__text">{cta.text}</p>}
+            {cta?.linkTitle && (
+              <p class="closing-split__action">
+                <a class:list={['content-button', 'content-button--small', ctaButtonClass]} href={ctaHref}>
+                  <span class="button-label">{cta.linkTitle}</span>
+                </a>
+              </p>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div class="page-section__content content-flow rt-flow">
+          <Fragment set:html={html} />
+        </div>
+      )}
     </div>
   </section>
 )}

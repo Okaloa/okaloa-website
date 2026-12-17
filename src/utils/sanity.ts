@@ -282,7 +282,7 @@ function linkTarget(def: any): string {
 /** A link with "Display as button": its look comes only from its own settings (style, size, icon),
  *  never from the formatting of the text around it. */
 function renderButton(def: any, rawText: string, afterText: boolean): string {
-  const style = pick(def.buttonStyle, ['primary', 'outline', 'round'], 'primary');
+  const style = pick(def.buttonStyle, ['primary', 'secondaryOnDark', 'outline', 'round'], 'primary');
   const size = pick(def.buttonSize, ['small', 'medium', 'large'], 'medium');
   const classes = ['content-button', `content-button--${size}`];
   if (style !== 'primary') classes.push(`content-button--${style}`);

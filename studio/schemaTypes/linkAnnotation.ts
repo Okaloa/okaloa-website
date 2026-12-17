@@ -11,6 +11,14 @@ export const INTERNAL_PAGES = [
   {title: 'De-risking Poster', value: '/de-risking-poster'},
 ]
 
+// Button styles (fixed set). "outline" is the stored value of Secondary on light (it was called Outline).
+export const BUTTON_STYLES = [
+  {title: 'Primary (filled red)', value: 'primary'},
+  {title: 'Secondary on dark (white outline)', value: 'secondaryOnDark'},
+  {title: 'Secondary on light (red outline)', value: 'outline'},
+  {title: 'Icon only (round)', value: 'round'},
+]
+
 // Links saved before "Link to" existed have no linkType and are URL links.
 const isPageLink = (parent: any) => parent?.linkType === 'page'
 const isRoundButton = (parent: any) => Boolean(parent?.asButton) && parent?.buttonStyle === 'round'
@@ -79,11 +87,7 @@ export default defineType({
       type: 'string',
       title: 'Button style',
       options: {
-        list: [
-          {title: 'Filled', value: 'primary'},
-          {title: 'Outline', value: 'outline'},
-          {title: 'Icon only (round)', value: 'round'},
-        ],
+        list: BUTTON_STYLES,
         layout: 'radio',
         direction: 'horizontal',
       },
