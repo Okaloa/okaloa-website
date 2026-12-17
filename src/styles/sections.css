@@ -1019,6 +1019,12 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   font-size: clamp(2.25rem, 3.4vw, 3rem);
 }
 
+/* The illustration is a figure with the image size classes: no margin of its own in the hero */
+.hero-block__media .content-embedded-image {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .hero-block__media img {
   display: block;
   width: 100%;
@@ -1030,6 +1036,27 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
+}
+
+/* Hero style "White, centred, illustration below": centred heading in the light-hero size (at most
+   48px), the illustration below it. Its size and place come from the illustration's Width,
+   Alignment and Mobile width options (the same as for images in sections). */
+.hero-block--centred {
+  text-align: center;
+}
+
+.hero-block.hero-block--centred h1 {
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  text-wrap: balance;
+}
+
+.hero-block--centred .hero-block__text > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-block__inner--stacked .hero-block__media {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 /* Dark band behind the fixed menu when a page has no hero */

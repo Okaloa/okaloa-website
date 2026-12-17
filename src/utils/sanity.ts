@@ -313,6 +313,11 @@ const IMAGE_WIDTHS = ['full', 'large', 'medium', 'small'];
 const IMAGE_ALIGNMENTS = ['left', 'center', 'right'];
 const IMAGE_MOBILE_WIDTHS = ['full', 'large', 'medium', 'small'];
 
+/** Width, Alignment and Mobile width classes of an image (the editor's image options). */
+export function imageSizeClasses(block: any): string {
+  return `rt-image--${pick(block?.width, IMAGE_WIDTHS, 'full')} rt-image-align--${pick(block?.alignment, IMAGE_ALIGNMENTS, 'center')} rt-image-mobile--${pick(block?.mobileWidth, IMAGE_MOBILE_WIDTHS, 'full')}`;
+}
+
 function renderImage(block: any): string {
   const imgUrl = urlForImage(block);
   if (!imgUrl) return '';
@@ -323,7 +328,7 @@ function renderImage(block: any): string {
     ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}" />${img}</picture>`
     : img;
   return `
-          <figure class="content-embedded-image rt-image--${pick(block.width, IMAGE_WIDTHS, 'full')} rt-image-align--${pick(block.alignment, IMAGE_ALIGNMENTS, 'center')} rt-image-mobile--${pick(block.mobileWidth, IMAGE_MOBILE_WIDTHS, 'full')}">
+          <figure class="content-embedded-image ${imageSizeClasses(block)}">
             ${media}
             ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
           </figure>

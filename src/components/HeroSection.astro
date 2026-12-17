@@ -3,21 +3,24 @@
 // Hero style "Dark" (default): the dark full-screen hero with centred text.
 // "White" and "Grey" (each with an optional illustration on the right): a light hero with
 // left-aligned text, below the dark band behind the menu (so the menu looks the same on every page).
+// "White, centred, illustration below" (whiteCentred): the same light hero, white, with centred
+// text and the optional illustration below it.
 // When empty, only a dark strip behind the menu is shown (like the About page).
-import { portableTextToHtml, hasContent, urlForImage } from '../utils/sanity';
+import { portableTextToHtml, hasContent, urlForImage, imageSizeClasses } from '../utils/sanity';
 
 interface Props {
   section?: {
     style?: string;
     content?: any[];
-    illustration?: { asset?: any; alt?: string };
+    illustration?: { asset?: any; alt?: string; width?: string; alignment?: string; mobileWidth?: string };
   };
 }
 
 const { section } = Astro.props;
 const content = section?.content;
 const show = hasContent(content);
-const style = section?.style === 'white' || section?.style === 'grey' ? section.style : 'dark';
+const style = ['white', 'grey', 'whiteCentred'].includes(section?.style ?? '') ? section!.style! : 'dark';
+const centred = style === 'whiteCentred';
 const html = show ? portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true }) : '';
 const illustration = style !== 'dark' && section?.illustration?.asset ? urlForImage(section.illustration) : null;
 ---
@@ -33,14 +36,16 @@ const illustration = style !== 'dark' && section?.illustration?.asset ? urlForIm
 ) : (
   <>
     <div class="hero-strip" aria-hidden="true"></div>
-    <header class={`hero-block hero-block--light hero-block--${style} surface-light`}>
-      <div class:list={['hero-block__inner', { 'hero-block__inner--split': illustration }]}>
+    <header class:list={['hero-block hero-block--light surface-light', centred ? 'hero-block--white hero-block--centred' : `hero-block--${style}`]}>
+      <div class:list={['hero-block__inner', { 'hero-block__inner--split': illustration && !centred, 'hero-block__inner--stacked': illustration && centred }]}>
         <div class="hero-block__text rt-flow">
           <Fragment set:html={html} />
         </div>
         {illustration && (
           <div class="hero-block__media">
-            <img src={illustration} alt={section?.illustration?.alt || ''} />
+            <figure class={`content-embedded-image ${imageSizeClasses(section?.illustration)}`}>
+              <img src={illustration} alt={section?.illustration?.alt || ''} />
+            </figure>
           </div>
         )}
       </div>
