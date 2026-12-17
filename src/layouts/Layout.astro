@@ -440,13 +440,14 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       gap: 0;
       padding: 6rem 2rem 2rem;
       transform: translateX(100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      box-shadow: none; /* closed: no shadow peeking in along the right edge of the screen */
       z-index: 100; /* Ensure drawer is beneath toggle but above main page content */
     }
     
     nav.menu-open .nav-links {
       transform: translateX(0);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
     }
     
     .nav-links li {
@@ -612,8 +613,9 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     color: var(--color-text-light);
   }
   
+  /* The line above the copyright runs along the content edges (not under the side gutters) */
   .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) center top / calc(100% - 2 * var(--page-gutter)) 1px no-repeat;
     padding-top: var(--space-md);
     text-align: center;
     font-size: 0.9rem;
