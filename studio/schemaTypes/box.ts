@@ -65,6 +65,24 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'accent',
+      title: 'Accent',
+      type: 'string',
+      description:
+        'Top: the thin line in the Top border colour along the top edge (the usual card). ' +
+        'Left: a line in that colour along the left side instead, no shadow, rounded corners on the right only.',
+      options: {
+        list: [
+          {title: 'Top', value: 'top'},
+          {title: 'Left', value: 'left'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'top',
+      hidden: ({parent}) => !parent?.card || !parent?.topBorder || parent?.topBorder === 'none',
+    }),
+    defineField({
       name: 'centred',
       title: 'Centre content',
       type: 'boolean',

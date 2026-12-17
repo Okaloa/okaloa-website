@@ -333,15 +333,22 @@ function renderImage(block: any): string {
 function renderBox(block: any, options: RenderOptions): string {
   const surface = surfaceAttributes('rt-box', resolveSurface(block.background, block.backgroundCustom));
   const border = resolveBorder(block.topBorder, block.topBorderCustom);
+  // Card with Accent "Left": the border colour goes on the left side instead of the top
+  const accentLeft = Boolean(block.card && border && block.accent === 'left');
   const classes = [
     'rt-box',
     surface.classes,
-    border ? `rt-box--border-${border.key}` : '',
+    border && !accentLeft ? `rt-box--border-${border.key}` : '',
+    accentLeft ? 'rt-box--accent-left' : '',
     block.rounded === false ? '' : 'rt-box--rounded',
     block.centred ? 'rt-box--centred' : '',
     block.card ? 'rt-box--card' : '',
   ].filter(Boolean).join(' ');
-  const styles = [surface.style, border?.key === 'custom' ? `--box-border-color: ${border.hex}` : ''].filter(Boolean).join('; ');
+  const styles = [
+    surface.style,
+    border?.key === 'custom' && !accentLeft ? `--box-border-color: ${border.hex}` : '',
+    accentLeft ? `--box-accent-color: ${border!.hex}` : '',
+  ].filter(Boolean).join('; ');
   const style = styles ? ` style="${styles}"` : '';
   return `<div class="${classes}"${style}><div class="rt-flow">${portableTextToHtml(block.content, options)}</div></div>`;
 }
