@@ -1000,7 +1000,7 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   color: var(--surface-text);
 }
 
-/* With an illustration: text (about 55%) and illustration (about 45%) side by side, both
+/* With an illustration (White or Grey): text (about 55%) and illustration (about 45%) side by side, both
    vertically centred. Below 860px wide: text first, illustration below, both full width. */
 .hero-block__inner--split {
   display: grid;

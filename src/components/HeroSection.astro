@@ -1,8 +1,8 @@
 ---
 // The introduction at the top of a page. Its "Heading 2" lines become the page's main <h1> title.
 // Hero style "Dark" (default): the dark full-screen hero with centred text.
-// "White" (with an optional illustration on the right) and "Grey": a light hero with left-aligned
-// text, below the dark band behind the menu (so the menu looks the same on every page).
+// "White" and "Grey" (each with an optional illustration on the right): a light hero with
+// left-aligned text, below the dark band behind the menu (so the menu looks the same on every page).
 // When empty, only a dark strip behind the menu is shown (like the About page).
 import { portableTextToHtml, hasContent, urlForImage } from '../utils/sanity';
 
@@ -19,7 +19,7 @@ const content = section?.content;
 const show = hasContent(content);
 const style = section?.style === 'white' || section?.style === 'grey' ? section.style : 'dark';
 const html = show ? portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true }) : '';
-const illustration = style === 'white' && section?.illustration?.asset ? urlForImage(section.illustration) : null;
+const illustration = style !== 'dark' && section?.illustration?.asset ? urlForImage(section.illustration) : null;
 ---
 
 {!show ? (

@@ -11,8 +11,8 @@ export default defineType({
       title: 'Hero style',
       type: 'string',
       description:
-        'Dark: the dark full-screen hero, centred text. White with illustration: white background, text ' +
-        'on the left and the illustration on the right. Grey: light grey background, text on the left.',
+        'Dark: the dark full-screen hero, centred text. White with illustration and Grey: white or light ' +
+        'grey background, text on the left and (optionally) the illustration on the right.',
       options: {
         list: [
           {title: 'Dark', value: 'dark'},
@@ -34,8 +34,10 @@ export default defineType({
       name: 'illustration',
       title: 'Illustration',
       type: 'image',
-      description: 'Shown on the right of the text (below it on phones). Nothing is shown while empty.',
-      hidden: ({parent}) => parent?.style !== 'white',
+      description:
+        'For the White and Grey hero styles: shown on the right of the text (below it on phones). ' +
+        'Without an illustration the text is shown on its own, left-aligned.',
+      hidden: ({parent}) => parent?.style !== 'white' && parent?.style !== 'grey',
       fields: [
         defineField({
           name: 'alt',
