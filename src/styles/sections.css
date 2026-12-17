@@ -6,9 +6,9 @@
    ===================================================================== */
 
 :root {
-  --section-max-width: var(--content-width);     /* set in global.css, shared with SectionBlock */
+  --section-max-width: var(--page-content-width); /* the shared content container, see global.css */
   --section-padding-y: clamp(5.5rem, 10vw, 8.75rem);
-  --section-padding-x: var(--content-gutter);
+  --section-padding-x: var(--page-gutter);
   --flow-gap: 1.25rem;                 /* between paragraphs and headings */
   --flow-gap-large: 3rem;              /* around boxes, columns and images */
 }

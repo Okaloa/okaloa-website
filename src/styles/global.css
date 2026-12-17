@@ -53,13 +53,13 @@
   --space-xxl: 6rem;     /* 96px */
   
   /* Layout */
-  --container-max-width: 1180px;
-  /* Content widths.
-     Page sections (Homepage, Learn with us; see sections.css) use --content-width and --content-gutter.
-     The older SectionBlock pages (About, Flowlab, Training, Workshop, De-risking poster) use one
-     narrow centred column (.container-narrow) where text and images share the same width. */
-  --content-width: 1200px;        /* width of the text and blocks, without the side margins */
-  --content-gutter: 6vw;          /* side margin between the content and the window edge */
+  /* One shared content container for the header, all page sections (hero, sections, closing
+     bands) and the footer: everything sits between the left edge of the logo and the right edge
+     of the Contact button. Backgrounds still run full width; only the content is aligned.
+     The older SectionBlock pages (Training, Workshop, De-risking poster) use one narrow centred
+     column (.container-narrow) where text and images share the same width. */
+  --page-content-width: 1180px;   /* maximum width of the content, without the side margins */
+  --page-gutter: max(2rem, 6vw);  /* side margin between the content and the window edge */
   --content-narrow-width: 880px;  /* SectionBlock column, including its side padding */
 
   /* Hero (dark introduction at the top of the Homepage), see sections.css.
@@ -162,12 +162,14 @@ a:hover {
 }
 
 /* --- Global Layout Utilities --- */
+/* The shared content container (footer): content at most --page-content-width wide,
+   with --page-gutter on both sides */
 .container {
-  max-width: var(--container-max-width);
+  max-width: calc(var(--page-content-width) + 2 * var(--page-gutter));
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--space-lg);
-  padding-right: var(--space-lg);
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
   width: 100%;
 }
 
