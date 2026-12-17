@@ -28,6 +28,10 @@ const vat = footer.vat || 'BE0478.205.050';
 const phone = footer.phone || '+32 473 56 50 98';
 const phoneHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
 const email = (footer.email || 'info@okaloa.com').trim();
+// Email links in the menu (Contact, and "Email Us" in its pop-up) and the footer open with this subject
+const CONTACT_SUBJECT = 'Contact via okaloa.com';
+const subjectQuery = `?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
+const menuMailHref = `mailto:info@okaloa.com${subjectQuery}`;
 // The menu item of the page the visitor is on (shown with a red underline in the menu)
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const menuItems = [
@@ -84,7 +88,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
             </li>
           ))}
           <li class="nav-contact-wrapper">
-            <a href="mailto:info@okaloa.com" class="contact-btn" id="nav-contact-btn">Contact</a>
+            <a href={menuMailHref} class="contact-btn" id="nav-contact-btn">Contact</a>
             <div id="contact-popover" class="contact-popover" aria-hidden="true">
               <div class="popover-content">
                 <span class="popover-email" id="email-address">info@okaloa.com</span>
@@ -92,7 +96,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
                   <button class="popover-btn popover-copy-btn" id="copy-email-btn" aria-label="Copy email address">
                     <span class="copy-btn-text">Copy</span>
                   </button>
-                  <a href="mailto:info@okaloa.com" class="popover-btn popover-mail-btn" aria-label="Open in email application">
+                  <a href={menuMailHref} class="popover-btn popover-mail-btn" aria-label="Open in email application">
                     Email Us
                   </a>
                 </div>
@@ -145,7 +149,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
           {vat && <p>VAT: {vat}</p>}
           <div class="contact-methods">
             {phone && <a href={phoneHref} id="footer-phone" class="contact-link">Phone: {phone}</a>}
-            {email && <a href={`mailto:${email}`} id="footer-email" class="contact-link">Email: {email}</a>}
+            {email && <a href={`mailto:${email}${subjectQuery}`} id="footer-email" class="contact-link">Email: {email}</a>}
           </div>
         </div>
       </div>
