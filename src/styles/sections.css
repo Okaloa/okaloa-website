@@ -969,6 +969,15 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   color: var(--color-text-light);
 }
 
+/* Home hero only: on desktop the subline is wider (still narrower than the red heading line)
+   so it fits on two lines of similar length. Tablet and phone keep the 40rem above. */
+@media (min-width: 1024px) {
+  .hero-block--home :is(p, .lead-text) {
+    max-width: 48rem;
+    text-wrap: balance;
+  }
+}
+
 /* Light heroes (Hero style "White with illustration" and "Grey"): below the dark band behind the
    menu, left-aligned text in the hero heading size, dark charcoal (red lines stay Okaloa Red).
    Same total height as the dark hero on desktop. (Below a white hero, section 01 is grey.) */

@@ -13,7 +13,7 @@ const page = (await fetchSingleton('home')) || {};
   title="Okaloa"
   description="Helping leaders de-risk strategic initiatives"
 >
-  <HeroSection section={page.hero} />
+  <HeroSection section={page.hero} class="hero-block--home" />
   {/* Sections in the order chosen in Sanity */}
   {(page.sections || []).map((section: any) => <PageSection section={section} />)}
 </Layout>

@@ -14,9 +14,11 @@ interface Props {
     content?: any[];
     illustration?: { asset?: any; alt?: string; width?: string; alignment?: string; mobileWidth?: string };
   };
+  /** Extra class on the hero, for page-specific tweaks (e.g. hero-block--home) */
+  class?: string;
 }
 
-const { section } = Astro.props;
+const { section, class: extraClass } = Astro.props;
 const content = section?.content;
 const show = hasContent(content);
 const style = ['white', 'grey', 'whiteCentred'].includes(section?.style ?? '') ? section!.style! : 'dark';
@@ -28,7 +30,7 @@ const illustration = style !== 'dark' && section?.illustration?.asset ? urlForIm
 {!show ? (
   <div class="hero-strip" aria-hidden="true"></div>
 ) : style === 'dark' ? (
-  <header class="hero-block surface-dark">
+  <header class:list={['hero-block surface-dark', extraClass]}>
     <div class="hero-block__inner rt-flow">
       <Fragment set:html={html} />
     </div>
@@ -36,7 +38,7 @@ const illustration = style !== 'dark' && section?.illustration?.asset ? urlForIm
 ) : (
   <>
     <div class="hero-strip" aria-hidden="true"></div>
-    <header class:list={['hero-block hero-block--light surface-light', centred ? 'hero-block--white hero-block--centred' : `hero-block--${style}`]}>
+    <header class:list={['hero-block hero-block--light surface-light', centred ? 'hero-block--white hero-block--centred' : `hero-block--${style}`, extraClass]}>
       <div class:list={['hero-block__inner', { 'hero-block__inner--split': illustration && !centred, 'hero-block__inner--stacked': illustration && centred }]}>
         <div class="hero-block__text rt-flow">
           <Fragment set:html={html} />
