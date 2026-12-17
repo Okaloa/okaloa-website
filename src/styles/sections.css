@@ -1013,6 +1013,12 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   margin-top: 0;
 }
 
+/* Next to an illustration the heading is a little smaller (at most 48px instead of 56px), so a
+   first sentence such as "De-risking is a capability." stays on one line in the text column */
+.hero-block--light .hero-block__inner--split h1 {
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+}
+
 .hero-block__media img {
   display: block;
   width: 100%;
