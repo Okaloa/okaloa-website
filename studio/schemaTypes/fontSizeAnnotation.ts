@@ -14,6 +14,7 @@ export default defineType({
   name: 'fontSize',
   title: 'Font Size',
   type: 'object',
+  description: 'Leave empty: sizes follow the site style guide.',
   icon: textIcon('px', 'Font Size'),
   components: {
     annotation: FontSizeRender
@@ -23,7 +24,7 @@ export default defineType({
       name: 'pixels',
       type: 'number',
       title: 'Size in pixels',
-      description: 'For example 44. Large sizes get smaller automatically on phones (84 becomes about 40). Leave empty to use a preset size below.',
+      description: 'Leave empty: sizes follow the site style guide. Only for a rare exception, e.g. 44. Large sizes get smaller automatically on phones (84 becomes about 40). When empty, a preset size below is used if one is chosen.',
       validation: (Rule) => Rule.min(8).max(200),
     }),
     defineField({
