@@ -710,13 +710,13 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
 /* ---------- Reading width for body text ----------
    .content-flow marks single-column section text from Sanity (PageSection only; not columns,
    boxes, the hero or the narrow SectionBlock pages). In it, plain paragraphs and list items stop at about
-   70 characters. Not limited: headings, lead text (.lead-text) and paragraphs given a
+   70 characters. Not limited: headings, lead text (.lead-text), small notes (.rt-small-note) and paragraphs given a
    larger Font Size in the editor, which act as statements. */
 :root {
   --body-measure: 70ch;
 }
 
-.content-flow > p:not(.lead-text, :has(.text-size-px, .text-size-lg, .text-size-xl, .text-size-xxl)),
+.content-flow > p:not(.lead-text, .rt-small-note, :has(.text-size-px, .text-size-lg, .text-size-xl, .text-size-xxl)),
 .content-flow > .content-list > li {
   max-width: var(--body-measure);
 }
