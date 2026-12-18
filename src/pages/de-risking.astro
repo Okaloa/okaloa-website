@@ -15,7 +15,33 @@ const page = (await fetchSingleton('deRiskingPoster')) || {};
   title="De-risking — Okaloa"
   description="De-risking: moving fast without breaking things."
 >
-  <HeroSection section={page.hero} />
-  {/* Sections in the order chosen in Sanity */}
-  {(page.sections || []).map((section: any) => <PageSection section={section} />)}
+  <div class="de-risking-page">
+    <HeroSection section={page.hero} />
+    {/* Sections in the order chosen in Sanity */}
+    {(page.sections || []).map((section: any) => <PageSection section={section} />)}
+  </div>
 </Layout>
+
+<style>
+  /* The hero has only a title and a short subtitle: it ends with its normal padding below the
+     subtitle, without the extra height of the hero's minimum height */
+  .de-risking-page :global(.hero-block) {
+    min-height: 0;
+  }
+
+  /* The poster (a "Full" width image) uses the whole page width, so its small text stays readable:
+     on screens from 768px with a small margin on both sides, on phones the full screen width */
+  .de-risking-page :global(.page-section figure.content-embedded-image.rt-image--full) {
+    width: auto;
+    max-width: none;
+    margin-left: calc(50% - 50vw + var(--space-lg));
+    margin-right: calc(50% - 50vw + var(--space-lg));
+  }
+
+  @media (max-width: 767px) {
+    .de-risking-page :global(.page-section figure.content-embedded-image.rt-image--full) {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+    }
+  }
+</style>
