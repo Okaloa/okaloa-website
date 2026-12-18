@@ -42,14 +42,15 @@ const page = (await fetchSingleton('deRiskingPoster')) || {};
     margin-right: auto;
   }
 
-  /* The grey section with the intro starts with less room above it (88px, the section spacing used
-     on phones) instead of 140px, so the intro sits closer to the hero */
-  .de-risking-page :global(.page-section:has(> .page-section__inner p.lead-text.text-align-center)) {
-    padding-top: 5.5rem;
+  /* The grey section with the intro sentence and the "How to read this poster" box: less room above
+     the sentence (56 / 48px instead of the normal 140 / 88px), so it sits close to the hero, and more
+     room between the sentence and the box (80 / 56px) */
+  .de-risking-page :global(.page-section--lightGrey) {
+    padding-top: clamp(3rem, 4vw, 3.5rem);
   }
 
-  .de-risking-page :global(.page-section p.lead-text.text-align-center + .rt-box) {
-    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  .de-risking-page :global(.page-section--lightGrey .page-section__content > p:first-child + .rt-box) {
+    margin-top: clamp(3.5rem, 5.5vw, 5rem);
   }
 
   /* The poster (a "Full" width image) uses the whole page width, so its small text stays readable:
