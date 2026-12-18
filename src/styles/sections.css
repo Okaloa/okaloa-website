@@ -309,7 +309,6 @@
   font-weight: 800;
   line-height: 1.25;
   color: var(--loop-color);
-  text-wrap: balance;
 }
 
 .rt-loop .rt-loop__text {
@@ -608,7 +607,6 @@
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--color-text-light);
-  text-wrap: balance;
 }
 
 .page-section--closing .nowrap {
@@ -786,15 +784,9 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   .page-section .rt-columns--wideNarrow > .rt-column:first-child h2,
   .page-section .rt-columns--narrowWide > .rt-column:last-child h2 {
     font-size: clamp(2.25rem, 4.1vw, 3.7rem);
-    text-wrap: balance;
   }
 }
 
-/* Headings in boxes break into lines of about equal length, never one word on the last line
-   (e.g. the orange definition line in the DE-RISKING box on the homepage) */
-.page-section .rt-box :is(h2, h3, h4) {
-  text-wrap: balance;
-}
 
 /* Box "Centre content": all text centred; headings get a limited width, so a long one breaks
    into balanced lines (e.g. after "risk," in the DE-RISKING box), centred in the box. */
@@ -807,9 +799,6 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   margin-right: auto;
 }
 
-.rt-box--centred .rt-flow > :is(h3, h4) {
-  max-width: 40rem;
-}
 
 /* In a centred box, a little more room between a heading and the text below it
    (the orange definition line and the goal line in the DE-RISKING box) */
@@ -1011,7 +1000,6 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
 
 .hero-block.hero-block--light h1 {
   color: var(--color-text-dark);
-  text-wrap: pretty; /* left-aligned: fill the lines (balanced lines look ragged on phones) */
 }
 
 .hero-block.hero-block--light :is(p, .lead-text) {
@@ -1081,7 +1069,6 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
 
 .hero-block.hero-block--centred h1 {
   font-size: clamp(2.25rem, 3.4vw, 3rem);
-  text-wrap: balance;
 }
 
 .hero-block--centred .hero-block__text > * {
@@ -1112,9 +1099,21 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   font-size: inherit !important;
 }
 
-/* Hero headings wrap into lines of similar length on small screens (no single word left on its own line) */
-.hero-block :is(h1, h2, h3, h4) {
-  text-wrap: balance;
+/* Titles (hero headings, section headings, card titles, loop titles):
+   - tablet and desktop: they wrap like body text and use the full width, so line breaks are set by hand
+     with a line break in Sanity;
+   - phones (below 768px): lines of similar length, never one word on its own on the last line. */
+@media (max-width: 767px) {
+  :is(.hero-block, .page-section) :is(h1, h2, h3, h4),
+  .rt-loop .rt-loop__title {
+    text-wrap: balance;
+  }
+
+  /* Left-aligned light hero headings (white / grey hero with illustration): fill the lines instead,
+     never one word on its own on the last line (balanced lines look ragged here) */
+  .hero-block.hero-block--light:not(.hero-block--centred) h1 {
+    text-wrap: pretty;
+  }
 }
 
 /* On an Okaloa Red background, the red details (default list markers, links, buttons) switch to white */
