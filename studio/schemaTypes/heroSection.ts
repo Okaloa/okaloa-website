@@ -42,7 +42,9 @@ export default defineType({
       type: 'image',
       description:
         'For the light hero styles: shown on the right of the text (below it on phones), or below the ' +
-        'text in "White, centred, illustration below". Without an illustration the text is shown on its own.',
+        'text in "White, centred, illustration below". Without an illustration the text is shown on its own. ' +
+        'White with illustration and Grey: with only the Alt text filled in (no image yet), a neutral ' +
+        'placeholder is shown in the illustration\'s place.',
       hidden: ({parent}) => !['white', 'grey', 'whiteCentred'].includes(parent?.style),
       fields: [
         defineField({

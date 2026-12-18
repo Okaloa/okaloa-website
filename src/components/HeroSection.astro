@@ -6,6 +6,7 @@
 // "White, centred, illustration below" (whiteCentred): the same light hero, white, with centred
 // text and the optional illustration below it.
 // When empty, only a dark strip behind the menu is shown (like the About page).
+// White and Grey: while the illustration has alt text but no image yet, a neutral placeholder holds its place.
 import { portableTextToHtml, hasContent, urlForImage, imageSizeClasses, imageDimensions } from '../utils/sanity';
 
 interface Props {
@@ -25,6 +26,8 @@ const style = ['white', 'grey', 'whiteCentred'].includes(section?.style ?? '') ?
 const centred = style === 'whiteCentred';
 const html = show ? portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true }) : '';
 const illustration = style !== 'dark' && section?.illustration?.asset ? urlForImage(section.illustration) : null;
+// An illustration that is planned (alt text filled in) but not uploaded yet
+const placeholder = !illustration && (style === 'white' || style === 'grey') && Boolean(section?.illustration?.alt?.trim());
 // width and height of the illustration, so its space is reserved before it has loaded
 const illustrationSize = imageDimensions(section?.illustration);
 ---
@@ -41,7 +44,7 @@ const illustrationSize = imageDimensions(section?.illustration);
   <>
     <div class="hero-strip" aria-hidden="true"></div>
     <header class:list={['hero-block hero-block--light surface-light', centred ? 'hero-block--white hero-block--centred' : `hero-block--${style}`, extraClass]}>
-      <div class:list={['hero-block__inner', { 'hero-block__inner--split': illustration && !centred, 'hero-block__inner--stacked': illustration && centred }]}>
+      <div class:list={['hero-block__inner', { 'hero-block__inner--split': (illustration || placeholder) && !centred, 'hero-block__inner--stacked': illustration && centred }]}>
         <div class="hero-block__text rt-flow">
           <Fragment set:html={html} />
         </div>
@@ -50,6 +53,11 @@ const illustrationSize = imageDimensions(section?.illustration);
             <figure class={`content-embedded-image ${imageSizeClasses(section?.illustration)}`}>
               <img src={illustration} alt={section?.illustration?.alt || ''} width={illustrationSize?.width} height={illustrationSize?.height} />
             </figure>
+          </div>
+        )}
+        {placeholder && (
+          <div class="hero-block__media">
+            <div class="hero-illustration-placeholder" aria-hidden="true"></div>
           </div>
         )}
       </div>

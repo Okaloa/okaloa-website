@@ -1049,6 +1049,14 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   height: auto;
 }
 
+/* Until the illustration is uploaded (alt text filled in, no image yet): a neutral block in its place */
+.hero-illustration-placeholder {
+  aspect-ratio: 3 / 2;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: var(--color-bg-light-soft);
+}
+
 @media (max-width: 859px) {
   .hero-block__inner--split {
     grid-template-columns: minmax(0, 1fr);
