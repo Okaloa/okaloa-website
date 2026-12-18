@@ -221,7 +221,7 @@
 /* Text directly below an image in a column is its caption-like label (e.g. the names under the
    portraits on the About page): a small gap, so it clearly belongs to that image */
 .rt-column > .content-embedded-image + p {
-  margin-top: 1.25rem;
+  margin-top: 0.25rem;
 }
 
 /* Two Columns blocks right below each other form one grid (e.g. four cards, two by two, on the
