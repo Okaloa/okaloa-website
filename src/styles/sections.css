@@ -215,11 +215,7 @@
    portraits on the About page): a small gap, so it clearly belongs to that image */
 .rt-column > .content-embedded-image + p {
   margin-top: 0;
-  font-size: clamp(1.125rem, 1.667vw, 1.25rem); /* portrait caption: name 20px, 18px on phones */
-}
-
-.rt-column > .content-embedded-image + p a {
-  font-size: clamp(1rem, 1.5vw, 1.125rem); /* …and its link (e.g. LinkedIn →) 18px, 16px on phones */
+  font-size: clamp(1rem, 1.417vw, 1.0625rem); /* portrait caption, name and link: 17px, 16px on phones */
 }
 
 /* Two Columns blocks right below each other form one grid (e.g. four cards, two by two, on the

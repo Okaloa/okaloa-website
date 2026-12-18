@@ -17,8 +17,7 @@ guide"). Most sizes scale smoothly between the two widths.
 | Card title | 22 / 20px | `.page-section .rt-box--card h3`, `:is(.rt-box, .rt-column) .rt-box h3` |
 | Card text | 18 / 17px | `.page-section .rt-box--card :is(p, li)` |
 | Small note (text style "Small note" in Sanity, e.g. the VAT note on Okaloa Flowlab); colour from the Text colour | 16 / 15px | `.page-section p.rt-small-note` |
-| Portrait caption: name (paragraph right below an image in a column, e.g. About 03) | 20 / 18px, weight as set (Strong) | `.rt-column > .content-embedded-image + p` |
-| Portrait caption: link (e.g. LinkedIn →) | 18 / 16px | `.rt-column > .content-embedded-image + p a` |
+| Portrait caption: name and link (paragraph right below an image in a column, e.g. About 03: name and LinkedIn →) | 17 / 16px, name weight as set (Strong) | `.rt-column > .content-embedded-image + p` |
 | Heading 4 | 28 / 19px | `:is(.page-section, .hero-block) h4` |
 | Buttons: Large / Medium / Small | 20 / 18 / 16px (same on mobile) | `.content-button`, `--large`, `--small` |
 | Footer copyright | 14.4px | `.footer-bottom` (Layout.astro) |
