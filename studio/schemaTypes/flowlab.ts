@@ -8,7 +8,7 @@ const old = (name: string, title: string, type: string) =>
 
 export default defineType({
   name: 'flowlab',
-  title: 'Okaloa Flowlab Page',
+  title: 'Okaloa Flowlab',
   type: 'document',
   fieldsets: [
     {
@@ -32,5 +32,5 @@ export default defineType({
     old('pricingOnlineTitle', 'Pricing Online Version — Section Title', 'string'),
     old('pricingOnlineSection', 'Pricing Online Version — Section Content', 'sectionContent'),
   ],
-  preview: {select: {id: '_id'}, prepare: () => ({title: 'Okaloa Flowlab Page'})},
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'Okaloa Flowlab'})},
 })

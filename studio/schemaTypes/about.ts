@@ -5,7 +5,7 @@ import {sectionsField} from './sectionsField'
 // The two old fields are kept (folded away, read-only) so their text is not lost; the website no longer shows them.
 export default defineType({
   name: 'about',
-  title: 'About Page',
+  title: 'About',
   type: 'document',
   fieldsets: [
     {
@@ -37,5 +37,5 @@ export default defineType({
       readOnly: true,
     }),
   ],
-  preview: {select: {id: '_id'}, prepare: () => ({title: 'About Page'})},
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'About'})},
 })

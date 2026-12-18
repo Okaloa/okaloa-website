@@ -7,8 +7,6 @@ export const INTERNAL_PAGES = [
   {title: 'In practice', value: '/in-practice'},
   {title: 'Okaloa Flowlab', value: '/flowlab'},
   {title: 'About', value: '/about'},
-  {title: 'Workshop', value: '/workshop'},
-  {title: 'Training', value: '/training'},
   {title: 'De-risking', value: '/de-risking'},
 ]
 

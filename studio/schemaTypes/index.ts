@@ -18,12 +18,9 @@ import home from './home'
 import learnWithUs from './learnWithUs'
 import sectionContent from './sectionContent'
 import richText from './richText'
-import homepage from './homepage'
 import about from './about'
 import flowlab from './flowlab'
 import inPractice from './inPractice'
-import workshop from './workshop'
-import training from './training'
 import deRiskingPoster from './deRiskingPoster'
 import footer from './footer'
 
@@ -48,12 +45,9 @@ export const schemaTypes = [
   richText,
   home,
   learnWithUs,
-  homepage,
   about,
   flowlab,
   inPractice,
-  workshop,
-  training,
   deRiskingPoster,
   footer,
 ]

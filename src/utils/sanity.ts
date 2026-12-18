@@ -300,9 +300,13 @@ function renderButton(def: any, rawText: string, afterText: boolean): string {
 }
 
 // Pages a "Page on this website" link may point to (same list as in the Sanity link options).
-const INTERNAL_PAGES = ['/', '/learn-with-us', '/in-practice', '/flowlab', '/about', '/workshop', '/training', '/de-risking'];
+const INTERNAL_PAGES = ['/', '/learn-with-us', '/in-practice', '/flowlab', '/about', '/de-risking'];
 // Links saved with a page's old path
-const RENAMED_PAGES: Record<string, string> = { '/de-risking-poster': '/de-risking' };
+const RENAMED_PAGES: Record<string, string> = {
+  '/de-risking-poster': '/de-risking',
+  '/workshop': '/learn-with-us',
+  '/training': '/learn-with-us',
+};
 
 /** href for a link to a page of this site, with an optional anchor, e.g. "/#shift". */
 function internalHref(def: any): string {

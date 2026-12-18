@@ -3,7 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 import {StudioLayout} from './studioStyles'
 
-const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'homepage', 'about', 'flowlab', 'inPractice', 'workshop', 'training', 'deRiskingPoster', 'footer'])
+const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'about', 'flowlab', 'inPractice', 'deRiskingPoster', 'footer'])
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore'])
 
 const myStructure = (S: any) =>
@@ -43,59 +43,37 @@ const myStructure = (S: any) =>
             .title('In practice')
         ),
 
-      // Single document for the Okaloa Flowlab Page
-      S.listItem()
-        .title('Okaloa Flowlab Page')
-        .id('flowlab-singleton')
-        .child(
-          S.document()
-            .schemaType('flowlab')
-            .documentId('flowlab')
-            .title('Okaloa Flowlab Page')
-        ),
-
-      // Single document for the About Page
-      S.listItem()
-        .title('About Page')
-        .id('about-singleton')
-        .child(
-          S.document()
-            .schemaType('about')
-            .documentId('about')
-            .title('About Page')
-        ),
-
-      // Single document for the Workshop Page
-      S.listItem()
-        .title('Workshop Page')
-        .id('workshop-singleton')
-        .child(
-          S.document()
-            .schemaType('workshop')
-            .documentId('workshop')
-            .title('Workshop Page')
-        ),
-
-      // Single document for the Training Page
-      S.listItem()
-        .title('Training Page')
-        .id('training-singleton')
-        .child(
-          S.document()
-            .schemaType('training')
-            .documentId('training')
-            .title('Training Page')
-        ),
-
       // Single document for the De-risking Page (/de-risking; internal name deRiskingPoster)
       S.listItem()
-        .title('De-risking Page')
+        .title('De-risking')
         .id('de-risking-poster-singleton')
         .child(
           S.document()
             .schemaType('deRiskingPoster')
             .documentId('deRiskingPoster')
-            .title('De-risking Page')
+            .title('De-risking')
+        ),
+
+      // Single document for the Okaloa Flowlab Page
+      S.listItem()
+        .title('Okaloa Flowlab')
+        .id('flowlab-singleton')
+        .child(
+          S.document()
+            .schemaType('flowlab')
+            .documentId('flowlab')
+            .title('Okaloa Flowlab')
+        ),
+
+      // Single document for the About Page
+      S.listItem()
+        .title('About')
+        .id('about-singleton')
+        .child(
+          S.document()
+            .schemaType('about')
+            .documentId('about')
+            .title('About')
         ),
 
       S.divider(),
@@ -111,19 +89,6 @@ const myStructure = (S: any) =>
             .title('Footer')
         ),
 
-      S.divider(),
-
-      // Old homepage: no longer shown on the website, kept for reference only
-      // (the footer tagline now comes from the Footer document).
-      S.listItem()
-        .title('Homepage (old)')
-        .id('homepage-singleton')
-        .child(
-          S.document()
-            .schemaType('homepage')
-            .documentId('homepage')
-            .title('Homepage (old)')
-        ),
     ])
 
 export default defineConfig({

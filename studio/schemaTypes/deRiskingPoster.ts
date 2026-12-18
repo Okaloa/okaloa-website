@@ -10,7 +10,7 @@ const old = (name: string, title: string, type: string) =>
 
 export default defineType({
   name: 'deRiskingPoster',
-  title: 'De-risking Page',
+  title: 'De-risking',
   type: 'document',
   fieldsets: [
     {
@@ -30,5 +30,5 @@ export default defineType({
     old('posterTitle', 'De-risking Poster — Page Title', 'string'),
     old('posterSection', 'De-risking Poster Page Content', 'sectionContent'),
   ],
-  preview: {select: {id: '_id'}, prepare: () => ({title: 'De-risking Page'})},
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'De-risking'})},
 })
