@@ -25,6 +25,7 @@ export default defineType({
         {title: 'Align Justify', value: 'justify'},
         {title: 'Lead Text (Larger)', value: 'lead'},
         {title: 'Label (small capitals)', value: 'label'},
+        {title: 'Small note', value: 'small'},
         {title: 'Quote', value: 'blockquote'},
       ],
       lists: [

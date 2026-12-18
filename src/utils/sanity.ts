@@ -538,7 +538,7 @@ export function portableTextToHtml(blocks: any, options: RenderOptions = {}): st
         else if (style === 'h4') tag = 'h4';
         else if (style === 'blockquote') tag = 'blockquote';
 
-        let extraClass = style === 'lead' ? ' lead-text' : style === 'label' ? ' rt-label' : '';
+        let extraClass = style === 'lead' ? ' lead-text' : style === 'label' ? ' rt-label' : style === 'small' ? ' rt-small-note' : '';
         if (tag === 'p' && isButtonRow(block)) extraClass += ' rt-button-row';
         if (tag === 'blockquote') extraClass += ' content-quote quote-accent-left';
 

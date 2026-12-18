@@ -215,6 +215,11 @@
    portraits on the About page): a small gap, so it clearly belongs to that image */
 .rt-column > .content-embedded-image + p {
   margin-top: 0;
+  font-size: clamp(1.125rem, 1.667vw, 1.25rem); /* portrait caption: name 20px, 18px on phones */
+}
+
+.rt-column > .content-embedded-image + p a {
+  font-size: clamp(1rem, 1.5vw, 1.125rem); /* …and its link (e.g. LinkedIn →) 18px, 16px on phones */
 }
 
 /* Two Columns blocks right below each other form one grid (e.g. four cards, two by two, on the
@@ -525,6 +530,13 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--surface-label);
+}
+
+/* Text style "Small note" (e.g. the VAT note under the prices): 16px, 15px on phones. Its colour
+   comes from the Text colour in the editor. */
+.page-section p.rt-small-note,
+.page-section .rt-box p.rt-small-note {
+  font-size: clamp(0.9375rem, 1.333vw, 1rem);
 }
 
 /* Text style "Label (small capitals)": the same look as the section label, as a paragraph
