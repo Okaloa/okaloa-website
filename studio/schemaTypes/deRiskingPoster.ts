@@ -1,21 +1,34 @@
 import {defineType, defineField} from 'sanity'
+import {sectionsField} from './sectionsField'
+
+// The De-risking page (/de-risking; it was the "De-risking Poster Page" at /de-risking-poster).
+// Built like the other pages: a Hero and reorderable Sections. The internal name and document id
+// stay "deRiskingPoster". The old fields are kept (folded away, read-only) so their content is not
+// lost; the website no longer shows them.
+const old = (name: string, title: string, type: string) =>
+  defineField({name, title, type, fieldset: 'old', readOnly: true})
 
 export default defineType({
   name: 'deRiskingPoster',
-  title: 'De-risking Poster Page',
+  title: 'De-risking Page',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'old',
+      title: 'Old De-risking Poster page (no longer shown on the website)',
+      options: {collapsible: true, collapsed: true},
+    },
+  ],
   fields: [
     defineField({
-      name: 'posterTitle',
-      title: 'De-risking Poster — Page Title',
-      type: 'string',
-      description: 'Heading displayed at the top of the page. Defaults to "De-risking - Moving fast without breaking things".'
+      name: 'hero',
+      title: 'Hero',
+      type: 'heroSection',
+      options: {collapsible: true, collapsed: true},
     }),
-    defineField({
-      name: 'posterSection',
-      title: 'De-risking Poster Page Content',
-      type: 'sectionContent',
-      description: 'Main content block for the page. Images added here render at the full width of the page.'
-    }),
-  ]
+    sectionsField(),
+    old('posterTitle', 'De-risking Poster — Page Title', 'string'),
+    old('posterSection', 'De-risking Poster Page Content', 'sectionContent'),
+  ],
+  preview: {select: {id: '_id'}, prepare: () => ({title: 'De-risking Page'})},
 })

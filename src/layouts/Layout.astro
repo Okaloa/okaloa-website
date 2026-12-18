@@ -34,13 +34,13 @@ const subjectQuery = `?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
 const menuMailHref = `mailto:info@okaloa.com${subjectQuery}`;
 // The menu item of the page the visitor is on (shown with a red underline in the menu)
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-// Okaloa Flowlab (the product) comes last, after a separator line
 const menuItems = [
   { href: '/', label: 'Home' },
   { href: '/learn-with-us', label: 'Learn with us' },
   { href: '/in-practice', label: 'In practice' },
+  { href: '/de-risking', label: 'De-risking' },
+  { href: '/flowlab', label: 'Okaloa Flowlab' },
   { href: '/about', label: 'About' },
-  { href: '/flowlab', label: 'Okaloa Flowlab', secondary: true },
 ];
 const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   .replaceAll('{year}', String(new Date().getFullYear()));
@@ -82,7 +82,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
         <ul class="nav-links" id="nav-links">
           {menuItems.map((item) => (
             <Fragment>
-            {item.secondary && <li class="nav-separator" aria-hidden="true"></li>}
             <li>
               <a
                 href={item.href}
@@ -142,9 +141,9 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
             <li><a href="/">Home</a></li>
             <li><a href="/learn-with-us">Learn with us</a></li>
             <li><a href="/in-practice">In practice</a></li>
-            <li><a href="/about">About</a></li>
-            <li class="footer-nav-separator" aria-hidden="true"></li>
+            <li><a href="/de-risking">De-risking</a></li>
             <li><a href="/flowlab">Okaloa Flowlab</a></li>
+            <li><a href="/about">About</a></li>
           </ul>
         </div>
         
@@ -171,6 +170,51 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       document.addEventListener('contextmenu', (e) => {
         e.preventDefault();
       });
+    </script>
+
+    <!-- Image option "Chain reveal" (the failure chain on Home): the image is uncovered step by step once
+         about half of it is in view (and it has loaded). When it has scrolled completely out of view it is
+         hidden again, so it plays again when it comes back. With reduced motion, or without JavaScript,
+         the image is simply shown. See global.css. -->
+    <script>
+      const chainImages = document.querySelectorAll('main figure.rt-image-anim--chain');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (chainImages.length && !reduceMotion && 'IntersectionObserver' in window) {
+        const START = 0.5;
+        // About half of the image in view (or, for an image taller than the screen, half the screen)
+        const farEnoughIn = (entry: IntersectionObserverEntry) =>
+          entry.intersectionRatio >= START ||
+          entry.intersectionRect.height >= START * (entry.rootBounds?.height ?? window.innerHeight);
+        const play = (figure: Element) => {
+          const img = figure.querySelector('img');
+          if (!img || (img.complete && img.naturalWidth > 0)) {
+            figure.classList.add('is-playing');
+          } else {
+            // Not loaded yet: play once it has, if it is still in view by then
+            img.addEventListener('load', () => {
+              if (figure.classList.contains('chain-in-view')) figure.classList.add('is-playing');
+            }, { once: true });
+          }
+        };
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            const figure = entry.target;
+            if (!entry.isIntersecting) {
+              figure.classList.remove('chain-in-view', 'is-playing'); // out of view: hidden again
+            } else if (farEnoughIn(entry) && !figure.classList.contains('chain-in-view')) {
+              figure.classList.add('chain-in-view');
+              play(figure);
+            }
+          }
+        }, { threshold: [0, 0.25, START] });
+        chainImages.forEach((figure) => {
+          // A fully clipped image counts as invisible, so lazy loading would never fetch it: load it now
+          const img = figure.querySelector('img');
+          if (img) img.loading = 'eager';
+          figure.classList.add('chain-ready');
+          observer.observe(figure);
+        });
+      }
     </script>
 
     <!-- Interactive script for sticky navbar, mobile menu, backdrop, and contact popover -->
@@ -363,18 +407,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     color: var(--color-brand-red);
   }
 
-  /* Okaloa Flowlab sits a bit apart: a thin vertical line before it (in the middle of the gap) */
-  .nav-separator {
-    align-self: center;
-    width: 1px;
-    height: 1.1rem;
-    background-color: rgba(255, 255, 255, 0.3);
-  }
-
-  nav.scrolled .nav-separator {
-    background-color: #cbd5e0;
-  }
-
   /* The page the visitor is on: a thin Okaloa Red line under the text (as wide as the text)
      and slightly brighter text than the other items, on the dark and on the white header */
   .nav-item--active {
@@ -481,20 +513,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       color: rgba(255, 255, 255, 0.92) !important; /* Force white links in mobile overlay */
     }
     
-    /* Okaloa Flowlab: a thin horizontal line above it (instead of the vertical one) */
-    .nav-links .nav-separator {
-      align-self: stretch;
-      width: auto;
-      height: 1px;
-      margin-top: 1rem;
-      border-bottom: none;
-      background-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .nav-links li:has(+ .nav-separator) {
-      border-bottom: none;
-    }
-
     .nav-links a.nav-item--active {
       color: var(--color-neutral-white) !important;
     }
@@ -623,14 +641,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   
   .footer-nav a:hover {
     color: var(--color-text-light);
-  }
-
-  /* Okaloa Flowlab last, after a short line */
-  .footer-nav-separator {
-    width: 1.5rem;
-    height: 1px;
-    margin: var(--space-sm) 0;
-    background-color: rgba(255, 255, 255, 0.2);
   }
 
   

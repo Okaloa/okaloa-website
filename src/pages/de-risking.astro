@@ -1,0 +1,21 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import PageSection from '../components/PageSection.astro';
+import { fetchSingleton } from '../utils/sanity';
+
+// The De-risking page (the Sanity document is still called deRiskingPoster). /de-risking-poster
+// redirects here (astro.config.mjs).
+const page = (await fetchSingleton('deRiskingPoster')) || {};
+---
+
+<Layout
+  title="De-risking — Okaloa"
+  description="De-risking: moving fast without breaking things."
+>
+  <HeroSection section={page.hero} />
+  {/* Sections in the order chosen in Sanity */}
+  {(page.sections || []).map((section: any) => <PageSection section={section} />)}
+</Layout>

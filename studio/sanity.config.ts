@@ -87,15 +87,15 @@ const myStructure = (S: any) =>
             .title('Training Page')
         ),
 
-      // Single document for the De-risking Poster Page
+      // Single document for the De-risking Page (/de-risking; internal name deRiskingPoster)
       S.listItem()
-        .title('De-risking Poster Page')
+        .title('De-risking Page')
         .id('de-risking-poster-singleton')
         .child(
           S.document()
             .schemaType('deRiskingPoster')
             .documentId('deRiskingPoster')
-            .title('De-risking Poster Page')
+            .title('De-risking Page')
         ),
 
       S.divider(),

@@ -63,6 +63,24 @@ export const imageFields = [
     options: {list: IMAGE_MOBILE_WIDTHS, layout: 'radio', direction: 'horizontal'},
     initialValue: 'full',
   }),
+  defineField({
+    name: 'animation',
+    title: 'Reveal animation',
+    type: 'string',
+    description:
+      'Chain reveal: the image appears step by step when it scrolls into view, from left to right (from top to ' +
+      'bottom when the mobile image is shown), e.g. the failure chain on Home. Made for that kind of image; ' +
+      'leave on None for all other images.',
+    options: {
+      list: [
+        {title: 'None', value: 'none'},
+        {title: 'Chain reveal', value: 'chain'},
+      ],
+      layout: 'radio',
+      direction: 'horizontal',
+    },
+    initialValue: 'none',
+  }),
 ]
 
 // Preview with the image itself as thumbnail, plus its width, alignment (when narrower than Full)

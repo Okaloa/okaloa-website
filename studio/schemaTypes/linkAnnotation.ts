@@ -9,7 +9,7 @@ export const INTERNAL_PAGES = [
   {title: 'About', value: '/about'},
   {title: 'Workshop', value: '/workshop'},
   {title: 'Training', value: '/training'},
-  {title: 'De-risking Poster', value: '/de-risking-poster'},
+  {title: 'De-risking', value: '/de-risking'},
 ]
 
 // Button styles (fixed set). "outline" is the stored value of Secondary on light (it was called Outline).

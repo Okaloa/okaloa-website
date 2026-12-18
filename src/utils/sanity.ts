@@ -300,11 +300,14 @@ function renderButton(def: any, rawText: string, afterText: boolean): string {
 }
 
 // Pages a "Page on this website" link may point to (same list as in the Sanity link options).
-const INTERNAL_PAGES = ['/', '/learn-with-us', '/in-practice', '/flowlab', '/about', '/workshop', '/training', '/de-risking-poster'];
+const INTERNAL_PAGES = ['/', '/learn-with-us', '/in-practice', '/flowlab', '/about', '/workshop', '/training', '/de-risking'];
+// Links saved with a page's old path
+const RENAMED_PAGES: Record<string, string> = { '/de-risking-poster': '/de-risking' };
 
 /** href for a link to a page of this site, with an optional anchor, e.g. "/#shift". */
 function internalHref(def: any): string {
-  const page = INTERNAL_PAGES.includes(def.page) ? def.page : '/';
+  const saved = RENAMED_PAGES[def.page] || def.page;
+  const page = INTERNAL_PAGES.includes(saved) ? saved : '/';
   const anchor = (def.anchor || '').replace(/^#/, '').trim();
   return anchor ? `${page}#${anchor}` : page;
 }
@@ -318,17 +321,32 @@ export function imageSizeClasses(block: any): string {
   return `rt-image--${pick(block?.width, IMAGE_WIDTHS, 'full')} rt-image-align--${pick(block?.alignment, IMAGE_ALIGNMENTS, 'center')} rt-image-mobile--${pick(block?.mobileWidth, IMAGE_MOBILE_WIDTHS, 'full')}`;
 }
 
+/**
+ * The size in a Sanity image's asset id (e.g. image-…-2400x1600-png). Given to the <img> as width
+ * and height, so the browser reserves the image's space before it has loaded.
+ */
+export function imageDimensions(source: any): { width: number; height: number } | null {
+  const id = source?.asset?._ref || source?.asset?._id || '';
+  const match = /-(\d+)x(\d+)-[a-z]+$/.exec(id);
+  return match ? { width: Number(match[1]), height: Number(match[2]) } : null;
+}
+
+function imageDimensionAttributes(source: any): string {
+  const size = imageDimensions(source);
+  return size ? ` width="${size.width}" height="${size.height}"` : '';
+}
+
 function renderImage(block: any): string {
   const imgUrl = urlForImage(block);
   if (!imgUrl) return '';
   const mobileUrl = urlForImage(block.mobileImage);
-  const img = `<img src="${imgUrl}" alt="${escapeHtml(block.alt || '')}" loading="lazy" />`;
+  const img = `<img src="${imgUrl}" alt="${escapeHtml(block.alt || '')}"${imageDimensionAttributes(block)} loading="lazy" />`;
   // With a mobile image, phones (narrower than 768px) get that image instead.
   const media = mobileUrl
-    ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}" />${img}</picture>`
+    ? `<picture><source media="(max-width: 767px)" srcset="${mobileUrl}"${imageDimensionAttributes(block.mobileImage)} />${img}</picture>`
     : img;
   return `
-          <figure class="content-embedded-image ${imageSizeClasses(block)}">
+          <figure class="content-embedded-image ${imageSizeClasses(block)}${block.animation === 'chain' ? ' rt-image-anim--chain' : ''}">
             ${media}
             ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
           </figure>

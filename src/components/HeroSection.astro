@@ -6,7 +6,7 @@
 // "White, centred, illustration below" (whiteCentred): the same light hero, white, with centred
 // text and the optional illustration below it.
 // When empty, only a dark strip behind the menu is shown (like the About page).
-import { portableTextToHtml, hasContent, urlForImage, imageSizeClasses } from '../utils/sanity';
+import { portableTextToHtml, hasContent, urlForImage, imageSizeClasses, imageDimensions } from '../utils/sanity';
 
 interface Props {
   section?: {
@@ -25,6 +25,8 @@ const style = ['white', 'grey', 'whiteCentred'].includes(section?.style ?? '') ?
 const centred = style === 'whiteCentred';
 const html = show ? portableTextToHtml(content, { h2As: 'h1', skipEmptyParagraphs: true }) : '';
 const illustration = style !== 'dark' && section?.illustration?.asset ? urlForImage(section.illustration) : null;
+// width and height of the illustration, so its space is reserved before it has loaded
+const illustrationSize = imageDimensions(section?.illustration);
 ---
 
 {!show ? (
@@ -46,7 +48,7 @@ const illustration = style !== 'dark' && section?.illustration?.asset ? urlForIm
         {illustration && (
           <div class="hero-block__media">
             <figure class={`content-embedded-image ${imageSizeClasses(section?.illustration)}`}>
-              <img src={illustration} alt={section?.illustration?.alt || ''} />
+              <img src={illustration} alt={section?.illustration?.alt || ''} width={illustrationSize?.width} height={illustrationSize?.height} />
             </figure>
           </div>
         )}
