@@ -34,7 +34,7 @@ const subjectQuery = `?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
 const menuMailHref = `mailto:info@okaloa.com${subjectQuery}`;
 // The menu item of the page the visitor is on (shown with a red underline in the menu)
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-// Okaloa Flowlab (the product) comes last, after a separator line, in a slightly lighter colour
+// Okaloa Flowlab (the product) comes last, after a separator line
 const menuItems = [
   { href: '/', label: 'Home' },
   { href: '/learn-with-us', label: 'Learn with us' },
@@ -86,7 +86,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
             <li>
               <a
                 href={item.href}
-                class:list={['nav-item', { 'nav-item--secondary': item.secondary, 'nav-item--active': item.href === currentPath }]}
+                class:list={['nav-item', { 'nav-item--active': item.href === currentPath }]}
                 aria-current={item.href === currentPath ? 'page' : undefined}
               >{item.label}</a>
             </li>
@@ -144,7 +144,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
             <li><a href="/in-practice">In practice</a></li>
             <li><a href="/about">About</a></li>
             <li class="footer-nav-separator" aria-hidden="true"></li>
-            <li><a href="/flowlab" class="footer-nav-secondary">Okaloa Flowlab</a></li>
+            <li><a href="/flowlab">Okaloa Flowlab</a></li>
           </ul>
         </div>
         
@@ -363,8 +363,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     color: var(--color-brand-red);
   }
 
-  /* Okaloa Flowlab sits a bit apart: a thin vertical line before it (in the middle of the gap)
-     and slightly lighter text than the other items. Hover and active states as for the others. */
+  /* Okaloa Flowlab sits a bit apart: a thin vertical line before it (in the middle of the gap) */
   .nav-separator {
     align-self: center;
     width: 1px;
@@ -374,14 +373,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
 
   nav.scrolled .nav-separator {
     background-color: #cbd5e0;
-  }
-
-  .nav-item--secondary {
-    color: rgba(255, 255, 255, 0.65);
-  }
-
-  nav.scrolled .nav-item--secondary {
-    color: #6b7280; /* lighter than the other items, still 4.8:1 on white */
   }
 
   /* The page the visitor is on: a thin Okaloa Red line under the text (as wide as the text)
@@ -490,7 +481,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       color: rgba(255, 255, 255, 0.92) !important; /* Force white links in mobile overlay */
     }
     
-    /* Okaloa Flowlab: a thin horizontal line above it (instead of the vertical one), lighter text */
+    /* Okaloa Flowlab: a thin horizontal line above it (instead of the vertical one) */
     .nav-links .nav-separator {
       align-self: stretch;
       width: auto;
@@ -502,10 +493,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
 
     .nav-links li:has(+ .nav-separator) {
       border-bottom: none;
-    }
-
-    .nav-links a.nav-item--secondary {
-      color: rgba(255, 255, 255, 0.65) !important;
     }
 
     .nav-links a.nav-item--active {
@@ -638,7 +625,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     color: var(--color-text-light);
   }
 
-  /* Okaloa Flowlab last, after a short line, in slightly lighter text (5.1:1, like the copyright) */
+  /* Okaloa Flowlab last, after a short line */
   .footer-nav-separator {
     width: 1.5rem;
     height: 1px;
@@ -646,13 +633,6 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     background-color: rgba(255, 255, 255, 0.2);
   }
 
-  .footer-nav a.footer-nav-secondary {
-    color: rgba(255, 255, 255, 0.55);
-  }
-
-  .footer-nav a.footer-nav-secondary:hover {
-    color: var(--color-text-light);
-  }
   
   .footer-contact p {
     font-size: 0.95rem;
