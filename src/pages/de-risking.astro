@@ -29,6 +29,29 @@ const page = (await fetchSingleton('deRiskingPoster')) || {};
     min-height: 0;
   }
 
+  /* The intro sentence above the poster explanation (a centred Lead paragraph): a little larger
+     than body text (28 / 22px), medium weight, centred and as wide as the hero's red heading line
+     (about two lines on desktop), with extra room below */
+  .de-risking-page :global(.page-section p.lead-text.text-align-center) {
+    font-size: clamp(1.375rem, 1.95vw, 1.75rem) !important;
+    font-weight: 500;
+    line-height: 1.45;
+    max-width: 51.5rem;
+    text-wrap: balance;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* The grey section with the intro starts with less room above it (88px, the section spacing used
+     on phones) instead of 140px, so the intro sits closer to the hero */
+  .de-risking-page :global(.page-section:has(> .page-section__inner p.lead-text.text-align-center)) {
+    padding-top: 5.5rem;
+  }
+
+  .de-risking-page :global(.page-section p.lead-text.text-align-center + .rt-box) {
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
   /* The poster (a "Full" width image) uses the whole page width, so its small text stays readable:
      on screens from 768px with a small margin on both sides, on phones the full screen width */
   .de-risking-page :global(.page-section figure.content-embedded-image.rt-image--full) {
