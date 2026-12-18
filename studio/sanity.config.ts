@@ -3,7 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 import {StudioLayout} from './studioStyles'
 
-const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'homepage', 'about', 'flowlab', 'workshop', 'training', 'deRiskingPoster', 'footer'])
+const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'homepage', 'about', 'flowlab', 'inPractice', 'workshop', 'training', 'deRiskingPoster', 'footer'])
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore'])
 
 const myStructure = (S: any) =>
@@ -30,6 +30,17 @@ const myStructure = (S: any) =>
             .schemaType('learnWithUs')
             .documentId('learnWithUs')
             .title('Learn with us')
+        ),
+
+      // Single document for the In practice Page
+      S.listItem()
+        .title('In practice')
+        .id('in-practice-singleton')
+        .child(
+          S.document()
+            .schemaType('inPractice')
+            .documentId('inPractice')
+            .title('In practice')
         ),
 
       // Single document for the Okaloa Flowlab Page

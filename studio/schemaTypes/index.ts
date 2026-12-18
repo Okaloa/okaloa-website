@@ -21,6 +21,7 @@ import richText from './richText'
 import homepage from './homepage'
 import about from './about'
 import flowlab from './flowlab'
+import inPractice from './inPractice'
 import workshop from './workshop'
 import training from './training'
 import deRiskingPoster from './deRiskingPoster'
@@ -50,6 +51,7 @@ export const schemaTypes = [
   homepage,
   about,
   flowlab,
+  inPractice,
   workshop,
   training,
   deRiskingPoster,

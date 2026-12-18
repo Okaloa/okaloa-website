@@ -34,11 +34,13 @@ const subjectQuery = `?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
 const menuMailHref = `mailto:info@okaloa.com${subjectQuery}`;
 // The menu item of the page the visitor is on (shown with a red underline in the menu)
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// Okaloa Flowlab (the product) comes last, after a separator line, in a slightly lighter colour
 const menuItems = [
   { href: '/', label: 'Home' },
   { href: '/learn-with-us', label: 'Learn with us' },
-  { href: '/flowlab', label: 'Okaloa Flowlab' },
+  { href: '/in-practice', label: 'In practice' },
   { href: '/about', label: 'About' },
+  { href: '/flowlab', label: 'Okaloa Flowlab', secondary: true },
 ];
 const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   .replaceAll('{year}', String(new Date().getFullYear()));
@@ -79,13 +81,16 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
         
         <ul class="nav-links" id="nav-links">
           {menuItems.map((item) => (
+            <Fragment>
+            {item.secondary && <li class="nav-separator" aria-hidden="true"></li>}
             <li>
               <a
                 href={item.href}
-                class:list={['nav-item', { 'nav-item--active': item.href === currentPath }]}
+                class:list={['nav-item', { 'nav-item--secondary': item.secondary, 'nav-item--active': item.href === currentPath }]}
                 aria-current={item.href === currentPath ? 'page' : undefined}
               >{item.label}</a>
             </li>
+            </Fragment>
           ))}
           <li class="nav-contact-wrapper">
             <a href={menuMailHref} class="contact-btn" id="nav-contact-btn">Contact</a>
@@ -136,8 +141,10 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/learn-with-us">Learn with us</a></li>
-            <li><a href="/flowlab">Okaloa Flowlab</a></li>
+            <li><a href="/in-practice">In practice</a></li>
             <li><a href="/about">About</a></li>
+            <li class="footer-nav-separator" aria-hidden="true"></li>
+            <li><a href="/flowlab" class="footer-nav-secondary">Okaloa Flowlab</a></li>
           </ul>
         </div>
         
@@ -356,6 +363,27 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     color: var(--color-brand-red);
   }
 
+  /* Okaloa Flowlab sits a bit apart: a thin vertical line before it (in the middle of the gap)
+     and slightly lighter text than the other items. Hover and active states as for the others. */
+  .nav-separator {
+    align-self: center;
+    width: 1px;
+    height: 1.1rem;
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  nav.scrolled .nav-separator {
+    background-color: #cbd5e0;
+  }
+
+  .nav-item--secondary {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  nav.scrolled .nav-item--secondary {
+    color: #6b7280; /* lighter than the other items, still 4.8:1 on white */
+  }
+
   /* The page the visitor is on: a thin Okaloa Red line under the text (as wide as the text)
      and slightly brighter text than the other items, on the dark and on the white header */
   .nav-item--active {
@@ -462,6 +490,24 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       color: rgba(255, 255, 255, 0.92) !important; /* Force white links in mobile overlay */
     }
     
+    /* Okaloa Flowlab: a thin horizontal line above it (instead of the vertical one), lighter text */
+    .nav-links .nav-separator {
+      align-self: stretch;
+      width: auto;
+      height: 1px;
+      margin-top: 1rem;
+      border-bottom: none;
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .nav-links li:has(+ .nav-separator) {
+      border-bottom: none;
+    }
+
+    .nav-links a.nav-item--secondary {
+      color: rgba(255, 255, 255, 0.65) !important;
+    }
+
     .nav-links a.nav-item--active {
       color: var(--color-neutral-white) !important;
     }
@@ -589,6 +635,22 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   }
   
   .footer-nav a:hover {
+    color: var(--color-text-light);
+  }
+
+  /* Okaloa Flowlab last, after a short line, in slightly lighter text (5.1:1, like the copyright) */
+  .footer-nav-separator {
+    width: 1.5rem;
+    height: 1px;
+    margin: var(--space-sm) 0;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .footer-nav a.footer-nav-secondary {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .footer-nav a.footer-nav-secondary:hover {
     color: var(--color-text-light);
   }
   

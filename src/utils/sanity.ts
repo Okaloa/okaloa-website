@@ -300,7 +300,7 @@ function renderButton(def: any, rawText: string, afterText: boolean): string {
 }
 
 // Pages a "Page on this website" link may point to (same list as in the Sanity link options).
-const INTERNAL_PAGES = ['/', '/learn-with-us', '/flowlab', '/about', '/workshop', '/training', '/de-risking-poster'];
+const INTERNAL_PAGES = ['/', '/learn-with-us', '/in-practice', '/flowlab', '/about', '/workshop', '/training', '/de-risking-poster'];
 
 /** href for a link to a page of this site, with an optional anchor, e.g. "/#shift". */
 function internalHref(def: any): string {

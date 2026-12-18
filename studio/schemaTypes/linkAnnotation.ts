@@ -4,6 +4,7 @@ import {defineType, defineField} from 'sanity'
 export const INTERNAL_PAGES = [
   {title: 'Home', value: '/'},
   {title: 'Learn with us', value: '/learn-with-us'},
+  {title: 'In practice', value: '/in-practice'},
   {title: 'Okaloa Flowlab', value: '/flowlab'},
   {title: 'About', value: '/about'},
   {title: 'Workshop', value: '/workshop'},
