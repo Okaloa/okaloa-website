@@ -12,6 +12,7 @@ import { portableTextToHtml, hasContent, urlForImage, imageSizeClasses, imageDim
 interface Props {
   section?: {
     style?: string;
+    columns?: string;
     content?: any[];
     illustration?: { asset?: any; alt?: string; width?: string; alignment?: string; mobileWidth?: string };
   };
@@ -44,7 +45,7 @@ const illustrationSize = imageDimensions(section?.illustration);
   <>
     <div class="hero-strip" aria-hidden="true"></div>
     <header class:list={['hero-block hero-block--light surface-light', centred ? 'hero-block--white hero-block--centred' : `hero-block--${style}`, extraClass]}>
-      <div class:list={['hero-block__inner', { 'hero-block__inner--split': (illustration || placeholder) && !centred, 'hero-block__inner--stacked': illustration && centred }]}>
+      <div class:list={['hero-block__inner', { 'hero-block__inner--split': (illustration || placeholder) && !centred, 'hero-block__inner--wide-text': (illustration || placeholder) && !centred && section?.columns === 'wideText', 'hero-block__inner--stacked': illustration && centred }]}>
         <div class="hero-block__text rt-flow">
           <Fragment set:html={html} />
         </div>

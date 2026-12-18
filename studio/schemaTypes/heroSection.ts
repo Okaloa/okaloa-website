@@ -37,6 +37,24 @@ export default defineType({
       description: 'Heading 2 is shown as the large page title.',
     }),
     defineField({
+      name: 'columns',
+      title: 'Text and illustration width',
+      type: 'string',
+      description:
+        'For "White with illustration" and "Grey" on wide screens: how the width is shared between the ' +
+        'text and the illustration. Wider text suits a long first heading line. Phones: always text above ' +
+        'the illustration.',
+      options: {
+        list: [
+          {title: 'Standard (text 55%, illustration 45%)', value: 'standard'},
+          {title: 'Wider text (text 65%, illustration 35%)', value: 'wideText'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'standard',
+      hidden: ({parent}) => !['white', 'grey'].includes(parent?.style),
+    }),
+    defineField({
       name: 'illustration',
       title: 'Illustration',
       type: 'image',
