@@ -1045,6 +1045,97 @@ main:has(> .page-section--closing:last-child) + .main-footer > .footer-top-divid
   height: auto;
 }
 
+/* Learn with us: a light glint on the two lenses of the glasses in the hero illustration, followed by
+   a twinkling star (set with <HeroSection glassesGlint />). Everything is placed in percentages of the
+   image (measured on the 1512 × 955 illustration), so it stays in place at every width; the image is
+   never cropped. Both animations share one 3s cycle, so they stay in sync: the streak sweeps across
+   the lenses in the first 0.8s (the right lens 0.15s after the left), then the star twinkles for
+   1.2s, then a pause of about 1s. While the hero is off screen (.hero-glint--offscreen, set by the script in
+   HeroSection.astro) both are paused. */
+.hero-glint {
+  position: relative;
+}
+
+.hero-glint__lens {
+  position: absolute;
+  width: 2.75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.hero-glint__lens--left  { left: 59.13%; top: 29.42%; }
+.hero-glint__lens--right { left: 62.63%; top: 29.74%; }
+
+.hero-glint__lens::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 38%;
+  height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  opacity: 0;
+  animation: hero-glint-sweep 3s ease-in-out infinite both;
+}
+
+.hero-glint__lens--right::before {
+  animation-delay: 0.15s;
+}
+
+/* 0–26.7% of the 3s cycle (0.8s) is the sweep, from just left of the lens to just right of it */
+@keyframes hero-glint-sweep {
+  0%     { transform: translateX(-160%) rotate(25deg); opacity: 0; }
+  3.3%   { opacity: 1; }
+  21.7%  { opacity: 1; }
+  26.7%  { transform: translateX(320%) rotate(25deg); opacity: 0; }
+  100%   { transform: translateX(320%) rotate(25deg); opacity: 0; }
+}
+
+.hero-glint__star {
+  position: absolute;
+  left: 63.62%;
+  top: 24.08%;
+  width: 3%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  animation: hero-glint-twinkle 3s ease-in-out infinite both;
+}
+
+/* The twinkle runs from 0.8s to 2s of the 3s cycle (26.7%–66.7%): grow while turning 45deg, shrink
+   to almost nothing and fade, then back to normal size. It ends turned 90deg, which looks the same as
+   0deg for a four-pointed star, so the jump back at the start of the next cycle is invisible. */
+@keyframes hero-glint-twinkle {
+  0%, 26.7% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  43.3%     { transform: translate(-50%, -50%) scale(1.35) rotate(45deg); opacity: 1; }
+  53.3%     { transform: translate(-50%, -50%) scale(0.05) rotate(70deg); opacity: 0; }
+  66.7%     { transform: translate(-50%, -50%) scale(1) rotate(90deg); opacity: 1; }
+  100%      { transform: translate(-50%, -50%) scale(1) rotate(90deg); opacity: 1; }
+}
+
+.hero-glint--offscreen .hero-glint__lens::before,
+.hero-glint--offscreen .hero-glint__star {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: no glint, and the star stays visible and still */
+@media (prefers-reduced-motion: reduce) {
+  .hero-glint__lens::before {
+    animation: none;
+    display: none;
+  }
+
+  .hero-glint__star {
+    animation: none;
+  }
+}
+
 /* Until the illustration is uploaded (alt text filled in, no image yet): a neutral block in its place */
 .hero-illustration-placeholder {
   aspect-ratio: 3 / 2;

@@ -14,7 +14,8 @@ const page = (await fetchSingleton('learnWithUs')) || {};
   description="Build your de-risking capability."
 >
   {/* Dark hero; while it is empty only a dark strip sits behind the menu */}
-  <HeroSection section={page.hero} />
+  {/* glassesGlint: the light glint on the glasses in the illustration; remove it to switch it off */}
+  <HeroSection section={page.hero} glassesGlint />
   {/* Sections in the order chosen in Sanity */}
   {(page.sections || []).map((section: any) => <PageSection section={section} />)}
 </Layout>

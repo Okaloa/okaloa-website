@@ -18,9 +18,11 @@ interface Props {
   };
   /** Extra class on the hero, for page-specific tweaks (e.g. hero-block--home) */
   class?: string;
+  /** Learn with us only: a light glint sweeps across the two lenses of the glasses in the illustration */
+  glassesGlint?: boolean;
 }
 
-const { section, class: extraClass } = Astro.props;
+const { section, class: extraClass, glassesGlint = false } = Astro.props;
 const content = section?.content;
 const show = hasContent(content);
 const style = ['white', 'grey', 'whiteCentred'].includes(section?.style ?? '') ? section!.style! : 'dark';
@@ -52,7 +54,19 @@ const illustrationSize = imageDimensions(section?.illustration);
         {illustration && (
           <div class="hero-block__media">
             <figure class={`content-embedded-image ${imageSizeClasses(section?.illustration)}`}>
-              <img src={illustration} alt={section?.illustration?.alt || ''} width={illustrationSize?.width} height={illustrationSize?.height} />
+              {glassesGlint ? (
+                <div class="hero-glint">
+                  <img src={illustration} alt={section?.illustration?.alt || ''} width={illustrationSize?.width} height={illustrationSize?.height} />
+                  <span class="hero-glint__lens hero-glint__lens--left" aria-hidden="true"></span>
+                  <span class="hero-glint__lens hero-glint__lens--right" aria-hidden="true"></span>
+                  <svg class="hero-glint__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="#f7c234" />
+                    <circle cx="12" cy="12" r="1.3" fill="#fff8d6" />
+                  </svg>
+                </div>
+              ) : (
+                <img src={illustration} alt={section?.illustration?.alt || ''} width={illustrationSize?.width} height={illustrationSize?.height} />
+              )}
             </figure>
           </div>
         )}
@@ -65,3 +79,17 @@ const illustrationSize = imageDimensions(section?.illustration);
     </header>
   </>
 )}
+
+{/* Glasses glint: the animations pause while the hero is off screen (class hero-glint--offscreen).
+    Without JavaScript they simply keep running. */}
+<script>
+  const glints = document.querySelectorAll('.hero-glint');
+  if (glints.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('hero-glint--offscreen', !entry.isIntersecting);
+      }
+    });
+    glints.forEach((glint) => observer.observe(glint));
+  }
+</script>
