@@ -44,6 +44,19 @@ function fetchDocument(id: string): Promise<any> {
   );
 }
 
+/**
+ * The Privacy and Cookie Policy text (document privacyPolicy), exactly as written in Sanity: unlike
+ * the other pages, straight quotes are not made curly. null when it can't be loaded.
+ */
+export async function fetchPrivacyPolicy(): Promise<any> {
+  try {
+    return await client.fetch(`*[_id == "privacyPolicy"][0]`);
+  } catch (e) {
+    console.error('Failed to fetch "privacyPolicy" from Sanity CMS:', e);
+    return null;
+  }
+}
+
 /** The footer content from the "Footer" document in Sanity; null when it can't be loaded. */
 export async function fetchFooter(): Promise<any> {
   return fetchSingleton('footer');

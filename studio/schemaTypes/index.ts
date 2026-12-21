@@ -23,6 +23,7 @@ import flowlab from './flowlab'
 import inPractice from './inPractice'
 import deRiskingPoster from './deRiskingPoster'
 import footer from './footer'
+import privacyPolicy from './privacyPolicy'
 
 export const schemaTypes = [
   linkAnnotation,
@@ -49,5 +50,6 @@ export const schemaTypes = [
   flowlab,
   inPractice,
   deRiskingPoster,
+  privacyPolicy,
   footer,
 ]

@@ -3,10 +3,14 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
-// The policy text lives in src/content/privacy-policy.md and is shown exactly as written there.
-// Client contracts refer to it: change the wording only in that file, and only when Okaloa
-// decides to update the policy.
-import { Content } from '../content/privacy-policy.md';
+import { fetchPrivacyPolicy } from '../utils/sanity';
+import { policyTextToHtml } from '../utils/policyText';
+
+// The policy text is the "Privacy and Cookie Policy" document in Sanity, shown exactly as written
+// there. Client contracts refer to it. Always shown (no "Show this page" checkbox) and not in the
+// menu: only the footer links here.
+const policy = await fetchPrivacyPolicy();
+const html = policyTextToHtml(policy?.body);
 ---
 
 <Layout
@@ -18,7 +22,7 @@ import { Content } from '../content/privacy-policy.md';
   <section class="page-section page-section--white surface-light privacy-policy">
     <div class="page-section__inner">
       <article class="privacy-policy__text">
-        <Content />
+        <Fragment set:html={html} />
       </article>
     </div>
   </section>

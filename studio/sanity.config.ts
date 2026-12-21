@@ -3,7 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 import {StudioLayout} from './studioStyles'
 
-const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'about', 'flowlab', 'inPractice', 'deRiskingPoster', 'footer'])
+const SINGLETON_TYPES = new Set(['home', 'learnWithUs', 'about', 'flowlab', 'inPractice', 'deRiskingPoster', 'privacyPolicy', 'footer'])
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore'])
 
 const myStructure = (S: any) =>
@@ -74,6 +74,19 @@ const myStructure = (S: any) =>
             .schemaType('about')
             .documentId('about')
             .title('About')
+        ),
+
+      S.divider(),
+
+      // Pages only reachable through links, never in the menu
+      S.listItem()
+        .title('Privacy and Cookie Policy')
+        .id('privacy-policy-singleton')
+        .child(
+          S.document()
+            .schemaType('privacyPolicy')
+            .documentId('privacyPolicy')
+            .title('Privacy and Cookie Policy')
         ),
 
       S.divider(),

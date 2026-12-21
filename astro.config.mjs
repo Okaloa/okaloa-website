@@ -57,9 +57,4 @@ export default defineConfig({
     '/release-notes/categories/general-posts': '/',
     // /post/... (the old blog posts) is handled in src/pages/post/[...slug].astro
   },
-  // The privacy policy (src/content/privacy-policy.md) is shown exactly as written: straight
-  // quotes stay straight
-  markdown: {
-    smartypants: false,
-  },
 });
