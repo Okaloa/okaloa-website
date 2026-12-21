@@ -7,11 +7,14 @@ import PageSection from '../components/PageSection.astro';
 import { fetchSingleton } from '../utils/sanity';
 
 const page = (await fetchSingleton('flowlab')) || {};
+// "Show this page" off in Sanity: hidden from the site, and search engines are asked to skip it
+const hidden = page.showOnWebsite !== true;
 ---
 
 <Layout
   title="Okaloa Flowlab — Okaloa"
   description="See how work really works."
+  noindex={hidden}
 >
   <HeroSection section={page.hero} />
   {/* Sections in the order chosen in Sanity */}

@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {showOnWebsiteField} from './pageVisibility'
 import {sectionsField} from './sectionsField'
 
 // The De-risking page (/de-risking; it was the "De-risking Poster Page" at /de-risking-poster).
@@ -20,6 +21,7 @@ export default defineType({
     },
   ],
   fields: [
+    showOnWebsiteField(),
     defineField({
       name: 'hero',
       title: 'Hero',

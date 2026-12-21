@@ -7,11 +7,14 @@ import PageSection from '../components/PageSection.astro';
 import { fetchSingleton } from '../utils/sanity';
 
 const page = (await fetchSingleton('about')) || {};
+// "Show this page" off in Sanity: hidden from the site, and search engines are asked to skip it
+const hidden = page.showOnWebsite !== true;
 ---
 
 <Layout
   title="About — Okaloa"
   description="Who we are, and how de-risking came about."
+  noindex={hidden}
 >
   <HeroSection section={page.hero} />
   {/* Sections in the order chosen in Sanity */}

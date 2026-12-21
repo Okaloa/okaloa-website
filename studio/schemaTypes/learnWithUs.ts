@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {showOnWebsiteField} from './pageVisibility'
 import {sectionsField} from './sectionsField'
 
 export default defineType({
@@ -6,6 +7,7 @@ export default defineType({
   title: 'Learn with us',
   type: 'document',
   fields: [
+    showOnWebsiteField(),
     defineField({
       name: 'hero',
       title: 'Hero',

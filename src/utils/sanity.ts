@@ -28,9 +28,9 @@ const builder = imageUrlBuilder(client)
 /** Fetch a single-document page (e.g. "home") by its id; null when it can't be loaded. */
 export async function fetchSingleton(id: string): Promise<any> {
   try {
-    const [doc, inPracticeShown] = await Promise.all([fetchDocument(id), isInPracticeShown()]);
-    // While the In practice page is hidden, no content anywhere links to it
-    return inPracticeShown ? doc : withoutInPracticeLinks(doc);
+    const [doc, hidden] = await Promise.all([fetchDocument(id), fetchHiddenPages()]);
+    // No content anywhere links to a hidden page
+    return hidden.length ? withoutLinksTo(hidden, doc) : doc;
   } catch (e) {
     console.error(`Failed to fetch "${id}" from Sanity CMS:`, e);
     return null;
@@ -49,34 +49,56 @@ export async function fetchFooter(): Promise<any> {
   return fetchSingleton('footer');
 }
 
+// ---------- Hidden pages ----------
+// Every page document except the Homepage has the checkbox "Show this page" at the top in Sanity.
+// While it is off (or empty), the page is left out of the menu and footer, every paragraph on other
+// pages that links to it is left out, and the page asks search engines not to index it.
+// The same rules are in the Studio: studio/schemaTypes/pageVisibility.tsx (keep the two in step).
+
+/** The page documents and their address on the website (the Homepage is always shown) */
+const PAGE_PATHS: Record<string, string> = {
+  learnWithUs: '/learn-with-us',
+  inPractice: '/in-practice',
+  deRiskingPoster: '/de-risking',
+  flowlab: '/flowlab',
+  about: '/about',
+};
+
 /**
- * The In practice page can be hidden from visitors with the checkbox "Show In practice page" at
- * the top of the In practice document in Sanity. Hidden while the box is off or empty, and when
- * Sanity can't be reached.
+ * Addresses of the pages that are switched off in Sanity, e.g. ['/in-practice']. When Sanity can't
+ * be reached nothing is hidden (the pages can't show their content then anyway).
  */
-export async function isInPracticeShown(): Promise<boolean> {
+export async function fetchHiddenPages(): Promise<string[]> {
   try {
-    return (await client.fetch(`*[_id == "inPractice"][0].showOnWebsite`)) === true;
+    const shown: string[] = await client.fetch(`*[_id in $ids && showOnWebsite == true]._id`, { ids: Object.keys(PAGE_PATHS) });
+    return Object.entries(PAGE_PATHS).filter(([id]) => !shown.includes(id)).map(([, path]) => path);
   } catch {
-    return false;
+    return [];
   }
 }
 
-const IN_PRACTICE_PATH = /^(?:https?:\/\/(?:www\.)?okaloa\.(?:com|vercel\.app))?\/in-practice\/?(?:[#?].*)?$/;
-
-/** Whether a text block (a paragraph, heading or list item) contains a link to the In practice page. */
-function linksToInPractice(block: any): boolean {
-  return block?._type === 'block' && (block.markDefs || []).some((def: any) =>
-    def?._type === 'link' && (def.page === '/in-practice' || IN_PRACTICE_PATH.test(String(def.href || '').trim())));
+/** The page a link goes to ('/about'), or null for a link elsewhere (old addresses count as the new page) */
+function linkedPage(def: any): string | null {
+  if (def?._type !== 'link') return null;
+  if (def.linkType === 'page') return RENAMED_PAGES[def.page] || def.page || null;
+  const match = String(def.href || '').trim().match(/^(?:https?:\/\/(?:www\.)?okaloa\.(?:com|vercel\.app))?(\/[^#?]*)/);
+  if (!match) return null;
+  const path = match[1].replace(/\/+$/, '') || '/';
+  return RENAMED_PAGES[path] || path;
 }
 
-/** The content without the paragraphs that link to the In practice page (Sanity itself is not changed). */
-function withoutInPracticeLinks(value: any): any {
+/** Whether a text block (a paragraph, heading or list item) contains a link to one of `pages` */
+function linksToAny(pages: string[], block: any): boolean {
+  return block?._type === 'block' && (block.markDefs || []).some((def: any) => pages.includes(linkedPage(def) ?? ''));
+}
+
+/** The content without the paragraphs that link to one of `pages` (Sanity itself is not changed) */
+function withoutLinksTo(pages: string[], value: any): any {
   if (Array.isArray(value)) {
-    return value.filter((item) => !linksToInPractice(item)).map(withoutInPracticeLinks);
+    return value.filter((item) => !linksToAny(pages, item)).map((item) => withoutLinksTo(pages, item));
   }
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutInPracticeLinks(v)]));
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutLinksTo(pages, v)]));
   }
   return value;
 }

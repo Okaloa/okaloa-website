@@ -1,4 +1,5 @@
 import {defineType, defineField} from 'sanity'
+import {showOnWebsiteField} from './pageVisibility'
 import {sectionsField} from './sectionsField'
 
 // Built like the Homepage: a Hero and reorderable Sections.
@@ -15,6 +16,7 @@ export default defineType({
     },
   ],
   fields: [
+    showOnWebsiteField(),
     defineField({
       name: 'hero',
       title: 'Hero',

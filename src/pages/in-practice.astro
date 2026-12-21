@@ -7,8 +7,7 @@ import PageSection from '../components/PageSection.astro';
 import { fetchSingleton } from '../utils/sanity';
 
 const page = (await fetchSingleton('inPractice')) || {};
-// "Show In practice page" off in Sanity: the page still opens by its address, but search engines
-// are asked to skip it (and nothing on the site links to it, see Layout.astro and sanity.ts)
+// "Show this page" off in Sanity: hidden from the site, and search engines are asked to skip it
 const hidden = page.showOnWebsite !== true;
 ---
 

@@ -9,11 +9,14 @@ import { fetchSingleton } from '../utils/sanity';
 // The De-risking page (the Sanity document is still called deRiskingPoster). /de-risking-poster
 // redirects here (astro.config.mjs).
 const page = (await fetchSingleton('deRiskingPoster')) || {};
+// "Show this page" off in Sanity: hidden from the site, and search engines are asked to skip it
+const hidden = page.showOnWebsite !== true;
 ---
 
 <Layout
   title="De-risking — Okaloa"
   description="De-risking: moving fast without breaking things."
+  noindex={hidden}
 >
   <div class="de-risking-page">
     <HeroSection section={page.hero} />
