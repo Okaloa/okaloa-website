@@ -22,39 +22,50 @@ import { Content } from '../content/privacy-policy.md';
 </Layout>
 
 <style>
-  /* A legal text to read: one column at reading width, smaller headings than the
-     marketing sections */
+  /* A legal text to read as one document: inside the site's usual content container (so it lines
+     up with the menu and footer), a centred reading column of at most 52rem (832px), 16px body text
+     and modest headings */
   .privacy-policy__text {
-    max-width: var(--body-measure);
+    max-width: 52rem;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .privacy-policy__text :global(h1) {
-    font-size: clamp(2.25rem, 4.6vw, 3.25rem);
+    font-size: clamp(1.75rem, 3vw, 2.25rem); /* 28 / 36px */
     font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-md);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.25rem;
   }
 
   .privacy-policy__text :global(h2) {
-    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-size: 1.25rem; /* 20px */
     font-weight: 800;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    margin-top: var(--space-xl);
-    margin-bottom: var(--space-sm);
+    line-height: 1.3;
+    letter-spacing: 0;
+    margin-top: 2.25rem;
+    margin-bottom: 0.625rem;
   }
 
   /* Paragraphs keep the line breaks of the text (the address of the Data Protection Authority) */
+  .privacy-policy__text :global(p),
+  .privacy-policy__text :global(li) {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: none;
+  }
+
   .privacy-policy__text :global(p) {
     white-space: pre-line;
-    margin-bottom: var(--space-sm);
+    margin-bottom: 0.75rem;
   }
 
   .privacy-policy__text :global(ul),
   .privacy-policy__text :global(ol) {
     padding-left: 1.5rem;
-    margin-bottom: var(--space-sm);
+    margin-bottom: 0.75rem;
   }
 
   .privacy-policy__text :global(ul) {
@@ -66,7 +77,7 @@ import { Content } from '../content/privacy-policy.md';
   }
 
   .privacy-policy__text :global(li) {
-    margin-bottom: var(--space-xs);
+    margin-bottom: 0.375rem;
   }
 
   .privacy-policy__text :global(li::marker) {
