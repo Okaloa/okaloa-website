@@ -28,19 +28,57 @@ const builder = imageUrlBuilder(client)
 /** Fetch a single-document page (e.g. "home") by its id; null when it can't be loaded. */
 export async function fetchSingleton(id: string): Promise<any> {
   try {
-    return await sanityClient.fetch(
-      `*[_id in [$id, "drafts." + $id]] | order(_updatedAt desc)[0]`,
-      { id }
-    );
+    const [doc, inPracticeShown] = await Promise.all([fetchDocument(id), isInPracticeShown()]);
+    // While the In practice page is hidden, no content anywhere links to it
+    return inPracticeShown ? doc : withoutInPracticeLinks(doc);
   } catch (e) {
     console.error(`Failed to fetch "${id}" from Sanity CMS:`, e);
     return null;
   }
 }
 
+function fetchDocument(id: string): Promise<any> {
+  return sanityClient.fetch(
+    `*[_id in [$id, "drafts." + $id]] | order(_updatedAt desc)[0]`,
+    { id }
+  );
+}
+
 /** The footer content from the "Footer" document in Sanity; null when it can't be loaded. */
 export async function fetchFooter(): Promise<any> {
   return fetchSingleton('footer');
+}
+
+/**
+ * The In practice page can be hidden from visitors with the checkbox "Show In practice page" at
+ * the top of the In practice document in Sanity. Hidden while the box is off or empty, and when
+ * Sanity can't be reached.
+ */
+export async function isInPracticeShown(): Promise<boolean> {
+  try {
+    return (await client.fetch(`*[_id == "inPractice"][0].showOnWebsite`)) === true;
+  } catch {
+    return false;
+  }
+}
+
+const IN_PRACTICE_PATH = /^(?:https?:\/\/(?:www\.)?okaloa\.(?:com|vercel\.app))?\/in-practice\/?(?:[#?].*)?$/;
+
+/** Whether a text block (a paragraph, heading or list item) contains a link to the In practice page. */
+function linksToInPractice(block: any): boolean {
+  return block?._type === 'block' && (block.markDefs || []).some((def: any) =>
+    def?._type === 'link' && (def.page === '/in-practice' || IN_PRACTICE_PATH.test(String(def.href || '').trim())));
+}
+
+/** The content without the paragraphs that link to the In practice page (Sanity itself is not changed). */
+function withoutInPracticeLinks(value: any): any {
+  if (Array.isArray(value)) {
+    return value.filter((item) => !linksToInPractice(item)).map(withoutInPracticeLinks);
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutInPracticeLinks(v)]));
+  }
+  return value;
 }
 
 export function urlForImage(source: any): string | null {

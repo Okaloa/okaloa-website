@@ -3,16 +3,19 @@ import '@fontsource-variable/nunito-sans/wght.css';
 import '@fontsource-variable/nunito-sans/wght-italic.css';
 import '../styles/global.css';
 import '../styles/sections.css';
-import { portableTextToHtml, fetchFooter } from '../utils/sanity';
+import { portableTextToHtml, fetchFooter, isInPracticeShown } from '../utils/sanity';
 
 interface Props {
   title: string;
   description?: string;
+  /** Ask search engines not to index this page */
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Helping leaders de-risk strategic initiatives",
+  noindex = false,
 } = Astro.props;
 
 // Footer content comes from the "Footer" document in Sanity (the Navigation column is fixed
@@ -34,6 +37,9 @@ const subjectQuery = `?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
 const menuMailHref = `mailto:info@okaloa.com${subjectQuery}`;
 // The menu item of the page the visitor is on (shown with a red underline in the menu)
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// The pages in the menu and in the footer's Navigation column. In practice only while
+// "Show In practice page" is on in Sanity.
+const inPracticeShown = await isInPracticeShown();
 const menuItems = [
   { href: '/', label: 'Home' },
   { href: '/learn-with-us', label: 'Learn with us' },
@@ -41,7 +47,7 @@ const menuItems = [
   { href: '/de-risking', label: 'De-risking' },
   { href: '/flowlab', label: 'Okaloa Flowlab' },
   { href: '/about', label: 'About' },
-];
+].filter((item) => inPracticeShown || item.href !== '/in-practice');
 const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   .replaceAll('{year}', String(new Date().getFullYear()));
 ---
@@ -58,6 +64,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
     <!-- SEO Optimization -->
     <title>Okaloa</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={Astro.url.href} />
     <meta property="og:title" content="Okaloa" />
     <meta property="og:description" content={description} />
@@ -138,12 +145,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
         <div class="footer-nav">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/learn-with-us">Learn with us</a></li>
-            <li><a href="/in-practice">In practice</a></li>
-            <li><a href="/de-risking">De-risking</a></li>
-            <li><a href="/flowlab">Okaloa Flowlab</a></li>
-            <li><a href="/about">About</a></li>
+            {menuItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
           </ul>
         </div>
         
