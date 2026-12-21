@@ -1,0 +1,7 @@
+---
+// Old Wix blog posts (/post/anything): sent permanently (301) to the homepage. Astro's redirects
+// in astro.config.mjs can't send a whole folder of addresses to one page, so it is done here.
+export const prerender = false;
+
+return Astro.redirect('/', 301);
+---

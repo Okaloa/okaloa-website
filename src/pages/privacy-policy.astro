@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+// The policy text lives in src/content/privacy-policy.md and is shown exactly as written there.
+// Client contracts refer to it: change the wording only in that file, and only when Okaloa
+// decides to update the policy.
+import { Content } from '../content/privacy-policy.md';
+---
+
+<Layout
+  title="Privacy and Cookie Policy — Okaloa"
+  description="How Okaloa processes your personal data, and which cookies we use."
+>
+  <!-- Dark band behind the menu, as on the other pages -->
+  <div class="hero-strip" aria-hidden="true"></div>
+  <section class="page-section page-section--white surface-light privacy-policy">
+    <div class="page-section__inner">
+      <article class="privacy-policy__text">
+        <Content />
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* A legal text to read: one column at reading width, smaller headings than the
+     marketing sections */
+  .privacy-policy__text {
+    max-width: var(--body-measure);
+  }
+
+  .privacy-policy__text :global(h1) {
+    font-size: clamp(2.25rem, 4.6vw, 3.25rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-md);
+  }
+
+  .privacy-policy__text :global(h2) {
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Paragraphs keep the line breaks of the text (the address of the Data Protection Authority) */
+  .privacy-policy__text :global(p) {
+    white-space: pre-line;
+    margin-bottom: var(--space-sm);
+  }
+
+  .privacy-policy__text :global(ul),
+  .privacy-policy__text :global(ol) {
+    padding-left: 1.5rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .privacy-policy__text :global(ul) {
+    list-style: disc;
+  }
+
+  .privacy-policy__text :global(ol) {
+    list-style: decimal;
+  }
+
+  .privacy-policy__text :global(li) {
+    margin-bottom: var(--space-xs);
+  }
+
+  .privacy-policy__text :global(li::marker) {
+    color: var(--color-brand-red);
+  }
+</style>

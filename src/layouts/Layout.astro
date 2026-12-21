@@ -161,7 +161,7 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
       </div>
       
       <div class="container footer-bottom">
-        <p>{copyright}</p>
+        <p>{copyright}<span class="footer-bottom__sep" aria-hidden="true">·</span><a href="/privacy-policy" class="footer-bottom__link">Privacy</a></p>
       </div>
     </footer>
 
@@ -677,6 +677,21 @@ const copyright = (footer.copyright || '© {year} Okaloa. All rights reserved.')
   .footer-bottom p {
     font-size: inherit; /* the 0.9rem above, not the general paragraph size */
     color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* "Privacy" next to the copyright (links to /privacy-policy) */
+  .footer-bottom__sep {
+    margin: 0 0.6em;
+  }
+
+  .footer-bottom__link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-bottom__link:hover {
+    color: var(--color-text-light);
   }
 
   /* Contact Popover Styles */
