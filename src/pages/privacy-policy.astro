@@ -25,6 +25,11 @@ import { Content } from '../content/privacy-policy.md';
   /* A legal text to read as one document: inside the site's usual content container (so it lines
      up with the menu and footer), a centred reading column of at most 52rem (832px), 16px body text
      and modest headings */
+  /* Half the usual space above the section, so the policy starts closer to the menu band */
+  .privacy-policy {
+    padding-top: calc(var(--section-padding-y) / 2);
+  }
+
   .privacy-policy__text {
     max-width: 52rem;
     margin: 0 auto;
