@@ -69,7 +69,7 @@ export async function fetchFooter(): Promise<any> {
 // The same rules are in the Studio: studio/schemaTypes/pageVisibility.tsx (keep the two in step).
 
 /** The page documents and their address on the website (the Homepage is always shown) */
-const PAGE_PATHS: Record<string, string> = {
+export const PAGE_PATHS: Record<string, string> = {
   learnWithUs: '/learn-with-us',
   inPractice: '/in-practice',
   deRiskingPoster: '/de-risking',
